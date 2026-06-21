@@ -1,0 +1,119 @@
+---
+import Base from '../layouts/Base.astro';
+import Math from '../components/Math.astro';
+import GlosarioBuscador from '../components/GlosarioBuscador.svelte';
+import { glosario, categorias } from '../data/glosario';
+
+const norm = (s: string) =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '');
+const slug = (s: string) =>
+  norm(s)
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, '');
+
+const slugs = new Map(glosario.map((t) => [t.termino, slug(t.termino)]));
+---
+
+<Base
+  title="Glosario — Geometría Visual"
+  description="Glosario de geometría diferencial: curvatura de Gauss, transporte paralelo, holonomía, Theorema Egregium y más."
+>
+  <p class="eyebrow">Referencia transversal</p>
+  <h1>Glosario</h1>
+  <p class="lede">Los términos clave de los actos, con sus fórmulas y sus conexiones.</p>
+
+  <GlosarioBuscador client:load cats={categorias} />
+
+  <div id="glo-list">
+    {
+      categorias.map((cat) => (
+        <section>
+          <h2 data-group={cat}>{cat}</h2>
+          {glosario
+            .filter((t) => t.cat === cat)
+            .map((t) => (
+              <article
+                class="term"
+                id={slugs.get(t.termino)}
+                data-glo
+                data-cat={t.cat}
+                data-kw={norm(`${t.termino} ${t.def} ${(t.rel ?? []).join(' ')}`)}
+              >
+                <h3>{t.termino}</h3>
+                <p>{t.def}</p>
+                {t.formula && <Math tex={t.formula} block />}
+                {t.rel && t.rel.length > 0 && (
+                  <p class="rel">
+                    <span class="rel-label">Ver también:</span>
+                    {t.rel.map((r) =>
+                      slugs.has(r) ? (
+                        <a href={`#${slugs.get(r)}`}>{r}</a>
+                      ) : (
+                        <span class="rel-plain">{r}</span>
+                      )
+                    )}
+                  </p>
+                )}
+              </article>
+            ))}
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style>
+  #glo-list h2 {
+    margin-top: 2.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--brass);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+  }
+  .term {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    margin: 0.9rem 0;
+    scroll-margin-top: 1rem;
+  }
+  .term:target {
+    border-color: var(--curtain-bright);
+    box-shadow: 0 0 0 1px var(--curtain-bright);
+  }
+  .term h3 {
+    margin: 0 0 0.35rem;
+    color: var(--ink);
+    font-size: 1.2rem;
+  }
+  .term p {
+    margin: 0 0 0.4rem;
+    color: var(--ink-dim);
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+  .rel {
+    font-family: var(--font-sans);
+    font-size: 0.82rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 0.7rem;
+    align-items: baseline;
+    margin-top: 0.6rem !important;
+  }
+  .rel-label {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.72rem;
+  }
+  .rel-plain {
+    color: var(--ink-faint);
+  }
+</style>

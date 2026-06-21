@@ -176,3 +176,11 @@ footer {
 .topbar .brand .dot {
   color: var(--curtain-bright);
 }
+.topbar .navlink {
+  color: var(--ink-dim);
+  text-decoration: none;
+  letter-spacing: 0.04em;
+}
+.topbar .navlink:hover {
+  color: var(--brass);
+}

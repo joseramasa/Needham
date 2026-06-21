@@ -41,6 +41,15 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
       ))
     }
   </section>
+
+  <a class="glo-card" href={link('glosario')}>
+    <span class="glo-ico">§</span>
+    <span>
+      <strong>Glosario</strong>
+      <span class="glo-sub">Términos clave con sus fórmulas y conexiones</span>
+    </span>
+    <span class="glo-arrow">→</span>
+  </a>
 </Base>
 
 <style>
@@ -115,5 +124,40 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
       border-right: none;
       padding-right: 0;
     }
+  }
+  .glo-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.4rem;
+    margin: 1rem 0 2rem;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .glo-card:hover {
+    border-color: var(--brass);
+    transform: translateX(4px);
+  }
+  .glo-ico {
+    font-size: 1.6rem;
+    color: var(--brass);
+    font-family: var(--font-serif);
+  }
+  .glo-card strong {
+    display: block;
+    color: var(--ink);
+  }
+  .glo-sub {
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    color: var(--ink-dim);
+  }
+  .glo-arrow {
+    margin-left: auto;
+    color: var(--brass);
   }
 </style>

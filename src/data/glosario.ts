@@ -1,0 +1,187 @@
+export type Categoria = 'Fundamentos' | 'Curvatura' | 'Transporte paralelo';
+
+export interface Termino {
+  termino: string;
+  cat: Categoria;
+  def: string; // texto llano (las fórmulas van en `formula`)
+  formula?: string; // TeX (usar String.raw para conservar las barras)
+  rel?: string[]; // términos relacionados
+}
+
+export const categorias: Categoria[] = ['Fundamentos', 'Curvatura', 'Transporte paralelo'];
+
+// Ordenados por categoría; el buscador permite filtrar y buscar texto.
+export const glosario: Termino[] = [
+  // ---------- Fundamentos ----------
+  {
+    termino: 'Plano tangente',
+    cat: 'Fundamentos',
+    def: 'El plano que mejor aproxima a la superficie en un punto; contiene a todos los vectores velocidad de las curvas que pasan por él.',
+    rel: ['Vector normal', 'Curvatura normal'],
+  },
+  {
+    termino: 'Vector normal',
+    cat: 'Fundamentos',
+    def: 'Vector unitario perpendicular al plano tangente. Su variación al recorrer la superficie codifica cómo se dobla (mapa esférico).',
+    rel: ['Plano tangente', 'Mapa esférico'],
+  },
+  {
+    termino: 'Círculo osculador',
+    cat: 'Fundamentos',
+    def: 'El círculo que mejor «besa» a una curva en un punto. Su radio R es el radio de curvatura.',
+    formula: String.raw`\kappa = \tfrac{1}{R}`,
+    rel: ['Curvatura de una curva'],
+  },
+  {
+    termino: 'Curvatura de una curva',
+    cat: 'Fundamentos',
+    def: 'Ritmo al que gira la dirección de una curva por unidad de longitud recorrida. Inversa del radio del círculo osculador.',
+    formula: String.raw`\kappa = \mathrm{d}\vartheta/\mathrm{d}s`,
+    rel: ['Círculo osculador'],
+  },
+  {
+    termino: 'Geodésica',
+    cat: 'Fundamentos',
+    def: 'El camino «más recto» posible sobre una superficie: no gira hacia los lados (curvatura geodésica nula). Generaliza la línea recta. En la esfera, los círculos máximos.',
+    rel: ['Curvatura geodésica', 'Transporte paralelo'],
+  },
+  {
+    termino: 'Curvatura geodésica',
+    cat: 'Fundamentos',
+    def: 'La parte de la curvatura de una curva sobre la superficie que se ve «desde dentro» (el giro lateral). Es nula exactamente en las geodésicas.',
+    rel: ['Geodésica'],
+  },
+  {
+    termino: 'Isometría',
+    cat: 'Fundamentos',
+    def: 'Deformación que conserva todas las distancias medidas sobre la superficie. Doblar sin estirar es una isometría; arrugar o estirar no.',
+    rel: ['Theorema Egregium', 'Curvatura intrínseca'],
+  },
+
+  // ---------- Curvatura (Acto III) ----------
+  {
+    termino: 'Curvatura normal',
+    cat: 'Curvatura',
+    def: 'Curvatura de la curva que resulta de cortar la superficie con un plano que contiene a la normal. Depende de la dirección, según la fórmula de Euler.',
+    formula: String.raw`\kappa(\varphi)=\kappa_1\cos^2\varphi+\kappa_2\sin^2\varphi`,
+    rel: ['Curvaturas principales', 'Plano tangente'],
+  },
+  {
+    termino: 'Curvaturas principales',
+    cat: 'Curvatura',
+    def: 'Los valores máximo (κ₁) y mínimo (κ₂) de la curvatura normal en un punto. Son extrínsecas: cambian al doblar la superficie.',
+    rel: ['Direcciones principales', 'Curvatura de Gauss', 'Curvatura media'],
+  },
+  {
+    termino: 'Direcciones principales',
+    cat: 'Curvatura',
+    def: 'Las dos direcciones perpendiculares en las que la curvatura normal alcanza sus valores extremos κ₁ y κ₂.',
+    rel: ['Curvaturas principales'],
+  },
+  {
+    termino: 'Curvatura de Gauss',
+    cat: 'Curvatura',
+    def: 'Producto de las curvaturas principales. Su signo clasifica el punto (elíptico, parabólico, hiperbólico). Es intrínseca: el Theorema Egregium.',
+    formula: String.raw`\mathcal{K}=\kappa_1\,\kappa_2`,
+    rel: ['Curvatura media', 'Theorema Egregium', 'Punto elíptico/parabólico/hiperbólico'],
+  },
+  {
+    termino: 'Curvatura media',
+    cat: 'Curvatura',
+    def: 'Promedio de las curvaturas principales. Gobierna las superficies mínimas y las pompas de jabón. A diferencia de K, es extrínseca.',
+    formula: String.raw`H=\tfrac12(\kappa_1+\kappa_2)`,
+    rel: ['Curvaturas principales', 'Curvatura de Gauss'],
+  },
+  {
+    termino: 'Punto elíptico/parabólico/hiperbólico',
+    cat: 'Curvatura',
+    def: 'Clasificación según el signo de K: elíptico (K>0, cúpula), parabólico (K=0, cilindro/plano) e hiperbólico (K<0, silla de montar).',
+    rel: ['Curvatura de Gauss'],
+  },
+  {
+    termino: 'Mapa esférico',
+    cat: 'Curvatura',
+    def: 'También «mapa de Gauss». Asigna a cada punto su normal unitaria, vista como punto de la esfera unidad. La curvatura de Gauss es el factor de ampliación de área de este mapa.',
+    formula: String.raw`\mathcal{K}=\lim_{dA\to0}\frac{d\Omega}{dA}`,
+    rel: ['Vector normal', 'Curvatura extrínseca'],
+  },
+  {
+    termino: 'Curvatura extrínseca',
+    cat: 'Curvatura',
+    def: 'La que se mide mirando cómo se dobla la superficie dentro del espacio que la contiene (las κᵢ, el mapa esférico). Cambia al doblar.',
+    rel: ['Curvatura intrínseca', 'Curvaturas principales'],
+  },
+  {
+    termino: 'Curvatura intrínseca',
+    cat: 'Curvatura',
+    def: 'La que un habitante de la superficie puede medir sin salir de ella, solo con distancias y ángulos. La curvatura de Gauss es intrínseca.',
+    rel: ['Curvatura extrínseca', 'Theorema Egregium', 'Holonomía'],
+  },
+  {
+    termino: 'Theorema Egregium',
+    cat: 'Curvatura',
+    def: 'El «teorema extraordinario» de Gauss: la curvatura de Gauss no cambia al doblar la superficie sin estirarla. Es decir, K es intrínseca.',
+    rel: ['Curvatura de Gauss', 'Isometría', 'Curvatura intrínseca'],
+  },
+  {
+    termino: 'Operador de forma',
+    cat: 'Curvatura',
+    def: 'Aplicación lineal (shape operator, S) que mide cómo gira la normal al moverse por la superficie. Sus autovalores son las curvaturas principales y su determinante es K.',
+    rel: ['Curvaturas principales', 'Mapa esférico'],
+  },
+
+  // ---------- Transporte paralelo (Acto IV) ----------
+  {
+    termino: 'Transporte paralelo',
+    cat: 'Transporte paralelo',
+    def: 'Mover un vector a lo largo de una curva sobre la superficie manteniéndolo «lo más constante posible»: derivada covariante nula. En el plano es trivial; en una superficie curva, recorrer un lazo lo devuelve girado.',
+    formula: String.raw`\nabla_{\!\dot\gamma}\,\mathbf{v}=0`,
+    rel: ['Holonomía', 'Derivada covariante', 'Geodésica'],
+  },
+  {
+    termino: 'Derivada covariante',
+    cat: 'Transporte paralelo',
+    def: 'Versión intrínseca de la derivada de un campo de vectores que descuenta la parte que «se sale» de la superficie. Un vector se transporta paralelamente cuando su derivada covariante es cero.',
+    rel: ['Transporte paralelo'],
+  },
+  {
+    termino: 'Holonomía',
+    cat: 'Transporte paralelo',
+    def: 'Ángulo que ha girado un vector tras transportarlo paralelamente alrededor de un lazo cerrado. Es aditiva e igual a la curvatura total encerrada.',
+    formula: String.raw`\text{holonomía}=\iint_{\mathcal{R}}\mathcal{K}\,dA`,
+    rel: ['Transporte paralelo', 'Teorema de Gauss–Bonnet', 'Defecto angular'],
+  },
+  {
+    termino: 'Triángulo geodésico',
+    cat: 'Transporte paralelo',
+    def: 'Triángulo cuyos lados son geodésicas. En una superficie curva, la suma de sus ángulos no es 180°; el exceso (o defecto) es igual a la curvatura total encerrada.',
+    formula: String.raw`(\alpha+\beta+\gamma)-\pi=\iint\mathcal{K}\,dA`,
+    rel: ['Holonomía', 'Teorema de Gauss–Bonnet'],
+  },
+  {
+    termino: 'Defecto angular',
+    cat: 'Transporte paralelo',
+    def: 'Lo que le falta a un cono desplegado para cerrar los 360°. Toda la curvatura de un cono está concentrada en su vértice y vale exactamente este defecto.',
+    formula: String.raw`2\pi(1-\cos\theta)`,
+    rel: ['Holonomía'],
+  },
+  {
+    termino: 'Teorema de Gauss–Bonnet',
+    cat: 'Transporte paralelo',
+    def: 'Une lo local con lo global: la curvatura total de una superficie cerrada solo depende de su topología (su número de asas), no de cómo esté deformada.',
+    formula: String.raw`\iint_S \mathcal{K}\,dA = 2\pi\,\chi(S)`,
+    rel: ['Holonomía', 'Curvatura de Gauss'],
+  },
+  {
+    termino: 'Tensor de Riemann',
+    cat: 'Transporte paralelo',
+    def: 'Generalización de la holonomía a más dimensiones: mide el giro de un vector transportado alrededor de un lazo infinitesimal. Es la forma más general de la curvatura.',
+    rel: ['Holonomía', 'Transporte paralelo'],
+  },
+  {
+    termino: 'Ecuación de Jacobi',
+    cat: 'Transporte paralelo',
+    def: 'Describe cómo la curvatura actúa como una «fuerza» que acerca o separa geodésicas vecinas. En relatividad general es la desviación de las mareas gravitatorias.',
+    rel: ['Transporte paralelo', 'Curvatura de Gauss'],
+  },
+];
