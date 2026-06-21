@@ -1,4 +1,4 @@
-export type Categoria = 'Fundamentos' | 'La métrica' | 'Curvatura' | 'Transporte paralelo';
+export type Categoria = 'Fundamentos' | 'La métrica' | 'Curvatura' | 'Transporte paralelo' | 'Formas';
 
 export interface Termino {
   termino: string;
@@ -8,7 +8,13 @@ export interface Termino {
   rel?: string[]; // términos relacionados
 }
 
-export const categorias: Categoria[] = ['Fundamentos', 'La métrica', 'Curvatura', 'Transporte paralelo'];
+export const categorias: Categoria[] = [
+  'Fundamentos',
+  'La métrica',
+  'Curvatura',
+  'Transporte paralelo',
+  'Formas',
+];
 
 // Ordenados por categoría; el buscador permite filtrar y buscar texto.
 export const glosario: Termino[] = [
@@ -248,5 +254,47 @@ export const glosario: Termino[] = [
     cat: 'Transporte paralelo',
     def: 'Describe cómo la curvatura actúa como una «fuerza» que acerca o separa geodésicas vecinas. En relatividad general es la desviación de las mareas gravitatorias.',
     rel: ['Transporte paralelo', 'Curvatura de Gauss'],
+  },
+
+  // ---------- Formas (Acto V) ----------
+  {
+    termino: '1-forma',
+    cat: 'Formas',
+    def: 'Máquina lineal que mide vectores. Se visualiza como un peine de láminas paralelas; su valor sobre un vector es el número (con signo) de láminas que atraviesa. La diferencial df es el ejemplo central.',
+    formula: String.raw`\mathrm{d}f=\partial_x f\,\mathrm{d}x+\partial_y f\,\mathrm{d}y`,
+    rel: ['Producto cuña', 'Derivada exterior'],
+  },
+  {
+    termino: '2-forma',
+    cat: 'Formas',
+    def: 'Mide área orientada (y flujo): cuenta los «tubos» que un par de vectores enhebra. Se construye con el producto cuña de 1-formas. La 2-forma de Faraday reúne los campos eléctrico y magnético.',
+    rel: ['Producto cuña', '1-forma'],
+  },
+  {
+    termino: 'Producto cuña',
+    cat: 'Formas',
+    def: 'Operación antisimétrica (∧) que combina formas subiendo el grado: dx∧dy = −dy∧dx, dx∧dx = 0. Esa antisimetría es lo que produce áreas y determinantes.',
+    formula: String.raw`\mathrm{d}x\wedge\mathrm{d}y=-\,\mathrm{d}y\wedge\mathrm{d}x`,
+    rel: ['1-forma', '2-forma'],
+  },
+  {
+    termino: 'Derivada exterior',
+    cat: 'Formas',
+    def: 'Única derivación d que sube el grado de una forma y unifica gradiente, rotacional y divergencia. Cumple d²=0, de donde salen rot(grad)=0 y div(rot)=0.',
+    formula: String.raw`\mathrm{d}(\mathrm{d}\alpha)=0`,
+    rel: ['Forma cerrada y exacta', 'Teorema de Stokes generalizado'],
+  },
+  {
+    termino: 'Forma cerrada y exacta',
+    cat: 'Formas',
+    def: 'Una forma es cerrada si dω=0 y exacta si ω=dα para alguna α. Toda exacta es cerrada (por d²=0); cuándo vale el recíproco lo decide la topología (cohomología de De Rham).',
+    rel: ['Derivada exterior'],
+  },
+  {
+    termino: 'Teorema de Stokes generalizado',
+    cat: 'Formas',
+    def: 'Unifica los teoremas fundamental, de Green, de Stokes y de Gauss en uno: la integral de una forma en el borde es la integral de su derivada exterior en el interior.',
+    formula: String.raw`\int_{\partial\mathcal{R}}\omega=\int_{\mathcal{R}}\mathrm{d}\omega`,
+    rel: ['Derivada exterior'],
   },
 ];

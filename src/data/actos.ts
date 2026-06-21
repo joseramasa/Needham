@@ -40,6 +40,7 @@ export const actos: Acto[] = [
     num: 'V',
     titulo: 'Formas',
     subtitulo: '1-formas, producto cuña, derivada exterior y Maxwell',
-    estado: 'proximamente',
+    href: 'actos/formas',
+    estado: 'disponible',
   },
 ];

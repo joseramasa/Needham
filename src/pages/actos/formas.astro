@@ -1,0 +1,141 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import UnaForma from '../../components/viz/UnaForma.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto V · Formas — Geometría Visual"
+  description="1-formas como pilas de láminas, producto cuña, derivada exterior y las ecuaciones de Maxwell en dos líneas. Versión del Acto V de Needham."
+>
+  <p class="eyebrow">Acto V · Capítulos 32–38</p>
+  <h1>Formas</h1>
+  <p class="lede">
+    El lenguaje que unifica gradiente, rotacional, divergencia y los teoremas de Stokes y Gauss — y
+    escribe a Maxwell en dos líneas.
+  </p>
+
+  <h2>Una 1-forma no es una flecha</h2>
+  <p>
+    Estamos acostumbrados a que todo objeto «con dirección» sea un vector. Pero hay un personaje
+    distinto y más natural para medir: la <strong>1-forma</strong>. No la imagines como una flecha,
+    sino como un <em>peine de láminas paralelas</em>. Lo que hace una 1-forma
+    <Math tex={String.raw`\omega`} /> es <strong>contar</strong>: dado un vector
+    <Math tex={String.raw`\mathbf{v}`} />, su valor <Math tex={String.raw`\omega(\mathbf{v})`} /> es el
+    número de láminas que el vector atraviesa.
+  </p>
+
+  <UnaForma client:visible />
+
+  <p>
+    El ejemplo cotidiano es un <strong>mapa topográfico</strong>. Las curvas de nivel son las láminas;
+    caminar perpendicular a ellas (cuesta arriba) cruza muchas, caminar a lo largo no cruza ninguna.
+    Esa «máquina de contar pendiente» es la <strong>diferencial</strong>
+    <Math tex={String.raw`\mathrm{d}f`} />, el gradiente en su forma correcta:
+  </p>
+  <Math tex={String.raw`\mathrm{d}f \;=\; \partial_x f\,\mathrm{d}x \;+\; \partial_y f\,\mathrm{d}y.`} block />
+  <p>
+    Aquí <Math tex={String.raw`\mathrm{d}x`} /> es la 1-forma elemental que «cuenta pasos en
+    <Math tex={String.raw`x`} />»: <Math tex={String.raw`\mathrm{d}x(\mathbf{v})=v_x`} />. Sumar
+    1-formas es superponer sus peines.
+  </p>
+
+  <h2>2-formas: el producto cuña mide áreas</h2>
+  <p>
+    Si una 1-forma cuenta láminas que un vector atraviesa, una <strong>2-forma</strong> cuenta
+    <em>tubos</em> que un par de vectores enhebra: mide <strong>área orientada</strong>. Se construye
+    con el <strong>producto cuña</strong> <Math tex={String.raw`\wedge`} />, que es
+    <em>antisimétrico</em>:
+  </p>
+  <Math tex={String.raw`\mathrm{d}x \wedge \mathrm{d}y \;=\; -\,\mathrm{d}y \wedge \mathrm{d}x, \qquad \mathrm{d}x \wedge \mathrm{d}x = 0.`} block />
+  <p>
+    La antisimetría no es un capricho: es lo que hace que <Math tex={String.raw`\mathrm{d}x\wedge\mathrm{d}y`} />
+    dé el área (con signo) del paralelogramo generado por dos vectores — exactamente un determinante.
+    Una 2-forma es la herramienta natural para el <strong>flujo</strong> a través de una superficie.
+  </p>
+
+  <h2>La derivada exterior y el milagro d² = 0</h2>
+  <p>
+    Hay una única operación de derivación, <Math tex={String.raw`\mathrm{d}`} />, que sube el grado de
+    una forma: lleva funciones (0-formas) a 1-formas, 1-formas a 2-formas, etc. Y satisface una
+    identidad de aspecto inocente y consecuencias enormes:
+  </p>
+  <Math tex={String.raw`\mathrm{d}(\mathrm{d}\alpha) \;=\; 0 \qquad\text{(siempre).}`} block />
+  <p>
+    De <Math tex={String.raw`\mathrm{d}^2=0`} /> salen, como casos particulares,
+    <Math tex={String.raw`\nabla\times(\nabla f)=\mathbf{0}`} /> y
+    <Math tex={String.raw`\nabla\cdot(\nabla\times\mathbf{F})=0`} />. Las formas cuyo
+    <Math tex={String.raw`\mathrm{d}`} /> es cero se llaman <em>cerradas</em>; las que son
+    <Math tex={String.raw`\mathrm{d}`} /> de algo, <em>exactas</em>. Toda exacta es cerrada; cuándo
+    vale el recíproco lo decide la <strong>topología</strong> (cohomología de De Rham).
+  </p>
+
+  <h2>Todo el cálculo vectorial es un solo teorema</h2>
+  <p>
+    Gradiente, rotacional y divergencia son la misma <Math tex={String.raw`\mathrm{d}`} /> en grados
+    distintos. Y los teoremas fundamental del cálculo, de Green, de Stokes y de Gauss son un único
+    enunciado, el <strong>teorema de Stokes generalizado</strong>:
+  </p>
+  <Math tex={String.raw`\int_{\partial \mathcal{R}} \omega \;=\; \int_{\mathcal{R}} \mathrm{d}\omega.`} block />
+  <p>
+    «Lo que pasa en el borde es la integral de la derivada en el interior.» Una línea que contiene a
+    todos los teoremas integrales que se estudian por separado durante años.
+  </p>
+
+  <h2>El telón: Maxwell en dos líneas</h2>
+  <p>
+    Y aquí cae el telón del drama. Reunimos los campos eléctrico y magnético en una sola
+    <strong>2-forma de Faraday</strong> <Math tex={String.raw`F`} /> en el espaciotiempo. Las
+    <em>cuatro</em> ecuaciones de Maxwell se contraen en dos:
+  </p>
+  <Math tex={String.raw`\mathrm{d}F = 0, \qquad \mathrm{d}{\star}F = J.`} block />
+  <p>
+    La primera, <Math tex={String.raw`\mathrm{d}F=0`} />, es pura geometría (contiene la ley de Gauss
+    magnética y la de Faraday) — y por <Math tex={String.raw`\mathrm{d}^2=0`} /> garantiza la
+    existencia del potencial. La segunda liga el campo a las cargas y corrientes
+    <Math tex={String.raw`J`} />. Todo el electromagnetismo, en el lenguaje de las formas, cabe en un
+    renglón.
+  </p>
+
+  <div class="nota">
+    <strong>Por qué importa para la geometría.</strong> Needham cierra mostrando el
+    <em>método de las referencias móviles de Cartan</em>: las mismas formas reescriben toda la
+    geometría diferencial de los actos anteriores —curvatura incluida— como ecuaciones entre formas de
+    conexión. El círculo se cierra: la holonomía del Acto IV es la curvatura, y la curvatura es una
+    2-forma.
+  </div>
+
+  <h2>Fin del drama</h2>
+  <p>
+    Cinco actos, un solo hilo: la geometría es algo que se <em>ve</em>. Desde el primer triángulo
+    esférico hasta la 2-forma de Faraday, la intuición geométrica no fue un andamio que se retira al
+    final — fue el edificio.
+  </p>
+  <ul>
+    <li><a href={link('actos/naturaleza-del-espacio')}>Acto I — La naturaleza del espacio</a></li>
+    <li><a href={link('actos/la-metrica')}>Acto II — La métrica</a></li>
+    <li><a href={link('actos/curvatura')}>Acto III — Curvatura</a></li>
+    <li><a href={link('actos/transporte-paralelo')}>Acto IV — Transporte paralelo</a></li>
+  </ul>
+
+  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+</Base>
+
+<style>
+  ul {
+    margin: 0 0 1.1rem;
+    padding-left: 1.3rem;
+  }
+  li {
+    margin-bottom: 0.5rem;
+  }
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>
