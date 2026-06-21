@@ -4,6 +4,8 @@ import { actos } from '../data/actos';
 
 const base = import.meta.env.BASE_URL;
 const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+const actosLibro = actos.filter((a) => !a.extra);
+const actosExtra = actos.filter((a) => a.extra);
 ---
 
 <Base title="Geometría Visual — un drama matemático en cinco actos">
@@ -18,14 +20,14 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     </p>
     <p class="intro">
       Los cinco actos están disponibles, cada uno con visualizaciones interactivas y un
-      <a href={link('glosario')}>glosario</a> que los recorre de punta a punta. ¿Primera vez?
-      Empieza por el <a href={link('prologo')}>prólogo</a>.
+      <a href={link('glosario')}>glosario</a> que los recorre de punta a punta — más un sexto acto
+      puente hacia la cuántica. ¿Primera vez? Empieza por el <a href={link('prologo')}>prólogo</a>.
     </p>
   </section>
 
   <section class="actos">
     {
-      actos.map((a) => (
+      actosLibro.map((a) => (
         <article class:list={['acto', { off: a.estado === 'proximamente' }]}>
           <div class="num">Acto {a.num}</div>
           <div class="body">
@@ -43,6 +45,26 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
       ))
     }
   </section>
+
+  {
+    actosExtra.length > 0 && (
+      <section class="actos extra">
+        <p class="extra-label">Más allá del libro</p>
+        {actosExtra.map((a) => (
+          <article class="acto">
+            <div class="num">Acto {a.num}</div>
+            <div class="body">
+              <h2>{a.titulo}</h2>
+              <p>{a.subtitulo}</p>
+              <a class="cta" href={link(a.href!)}>
+                Entrar al acto →
+              </a>
+            </div>
+          </article>
+        ))}
+      </section>
+    )
+  }
 
   <a class="glo-card" href={link('glosario')}>
     <span class="glo-ico">§</span>
@@ -126,6 +148,19 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
       border-right: none;
       padding-right: 0;
     }
+  }
+  .extra {
+    margin-top: 1.5rem;
+  }
+  .extra-label {
+    font-family: var(--font-sans);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    font-size: 0.7rem;
+    color: var(--brass);
+    border-top: 1px solid var(--line);
+    padding-top: 1.2rem;
+    margin: 0 0 0.4rem;
   }
   .glo-card {
     display: flex;

@@ -1,4 +1,10 @@
-export type Categoria = 'Fundamentos' | 'La métrica' | 'Curvatura' | 'Transporte paralelo' | 'Formas';
+export type Categoria =
+  | 'Fundamentos'
+  | 'La métrica'
+  | 'Curvatura'
+  | 'Transporte paralelo'
+  | 'Formas'
+  | 'Cuántica';
 
 export interface Termino {
   termino: string;
@@ -14,6 +20,7 @@ export const categorias: Categoria[] = [
   'Curvatura',
   'Transporte paralelo',
   'Formas',
+  'Cuántica',
 ];
 
 // Ordenados por categoría; el buscador permite filtrar y buscar texto.
@@ -514,5 +521,54 @@ export const glosario: Termino[] = [
     def: '1-formas ω^i_j que miden la rotación infinitesimal del marco móvil; satisfacen las ecuaciones estructurales de Cartan, y su derivada exterior da la curvatura.',
     formula: String.raw`\Omega = \mathrm{d}\omega + \omega \wedge \omega`,
     rel: ['Referencias móviles de Cartan', 'Conexión', 'Derivada exterior'],
+  },
+
+  // ---------- Acto VI: de la geometría a la cuántica ----------
+  {
+    termino: 'Cúbit',
+    cat: 'Cuántica',
+    def: 'La unidad de información cuántica: una superposición de dos estados base. Su espacio de estados (salvo fase global) es una esfera — la esfera de Bloch.',
+    formula: String.raw`|\psi\rangle = \cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle`,
+    rel: ['Esfera de Bloch', 'Espinor'],
+  },
+  {
+    termino: 'Esfera de Bloch',
+    cat: 'Cuántica',
+    def: 'Representación geométrica del estado de un cúbit como punto de una esfera. Es la esfera de Riemann del cap. 4: la estereográfica ξ=e^{iφ}tan(θ/2) identifica el estado con un número complejo. Las puertas cuánticas son rotaciones.',
+    formula: String.raw`\xi = e^{i\varphi}\tan\tfrac{\theta}{2}`,
+    rel: ['Cúbit', 'Proyección estereográfica', 'Fase de Berry'],
+  },
+  {
+    termino: 'Fase de Berry',
+    cat: 'Cuántica',
+    def: 'Fase geométrica que adquiere un estado transportado adiabáticamente por un lazo cerrado. Para un espín, vale menos la mitad del ángulo sólido encerrado en la esfera de Bloch: es literalmente la holonomía del Acto IV.',
+    formula: String.raw`\gamma = -\tfrac12\,\Omega`,
+    rel: ['Esfera de Bloch', 'Holonomía', 'Ángulo sólido'],
+  },
+  {
+    termino: 'Ángulo sólido',
+    cat: 'Cuántica',
+    def: 'Área de la región que un lazo encierra sobre la esfera unidad (en estereorradianes). Mide la holonomía esférica y la fase de Berry.',
+    rel: ['Fase de Berry', 'Holonomía'],
+  },
+  {
+    termino: 'Espinor',
+    cat: 'Cuántica',
+    def: 'Objeto que, a diferencia de un vector, cambia de signo al girar 2π y solo vuelve a su estado tras girar 4π. Los estados de espín ½ son espinores; el «truco del cinturón» lo hace visible.',
+    rel: ['SU(2) y SO(3)', 'Cúbit'],
+  },
+  {
+    termino: 'SU(2) y SO(3)',
+    cat: 'Cuántica',
+    def: 'El grupo SU(2) de los espinores cubre DOS veces al grupo SO(3) de las rotaciones del espacio: cada rotación corresponde a dos elementos (±U). Por eso una rotación de 2π actúa como −1 sobre un espinor.',
+    formula: String.raw`U = \cos\tfrac{\alpha}{2}\,I - i\sin\tfrac{\alpha}{2}\,(\mathbf{n}\cdot\boldsymbol{\sigma})`,
+    rel: ['Espinor', 'Fibración de Hopf'],
+  },
+  {
+    termino: 'Fibración de Hopf',
+    cat: 'Cuántica',
+    def: 'La aplicación S³→S² cuyas fibras son círculos: el espacio de estados del cúbit. Proyectadas a ℝ³, las fibras son círculos enlazados sobre toros anidados. La base es la esfera de Bloch; la fibra, la fase global.',
+    formula: String.raw`S^3 \to S^2`,
+    rel: ['Esfera de Bloch', 'SU(2) y SO(3)'],
   },
 ];

@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
+import EsferaBloch from '../../components/viz/EsferaBloch.svelte';
+import FaseDeBerry from '../../components/viz/FaseDeBerry.svelte';
+import TrucoDelCinturon from '../../components/viz/TrucoDelCinturon.svelte';
+import FibracionHopf from '../../components/viz/FibracionHopf.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto VI · De la geometría a la cuántica — Geometría Visual"
+  description="Más allá de Needham: la esfera de Bloch, la fase de Berry como holonomía, los espinores y la fibración de Hopf."
+>
+  <p class="eyebrow">Acto VI · Más allá del libro</p>
+  <h1>De la geometría a la cuántica</h1>
+  <p class="lede">
+    Needham se detiene en las formas. Pero la geometría que acabas de ver <em>es</em>, sin cambiar una
+    coma, la maquinaria de la mecánica cuántica del espín.
+  </p>
+
+  <div class="nota">
+    <strong>Aviso.</strong> Este acto va <em>más allá</em> de <em>Visual Differential Geometry and
+    Forms</em>: el libro no trata cuántica ni espinores. Lo añadimos porque las piezas que ya
+    construimos —la <G slug="proyeccion-estereografica">estereográfica</G> del Acto II y la
+    <G slug="holonomia">holonomía</G> del Acto IV— resultan ser, palabra por palabra, el lenguaje del
+    cúbit. Es el mismo edificio, visto desde otra ventana.
+  </div>
+
+  <h2>El cúbit vive en una esfera (que ya conoces)</h2>
+  <p>
+    Un <G slug="cubit">cúbit</G> es una superposición
+    <Math tex={String.raw`|\psi\rangle = \cos\tfrac{\theta}{2}\,|0\rangle + e^{i\varphi}\sin\tfrac{\theta}{2}\,|1\rangle`} />.
+    La fase global no se observa, así que el estado queda fijado por dos ángulos
+    <Math tex={String.raw`(\theta,\varphi)`} /> — un punto de una esfera, la <strong>esfera de
+    Bloch</strong>. Y no es una esfera cualquiera: es la <strong>esfera de Riemann</strong> del Acto
+    II. La <G slug="proyeccion-estereografica">proyección estereográfica</G>
+    <Math tex={String.raw`\xi = e^{i\varphi}\tan\tfrac{\theta}{2}`} /> identifica cada estado con un
+    número complejo. Las puertas cuánticas (X, Y, Z, Hadamard) son simples <strong>rotaciones</strong>
+    de la esfera.
+  </p>
+
+  <EsferaBloch client:visible />
+
+  <h2>La fase de Berry es la holonomía</h2>
+  <p>
+    Aquí está el reencuentro más bonito. Transporta un espín lentamente por un lazo cerrado en la
+    esfera de Bloch. Al volver, el estado es el mismo… salvo una fase: la <strong>fase de
+    Berry</strong>. ¿Cuánto vale? Exactamente <em>menos la mitad del ángulo sólido encerrado</em>:
+  </p>
+  <Math tex={String.raw`\gamma \;=\; -\tfrac12 \, \Omega \;=\; -\tfrac12 \iint_{\text{lazo}} \mathrm{d}\Omega.`} block />
+  <p>
+    Compáralo con el Acto IV: la <G slug="holonomia">holonomía</G> de un vector transportado por un
+    lazo en la esfera era <em>el área encerrada</em>. La fase de Berry es esa misma holonomía, sobre
+    el haz de estados cuánticos. El triángulo geodésico y el cúbit obedecen al mismo teorema de
+    Gauss–Bonnet.
+  </p>
+
+  <FaseDeBerry client:visible />
+
+  <h2>Espinores: por qué 2π no basta</h2>
+  <p>
+    Un vector girado <Math tex={String.raw`2\pi`} /> vuelve a ser él mismo. Un <strong>espinor</strong>
+    no: vuelve con <strong>signo cambiado</strong>, y necesita <Math tex={String.raw`4\pi`} /> para
+    regresar de verdad. No es una rareza algebraica, es topología: el grupo
+    <G slug="su-2-y-so-3">SU(2)</G> de los espinores <strong>cubre dos veces</strong> al grupo SO(3)
+    de las rotaciones,
+  </p>
+  <Math tex={String.raw`U(\alpha,\mathbf{n}) = \cos\tfrac{\alpha}{2}\,I - i\sin\tfrac{\alpha}{2}\,(\mathbf{n}\cdot\boldsymbol{\sigma}), \qquad U(2\pi)=-I,\quad U(4\pi)=+I.`} block />
+  <p>
+    El <strong>truco del cinturón</strong> de Dirac lo hace tangible: una cinta que conecta el objeto
+    con el mundo queda retorcida tras un giro de <Math tex={String.raw`2\pi`} /> y no se puede
+    deshacer… pero tras <Math tex={String.raw`4\pi`} /> sí. Es el mismo
+    <Math tex={String.raw`\tfrac{\alpha}{2}`} /> que viste en las
+    <G slug="transformacion-de-mobius">transformaciones de Möbius</G>.
+  </p>
+
+  <TrucoDelCinturon client:visible />
+
+  <h2>La fibración de Hopf: el mapa de todos los estados</h2>
+  <p>
+    ¿Y la fase global que tiramos a la basura? No estaba vacía. El espacio completo de estados de un
+    cúbit es la esfera <Math tex={String.raw`S^3`} />, y la aplicación que olvida la fase global,
+    <Math tex={String.raw`S^3 \to S^2`} /> (a la esfera de Bloch), es la célebre
+    <strong>fibración de Hopf</strong>. Cada punto de Bloch cuelga de un <em>círculo</em> de fases;
+    proyectados a nuestro espacio, esos círculos se entrelazan en toros anidados — uno de los objetos
+    más hermosos de la matemática.
+  </p>
+
+  <FibracionHopf client:visible />
+
+  <h2>El círculo se cierra</h2>
+  <p>
+    Empezamos preguntando si el espacio es plano. Terminamos viendo que la curvatura, la holonomía y
+    la estereográfica —herramientas para <em>ver</em> geometría— son también el alfabeto del cúbit y
+    del espín. La intuición geométrica de Needham no se queda en las superficies: llega hasta el
+    corazón de la física cuántica.
+  </p>
+
+  <p class="back">
+    <a href={home}>← Volver a los actos</a> · <a href={link('actos/transporte-paralelo')}>Acto IV: holonomía</a>
+    · <a href={link('actos/la-metrica')}>Acto II: estereográfica</a>
+  </p>
+</Base>
+
+<style>
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

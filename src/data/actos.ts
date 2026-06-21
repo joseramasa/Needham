@@ -4,6 +4,7 @@ export interface Acto {
   subtitulo: string;
   href?: string; // si existe, está disponible
   estado: 'disponible' | 'proximamente';
+  extra?: boolean; // true = extensión más allá del libro de Needham
 }
 
 // Los cinco actos de "Visual Differential Geometry and Forms" (Needham, 2021)
@@ -42,5 +43,13 @@ export const actos: Acto[] = [
     subtitulo: '1-formas, producto cuña, derivada exterior y Maxwell',
     href: 'actos/formas',
     estado: 'disponible',
+  },
+  {
+    num: 'VI',
+    titulo: 'De la geometría a la cuántica',
+    subtitulo: 'Esfera de Bloch, fase de Berry, espinores y la fibración de Hopf',
+    href: 'actos/cuantica-espinores',
+    estado: 'disponible',
+    extra: true,
   },
 ];

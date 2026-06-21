@@ -40,15 +40,31 @@ const disponibles = actos.filter((a) => a.estado === 'disponible');
   </p>
   <ol class="actos">
     {
-      actos.map((a) => (
-        <li>
-          <span class="num">Acto {a.num}</span>
-          {a.href ? <a href={link(a.href)}>{a.titulo}</a> : <span>{a.titulo}</span>}
-          <span class="sub">{a.subtitulo}</span>
-        </li>
-      ))
+      actos
+        .filter((a) => !a.extra)
+        .map((a) => (
+          <li>
+            <span class="num">Acto {a.num}</span>
+            {a.href ? <a href={link(a.href)}>{a.titulo}</a> : <span>{a.titulo}</span>}
+            <span class="sub">{a.subtitulo}</span>
+          </li>
+        ))
     }
   </ol>
+
+  {
+    actos
+      .filter((a) => a.extra)
+      .map((a) => (
+        <p class="puente">
+          <strong>Y un sexto acto, más allá del libro:</strong>{' '}
+          <a href={link(a.href!)}>Acto {a.num} — {a.titulo}</a>. Needham no trata cuántica ni
+          espinores, pero la geometría de los actos II y IV <em>es</em> su maquinaria: la esfera de
+          Bloch es la esfera de Riemann, y la fase de Berry es la holonomía. Este acto tiende ese
+          puente.
+        </p>
+      ))
+  }
 
   <h2>Cómo está hecho</h2>
   <p>
