@@ -60,4 +60,12 @@ export const actos: Acto[] = [
     estado: 'disponible',
     extra: true,
   },
+  {
+    num: 'VIII',
+    titulo: 'La forma de la simetría: fibrados y gauge',
+    subtitulo: 'El grupo como variedad, los fibrados y la teoría gauge (Aharonov–Bohm)',
+    href: 'actos/fibrados-gauge',
+    estado: 'disponible',
+    extra: true,
+  },
 ];

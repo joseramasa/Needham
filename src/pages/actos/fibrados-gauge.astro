@@ -1,0 +1,122 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
+import SO3Variedad from '../../components/viz/SO3Variedad.svelte';
+import FibradoMobius from '../../components/viz/FibradoMobius.svelte';
+import GaugeAharonov from '../../components/viz/GaugeAharonov.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto VIII · Fibrados y gauge — Geometría Visual"
+  description="Más allá de Needham: el grupo como variedad, los fibrados (cilindro vs Möbius) y la teoría gauge con el efecto Aharonov–Bohm."
+>
+  <p class="eyebrow">Acto VIII · Más allá del libro</p>
+  <h1>La forma de la simetría: fibrados y gauge</h1>
+  <p class="lede">
+    «Fibrado» y «gauge» suenan a jerga temible. No lo son: es todo lo que ya sabes —fibra, conexión,
+    holonomía— ordenado de otra manera.
+  </p>
+
+  <div class="nota">
+    <strong>La idea, en una frase.</strong> Pega un espacio (una <em>fibra</em>) sobre cada punto de
+    otro (la <em>base</em>), aprende a <G slug="transporte-paralelo">transportar</G> dentro de las
+    fibras (una <G slug="conexion">conexión</G>), y mide el giro tras un lazo (la
+    <G slug="holonomia">holonomía</G>). Eso es la teoría gauge — y describe las cuatro fuerzas
+    fundamentales.
+  </p>
+
+  <h2>Primero: un grupo es un espacio</h2>
+  <p>
+    Antes de pegar fibras, mira la fibra típica: un <G slug="grupo-de-lie">grupo de Lie</G>, que es
+    <strong>él mismo una variedad curva</strong>. Una rotación se da por un eje y un ángulo
+    <Math tex={String.raw`\alpha\le\pi`} />: un punto dentro de una <strong>bola de radio π</strong>.
+    Pero girar π en torno a <Math tex={String.raw`\mathbf{n}`} /> es lo mismo que girar π en torno a
+    <Math tex={String.raw`-\mathbf{n}`} />, así que los puntos <strong>antípodas del borde están
+    pegados</strong>. Esa es la forma de <Math tex={String.raw`\mathrm{SO}(3)`} />.
+  </p>
+  <p>
+    Y explica el <G slug="espinor">truco del cinturón</G>: un giro de
+    <Math tex={String.raw`2\pi`} /> es un lazo que sale por un lado de la bola y reaparece por el
+    antípoda — <strong>no se puede contraer</strong>. Dos giros (<Math tex={String.raw`4\pi`} />) sí.
+    En lenguaje topológico, <Math tex={String.raw`\pi_1(\mathrm{SO}(3))=\mathbb{Z}_2`} />; y
+    <Math tex={String.raw`\mathrm{SU}(2)=S^3`} /> es su cobertura doble, sin ese defecto.
+  </p>
+
+  <SO3Variedad client:visible />
+
+  <h2>Fibrados: pegar una fibra en cada punto</h2>
+  <p>
+    Un <strong>fibrado</strong> pega una copia de la fibra sobre cada punto de la base. Si lo haces sin
+    torsión, obtienes un <em>producto</em>: base × fibra. Sobre un círculo con una fibra-segmento, eso
+    es un <strong>cilindro</strong> — un fibrado <em>trivial</em>. Pero puedes pegar las fibras con
+    media vuelta de torsión y obtener una <strong>banda de Möbius</strong>: un fibrado
+    <strong>no trivial</strong>.
+  </p>
+  <p>
+    ¿La diferencia que importa? Una <G slug="seccion">sección</G> —elegir un punto de la fibra sobre
+    cada punto de la base— puede recorrerse globalmente en el cilindro, pero en la Möbius
+    <strong>vuelve invertida</strong>: no hay sección global no nula. La torsión no se ve localmente;
+    es una propiedad <em>global</em>, topológica. (Es el primo del <G slug="teorema-de-poincare-hopf"
+      >no se puede peinar la esfera</G>.)
+  </p>
+
+  <FibradoMobius client:visible />
+
+  <h2>Conexión gauge: transporte paralelo en la fibra</h2>
+  <p>
+    Para comparar fibras en puntos distintos hace falta una <strong>conexión</strong>: una regla de
+    transporte paralelo <em>dentro</em> de la fibra. En física, esa conexión es el <strong>campo
+    gauge</strong> — por ejemplo, el potencial electromagnético <Math tex={String.raw`A`} />. Y su
+    <em>curvatura</em> es el campo de fuerzas:
+  </p>
+  <Math tex={String.raw`F = \mathrm{d}A + A\wedge A.`} block />
+  <p>
+    ¿Te suena? Es la <G slug="holonomia">holonomía</G> del Acto IV (curvatura = giro tras un lazo) y la
+    <G slug="cohomologia-de-de-rham">circulación</G> del Acto V, ahora en un círculo de fase
+    <Math tex={String.raw`U(1)`} />. La fibra es la fase de la función de onda; transportarla por un
+    lazo la hace girar; el giro es la holonomía.
+  </p>
+
+  <h2>El efecto Aharonov–Bohm</h2>
+  <p>
+    Aquí está el experimento que lo vuelve real. Un electrón rodea un solenoide con flujo magnético
+    <Math tex={String.raw`\Phi`} />, por una región donde el campo <Math tex={String.raw`\mathbf{B}`} />
+    es <strong>cero</strong>. Clásicamente no debería pasar nada. Pero su fase cambia — y el cambio es
+    exactamente la holonomía de la conexión gauge:
+  </p>
+  <Math tex={String.raw`\Delta\phi = \oint_{\text{lazo}} A = \Phi.`} block />
+  <p>
+    La fase detecta el flujo <em>encerrado</em> aunque el campo sea nulo en el camino, igual que la
+    <G slug="circulacion">circulación del campo vórtice</G> detectaba el agujero. Es la misma
+    <G slug="fase-de-berry">fase geométrica</G> de Berry, vestida de electromagnetismo: la luz y la
+    materia hacen <em>transporte paralelo</em> en espacios internos.
+  </p>
+
+  <GaugeAharonov client:visible />
+
+  <h2>Telón</h2>
+  <p>
+    Lo que parecía la jerga más abstracta de la física —fibrados, conexiones gauge, grupos de
+    estructura— resulta ser el mismo puñado de imágenes que recorrió toda la obra: pegar fibras,
+    transportar, medir el giro. La geometría de Needham no solo se <em>ve</em>: <strong>llega hasta el
+    Modelo Estándar</strong>.
+  </p>
+
+  <p class="back">
+    <a href={home}>← Volver a los actos</a> · <a href={link('actos/grupos-de-lie')}>Acto VII: grupos de Lie</a>
+    · <a href={link('actos/transporte-paralelo')}>Acto IV: holonomía</a>
+  </p>
+</Base>
+
+<style>
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

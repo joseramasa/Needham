@@ -5,7 +5,8 @@ export type Categoria =
   | 'Transporte paralelo'
   | 'Formas'
   | 'Cuántica'
-  | 'Grupos de Lie';
+  | 'Grupos de Lie'
+  | 'Fibrados y gauge';
 
 export interface Termino {
   termino: string;
@@ -23,6 +24,7 @@ export const categorias: Categoria[] = [
   'Formas',
   'Cuántica',
   'Grupos de Lie',
+  'Fibrados y gauge',
 ];
 
 // Ordenados por categoría; el buscador permite filtrar y buscar texto.
@@ -658,5 +660,52 @@ export const glosario: Termino[] = [
     cat: 'Grupos de Lie',
     def: 'El cielo de un observador, visto como esfera de Riemann. Un boost de Lorentz actúa sobre ella como una transformación de Möbius: las estrellas se agolpan hacia la dirección del movimiento (aberración). SL(2,ℂ) → Möbius.',
     rel: ['Grupo de Lorentz', 'Transformación de Möbius', 'Esfera de Bloch'],
+  },
+
+  // ---------- Acto VIII: fibrados y gauge ----------
+  {
+    termino: 'Variedad de grupo',
+    cat: 'Fibrados y gauge',
+    def: 'Un grupo de Lie es también un espacio curvo. SU(2) es la 3-esfera S³; SO(3) es la bola de radio π con los puntos antípodas del borde identificados; U(1) es el círculo. La forma del grupo codifica su topología.',
+    rel: ['Grupo de Lie', 'Grupo fundamental', 'Fibración de Hopf'],
+  },
+  {
+    termino: 'Grupo fundamental',
+    cat: 'Fibrados y gauge',
+    def: 'π₁: clasifica los lazos de un espacio según si se pueden contraer a un punto. Para SO(3) es ℤ₂: un giro de 2π es un lazo no contráctil, pero 4π sí — exactamente el truco del cinturón y el espinor.',
+    formula: String.raw`\pi_1(\mathrm{SO}(3)) = \mathbb{Z}_2`,
+    rel: ['Variedad de grupo', 'Espinor'],
+  },
+  {
+    termino: 'Fibrado',
+    cat: 'Fibrados y gauge',
+    def: 'Un espacio que pega una «fibra» (otro espacio) sobre cada punto de una base. Localmente es un producto base×fibra; globalmente puede tener torsión. La fibra de un fibrado principal es un grupo de Lie.',
+    rel: ['Fibrado trivial y no trivial', 'Conexión gauge', 'Fibración de Hopf'],
+  },
+  {
+    termino: 'Fibrado trivial y no trivial',
+    cat: 'Fibrados y gauge',
+    def: 'Trivial = producto global, como el cilindro (base círculo × fibra segmento). No trivial = retorcido, como la banda de Möbius: no admite una sección global no nula. La torsión es topología.',
+    rel: ['Fibrado', 'Sección'],
+  },
+  {
+    termino: 'Sección',
+    cat: 'Fibrados y gauge',
+    def: 'Una elección continua de un punto de la fibra sobre cada punto de la base (un «campo»). En un fibrado no trivial puede no existir una sección global no nula (Möbius, bola peluda).',
+    rel: ['Fibrado', 'Fibrado trivial y no trivial'],
+  },
+  {
+    termino: 'Conexión gauge',
+    cat: 'Fibrados y gauge',
+    def: 'Una regla de transporte paralelo dentro de las fibras: cómo «alinear» fibras vecinas al moverse por la base. En física es el potencial gauge (p. ej. el potencial electromagnético A). Su curvatura F=dA+A∧A es el campo de fuerzas.',
+    formula: String.raw`F = \mathrm{d}A + A\wedge A`,
+    rel: ['Conexión', 'Holonomía', 'Efecto Aharonov–Bohm'],
+  },
+  {
+    termino: 'Efecto Aharonov–Bohm',
+    cat: 'Fibrados y gauge',
+    def: 'La fase de un electrón que rodea un solenoide cambia según el flujo magnético encerrado, aunque el campo sea nulo en su camino. Es la holonomía de la conexión gauge: ∮A = flujo. Misma matemática que el campo vórtice (De Rham) y la fase de Berry.',
+    formula: String.raw`\Delta\phi = \oint A = \Phi`,
+    rel: ['Conexión gauge', 'Holonomía', 'Circulación', 'Fase de Berry'],
   },
 ];
