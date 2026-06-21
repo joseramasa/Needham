@@ -6,6 +6,9 @@ import EsferaBloch from '../../components/viz/EsferaBloch.svelte';
 import FaseDeBerry from '../../components/viz/FaseDeBerry.svelte';
 import TrucoDelCinturon from '../../components/viz/TrucoDelCinturon.svelte';
 import FibracionHopf from '../../components/viz/FibracionHopf.svelte';
+import PrecesionEspin from '../../components/viz/PrecesionEspin.svelte';
+import Entrelazamiento from '../../components/viz/Entrelazamiento.svelte';
+import Trenzas from '../../components/viz/Trenzas.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -92,6 +95,56 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   </p>
 
   <FibracionHopf client:visible />
+
+  <h2>El espín en movimiento: precesión y Rabi</h2>
+  <p>
+    Pon el espín en un campo magnético <Math tex={String.raw`\mathbf{B}`} />. Su vector de Bloch no se
+    alinea sin más: <strong>precesa</strong> alrededor de <Math tex={String.raw`\mathbf{B}`} /> a la
+    frecuencia de Larmor, como una peonza — la ecuación es la misma que la de un giroscopio:
+  </p>
+  <Math tex={String.raw`\frac{\mathrm{d}\mathbf{S}}{\mathrm{d}t} = \gamma\,\mathbf{B}\times\mathbf{S}.`} block />
+  <p>
+    Y si además aplicas un campo oscilante en <strong>resonancia</strong> con esa frecuencia, el espín
+    espiralea del polo norte al sur y vuelta: son las <strong>oscilaciones de Rabi</strong>, el latido
+    que hay detrás de toda puerta cuántica real y de la resonancia magnética.
+  </p>
+
+  <PrecesionEspin client:visible />
+
+  <h2>Entrelazamiento: cuando una esfera no basta</h2>
+  <p>
+    Dos cúbits <em>independientes</em> son dos puntos en dos esferas de Bloch. Pero el corazón de la
+    cuántica es el <strong>entrelazamiento</strong>, y ahí la imagen se rompe de forma reveladora.
+    Toma el estado <Math tex={String.raw`\cos\eta\,|00\rangle + \sin\eta\,|11\rangle`} /> y aumenta
+    <Math tex={String.raw`\eta`} />: el estado conjunto sigue siendo <em>puro</em> (perfectamente
+    definido), pero cada cúbit por separado se vuelve <strong>mixto</strong> — su flecha de Bloch
+    <em>se encoge hacia el centro</em> hasta desaparecer en el estado de Bell.
+  </p>
+  <Math tex={String.raw`|\mathbf{S}_A| = |\cos 2\eta|, \qquad \text{concurrencia } C = \sin 2\eta.`} block />
+  <p>
+    La información no está en las partes, sino en la <em>correlación</em>: el todo es nítido aunque
+    sus mitades sean borrosas. Eso no cabe en una sola esfera — el entrelazamiento es geometría
+    <em>bipartita</em>.
+  </p>
+
+  <Entrelazamiento client:visible />
+
+  <h2>Trenzas y aniones: estadística topológica</h2>
+  <p>
+    Última parada, y vuelve el <G slug="espinor">espinor</G>. En tres dimensiones, intercambiar dos
+    partículas idénticas dos veces equivale a no hacer nada. En <strong>dos</strong> dimensiones, no:
+    los caminos que las intercambian forman el <strong>grupo de trenzas</strong>, y trenzar es
+    <em>no conmutativo</em> — el orden de los cruces importa.
+  </p>
+  <Math tex={String.raw`\sigma_i\,\sigma_{i+1}\,\sigma_i = \sigma_{i+1}\,\sigma_i\,\sigma_{i+1} \quad(\text{Yang–Baxter}).`} block />
+  <p>
+    Las partículas que recuerdan cómo fueron trenzadas son los <strong>aniones</strong>: ni bosones ni
+    fermiones, con una fase (o una matriz) por cada cruce. Es el mismo tipo de obstrucción topológica
+    que el <G slug="espinor">truco del cinturón</G> —ambos viven en el grupo fundamental
+    <Math tex={String.raw`\pi_1`} />— y es la base de la computación cuántica topológica.
+  </p>
+
+  <Trenzas client:visible />
 
   <h2>El círculo se cierra</h2>
   <p>
