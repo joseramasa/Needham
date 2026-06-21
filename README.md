@@ -9,20 +9,27 @@ intuición aparece sola.
 
 ## Estado
 
-Los **cinco actos** están disponibles, cada uno con visualizaciones interactivas, más un glosario
-transversal:
+**Los cinco actos del libro**, cada uno con varias visualizaciones interactivas:
 
 - ✅ **Acto I — La naturaleza del espacio**: círculo intrínseco · triángulo esférico (Girard)
-- ✅ **Acto II — La métrica**: disco de Poincaré · proyección estereográfica · pseudoesfera
-- ✅ **Acto III — Curvatura**: curvaturas principales · Theorema Egregium · mapa de Gauss · toro de Gauss–Bonnet
-- ✅ **Acto IV — Transporte paralelo**: transporte en la esfera · cono que se despliega · desviación geodésica
-- ✅ **Acto V — Formas**: 1-formas como pila de láminas · producto cuña · Maxwell en dos líneas
-- ✅ **Glosario** (50 términos, con buscador y filtro por categoría)
+- ✅ **Acto II — La métrica**: disco de Poincaré · estereográfica · pseudoesfera · Möbius · semiplano
+- ✅ **Acto III — Curvatura**: curvaturas principales · Theorema Egregium · mapa de Gauss · toro de Gauss–Bonnet · bola peluda (Poincaré–Hopf) · operador de forma · Clairaut · Umlaufsatz
+- ✅ **Acto IV — Transporte paralelo**: transporte en la esfera · cono que se despliega · desviación geodésica · derivada covariante · relatividad general · corchete de Lie
+- ✅ **Acto V — Formas**: 1-formas como láminas · producto cuña · operador de Hodge · campo vórtice (De Rham) · tensor métrico · marco de Cartan
 
-13 visualizaciones interactivas en total.
+**Tres actos puente, más allá del libro** (claramente etiquetados como extensión):
 
-Las visualizaciones son matemáticamente exactas (p. ej., el transporte paralelo es la rotación sobre
-el eje de cada círculo máximo; el doblado del Theorema Egregium es una isometría exacta).
+- ✅ **Acto VI — De la geometría a la cuántica**: esfera de Bloch · fase de Berry · truco del cinturón · fibración de Hopf · precesión/Rabi · entrelazamiento · trenzas/aniones
+- ✅ **Acto VII — Grupos de Lie**: mapa exponencial · boost de Lorentz · esfera celeste
+- ✅ **Acto VIII — Fibrados y gauge**: SO(3) como variedad · cilindro vs Möbius · Aharonov–Bohm
+
+Más un **glosario** de ~100 términos (8 categorías, con buscador y filtro). **~40 visualizaciones
+interactivas** en total.
+
+Las visualizaciones son matemáticamente exactas cuando hay fórmula cerrada (p. ej., el transporte
+paralelo es la rotación sobre el eje de cada círculo máximo; el doblado del *Theorema Egregium* es una
+isometría exacta) y numéricas declaradas cuando hace falta integrar (geodésica del embudo de Flamm,
+etc.). Las animaciones respetan `prefers-reduced-motion`.
 
 ## Tecnología
 
