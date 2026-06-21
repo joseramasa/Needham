@@ -4,7 +4,8 @@ export type Categoria =
   | 'Curvatura'
   | 'Transporte paralelo'
   | 'Formas'
-  | 'Cuántica';
+  | 'Cuántica'
+  | 'Grupos de Lie';
 
 export interface Termino {
   termino: string;
@@ -21,6 +22,7 @@ export const categorias: Categoria[] = [
   'Transporte paralelo',
   'Formas',
   'Cuántica',
+  'Grupos de Lie',
 ];
 
 // Ordenados por categoría; el buscador permite filtrar y buscar texto.
@@ -615,5 +617,46 @@ export const glosario: Termino[] = [
     cat: 'Cuántica',
     def: 'Partícula de 2D que no es bosón ni fermión: al trenzar dos de ellas, el estado adquiere una fase (o una matriz) arbitraria. Recuerda su historia de trenzado; base de la computación cuántica topológica.',
     rel: ['Grupo de trenzas', 'Espinor'],
+  },
+
+  // ---------- Acto VII: grupos de Lie ----------
+  {
+    termino: 'Grupo de Lie',
+    cat: 'Grupos de Lie',
+    def: 'Grupo de simetrías continuas que además es una superficie suave (variedad): rotaciones SO(3), SU(2), el grupo de Lorentz... Combinar simetrías y derivarlas son operaciones compatibles.',
+    rel: ['Álgebra de Lie', 'Mapa exponencial', 'Grupo de Lorentz'],
+  },
+  {
+    termino: 'Álgebra de Lie',
+    cat: 'Grupos de Lie',
+    def: 'El espacio tangente al grupo en la identidad: sus «generadores» (velocidades de simetría). Su estructura la fija el corchete de Lie [X,Y]; el mapa exponencial la devuelve al grupo.',
+    formula: String.raw`[X,Y] = XY - YX`,
+    rel: ['Grupo de Lie', 'Mapa exponencial', 'Corchete de Lie'],
+  },
+  {
+    termino: 'Mapa exponencial',
+    cat: 'Grupos de Lie',
+    def: 'Lleva un generador X del álgebra a un subgrupo uniparamétrico exp(tX) del grupo: la curva de simetrías que X genera. Para una rotación da un giro; para un boost, una rotación hiperbólica.',
+    formula: String.raw`\exp(tX) = \sum_{n\ge 0} \frac{(tX)^n}{n!}`,
+    rel: ['Álgebra de Lie', 'Grupo de Lie', 'Rapidez'],
+  },
+  {
+    termino: 'Grupo de Lorentz',
+    cat: 'Grupos de Lie',
+    def: 'Las simetrías del espaciotiempo de Minkowski: rotaciones y boosts que preservan el intervalo y el cono de luz. Su cobertura doble es SL(2,ℂ), como SU(2) lo es de SO(3).',
+    rel: ['Rapidez', 'Esfera celeste', 'Ecuación de campo de Einstein'],
+  },
+  {
+    termino: 'Rapidez',
+    cat: 'Grupos de Lie',
+    def: 'El «ángulo hiperbólico» de un boost de Lorentz: tanh φ = v/c. A diferencia de las velocidades, las rapideces se SUMAN, y el boost es una rotación hiperbólica del diagrama de Minkowski.',
+    formula: String.raw`\tanh\varphi = v/c`,
+    rel: ['Grupo de Lorentz', 'Mapa exponencial'],
+  },
+  {
+    termino: 'Esfera celeste',
+    cat: 'Grupos de Lie',
+    def: 'El cielo de un observador, visto como esfera de Riemann. Un boost de Lorentz actúa sobre ella como una transformación de Möbius: las estrellas se agolpan hacia la dirección del movimiento (aberración). SL(2,ℂ) → Möbius.',
+    rel: ['Grupo de Lorentz', 'Transformación de Möbius', 'Esfera de Bloch'],
   },
 ];

@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
+import ExponencialDeLie from '../../components/viz/ExponencialDeLie.svelte';
+import BoostLorentz from '../../components/viz/BoostLorentz.svelte';
+import EsferaCeleste from '../../components/viz/EsferaCeleste.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto VII · Grupos de Lie — Geometría Visual"
+  description="Más allá de Needham: el mapa exponencial, el boost de Lorentz como rotación hiperbólica y la esfera celeste como Möbius."
+>
+  <p class="eyebrow">Acto VII · Más allá del libro</p>
+  <h1>Grupos de Lie</h1>
+  <p class="lede">
+    La simetría continua tiene forma. Y esa forma une las rotaciones, el espín cuántico y la
+    relatividad de Einstein en un solo objeto.
+  </p>
+
+  <div class="nota">
+    <strong>Aviso.</strong> Otra extensión más allá del libro. Pero es el cierre natural: ya viste
+    rotaciones (geometría), <G slug="su-2-y-so-3">SU(2)</G> (espín), Lorentz
+    (<a href={link('actos/transporte-paralelo')}>relatividad</a>) y las
+    <G slug="transformacion-de-mobius">Möbius</G> (Acto II). Todos son <strong>grupos de Lie</strong>,
+    y aquí se reconocen como parientes.
+  </p>
+
+  <h2>Un grupo que también es una superficie</h2>
+  <p>
+    Un <strong>grupo de Lie</strong> es un conjunto de simetrías que se combinan (como todo grupo) pero
+    que además forman una <em>variedad suave</em>: puedes derivar. Su espacio tangente en la identidad
+    es el <strong>álgebra de Lie</strong> — los «generadores», las velocidades de simetría. Y su
+    estructura entera está en una sola operación que ya conoces del
+    <G slug="corchete-de-lie">Acto IV</G>: el corchete de Lie
+    <Math tex={String.raw`[X,Y]=XY-YX`} />.
+  </p>
+
+  <h2>Del álgebra al grupo: el mapa exponencial</h2>
+  <p>
+    ¿Cómo se vuelve del álgebra (los generadores) al grupo (las simetrías)? Con el
+    <strong>mapa exponencial</strong>: cada generador <Math tex={String.raw`X`} /> genera un
+    <em>subgrupo uniparamétrico</em> <Math tex={String.raw`\exp(tX)`} />, la curva de simetrías que va
+    desplegando. Y aquí reaparece la trichotomía de toda la obra: según el generador, la órbita es un
+    <strong>círculo</strong> (rotación, elíptico), una <strong>recta</strong> (parabólico) o una
+    <strong>hipérbola</strong> (boost, hiperbólico).
+  </p>
+  <Math tex={String.raw`\exp(tX) = I + tX + \tfrac{1}{2}(tX)^2 + \cdots`} block />
+
+  <ExponencialDeLie client:visible />
+
+  <h2>El boost de Lorentz es una rotación hiperbólica</h2>
+  <p>
+    El grupo de <strong>Lorentz</strong> son las simetrías del espaciotiempo: rotaciones del espacio y
+    <em>boosts</em> (cambios de velocidad). Un boost no es más que una <strong>rotación
+    hiperbólica</strong> del diagrama de Minkowski, con un «ángulo» llamado <strong>rapidez</strong>
+    <Math tex={String.raw`\varphi`} />:
+  </p>
+  <Math tex={String.raw`\begin{aligned} ct' &= ct\,\cosh\varphi - x\,\sinh\varphi \\ x' &= x\,\cosh\varphi - ct\,\sinh\varphi \end{aligned} \qquad \tanh\varphi = \frac{v}{c}.`} block />
+  <p>
+    Los ejes de espacio y tiempo se cierran como tijeras hacia el cono de luz, que queda
+    <em>invariante</em>. Y lo bello: las velocidades no se suman, pero las <strong>rapideces
+    sí</strong> — porque componer dos boosts es sumar dos ángulos hiperbólicos. Es la geometría
+    hiperbólica del <G slug="plano-hiperbolico">Acto II</G>, con un signo cambiado en la métrica.
+  </p>
+
+  <BoostLorentz client:visible />
+
+  <h2>La esfera celeste: Lorentz = Möbius</h2>
+  <p>
+    Y el final, el que habría hecho sonreír a Penrose — a quien Needham dedica el libro. Mira el
+    cielo: las estrellas son puntos en una esfera, la <strong>esfera celeste</strong>, que es otra vez
+    la <G slug="esfera-de-bloch">esfera de Riemann</G>. ¿Qué le hace a esa esfera un boost de Lorentz?
+    Actúa <strong>exactamente como una transformación de Möbius</strong>: las estrellas se
+    <em>agolpan</em> hacia la dirección del movimiento (la aberración de la luz).
+  </p>
+  <p>
+    Detrás está el isomorfismo <Math tex={String.raw`\mathrm{SL}(2,\mathbb{C}) \to \text{Lorentz}`} />:
+    el mismo tipo de cobertura doble que <Math tex={String.raw`\mathrm{SU}(2)\to\mathrm{SO}(3)`} /> del
+    Acto VI, pero ahora para el espaciotiempo. El espín, las Möbius, la relatividad y la geometría de
+    la esfera son, literalmente, la misma matemática.
+  </p>
+
+  <EsferaCeleste client:visible />
+
+  <h2>Telón final</h2>
+  <p>
+    Empezamos preguntando si el espacio es plano y terminamos viendo el cielo deformarse al correr.
+    Entre medias, una sola idea recorrió siete actos: que la geometría —la curvatura, la holonomía,
+    las formas, la simetría— no se manipula, <strong>se ve</strong>. Es la apuesta de Needham, llevada
+    hasta la física del siglo XX.
+  </p>
+
+  <p class="back">
+    <a href={home}>← Volver a los actos</a> · <a href={link('actos/cuantica-espinores')}>Acto VI: cuántica</a>
+    · <a href={link('actos/la-metrica')}>Acto II: Möbius</a>
+  </p>
+</Base>
+
+<style>
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

@@ -52,4 +52,12 @@ export const actos: Acto[] = [
     estado: 'disponible',
     extra: true,
   },
+  {
+    num: 'VII',
+    titulo: 'Grupos de Lie',
+    subtitulo: 'El mapa exponencial, el boost de Lorentz y la esfera celeste',
+    href: 'actos/grupos-de-lie',
+    estado: 'disponible',
+    extra: true,
+  },
 ];

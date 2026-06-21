@@ -52,19 +52,21 @@ const disponibles = actos.filter((a) => a.estado === 'disponible');
     }
   </ol>
 
-  {
-    actos
-      .filter((a) => a.extra)
-      .map((a) => (
-        <p class="puente">
-          <strong>Y un sexto acto, más allá del libro:</strong>{' '}
-          <a href={link(a.href!)}>Acto {a.num} — {a.titulo}</a>. Needham no trata cuántica ni
-          espinores, pero la geometría de los actos II y IV <em>es</em> su maquinaria: la esfera de
-          Bloch es la esfera de Riemann, y la fase de Berry es la holonomía. Este acto tiende ese
-          puente.
-        </p>
-      ))
-  }
+  <p class="puente">
+    <strong>Y, más allá del libro,</strong> dos actos puente que muestran que esta misma geometría es
+    el lenguaje de la física moderna — Needham no los trata, pero salen solos de los actos II y IV:
+  </p>
+  <ul class="puente-list">
+    {
+      actos
+        .filter((a) => a.extra)
+        .map((a) => (
+          <li>
+            <a href={link(a.href!)}>Acto {a.num} — {a.titulo}</a>: {a.subtitulo}.
+          </li>
+        ))
+    }
+  </ul>
 
   <h2>Cómo está hecho</h2>
   <p>
