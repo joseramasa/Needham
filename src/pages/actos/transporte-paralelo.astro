@@ -4,6 +4,8 @@ import Math from '../../components/Math.astro';
 import TransporteEsfera from '../../components/viz/TransporteEsfera.svelte';
 import ConoDesenrollado from '../../components/viz/ConoDesenrollado.svelte';
 import DesviacionGeodesica from '../../components/viz/DesviacionGeodesica.svelte';
+import DerivadaCovariante from '../../components/viz/DerivadaCovariante.svelte';
+import RelatividadGeneral from '../../components/viz/RelatividadGeneral.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -214,6 +216,72 @@ const home = base.replace(/\/$/, '') + '/';
     <Math tex={String.raw`d^2\xi/ds^2 = -\mathcal{K}\,\xi`} /> —ahora con el tensor de Riemann en el
     papel de <Math tex={String.raw`\mathcal{K}`} />— estira y comprime el agua.
   </p>
+
+  <h2>La derivada covariante y los símbolos de Christoffel</h2>
+  <p>
+    Hasta ahora «no girar» ha sido una intuición. La <strong>derivada covariante</strong>
+    <Math tex={String.raw`\nabla_{\!\mathbf{v}}\,\mathbf{v}`} /> la convierte en cálculo. La receta es
+    literalmente la construcción extrínseca de antes: <em>deriva y proyecta al plano tangente</em>.
+    Si recorres una curva sobre la superficie con velocidad <Math tex={String.raw`\mathbf{v}`} />, su
+    aceleración total <Math tex={String.raw`\mathbf{a}`} /> apunta en general fuera de la superficie;
+    la derivada covariante es solo su <strong>parte tangente</strong>,
+  </p>
+  <Math
+    tex={String.raw`\nabla_{\!\mathbf{v}}\,\mathbf{v} \;=\; \mathbf{a} \;-\; (\mathbf{a}\cdot\mathbf{n})\,\mathbf{n} \;=\; \mathrm{proj}_{T_p}\,\mathbf{a}.`}
+    block
+  />
+  <p>
+    La componente normal <Math tex={String.raw`(\mathbf{a}\cdot\mathbf{n})\,\mathbf{n}`} /> es «lo que la
+    superficie obliga»: la fuerza que te mantiene pegado a ella, que no se siente como aceleración
+    propia. Lo que queda —la parte tangente— es la verdadera aceleración intrínseca. Y aquí está la
+    definición que cierra el Acto IV: una curva es una <strong>geodésica</strong> exactamente cuando su
+    derivada covariante se anula,
+  </p>
+  <Math tex={String.raw`\nabla_{\!\mathbf{v}}\,\mathbf{v} \;=\; 0 \quad\Longleftrightarrow\quad \text{geodésica}.`} block />
+  <p>
+    En coordenadas, la derivada covariante necesita saber cómo giran los propios vectores de la base al
+    desplazarse: esas componentes son los <strong>símbolos de Christoffel</strong>
+    <Math tex={String.raw`\Gamma^{k}_{ij}`} />, definidos por
+    <Math tex={String.raw`\nabla_{\!\partial_i}\,\partial_j = \Gamma^{k}_{ij}\,\partial_k`} />. No son un
+    tensor —dependen del sistema de coordenadas— pero codifican toda la <em>conexión</em>: la regla que
+    dice qué significa «paralelo». El transporte paralelo es el caso <Math tex={String.raw`\nabla \mathbf{V}=0`} />,
+    el mismo que animamos al principio. Mueve la colatitud del paralelo y observa cómo la proyección
+    tangente —la curvatura geodésica <Math tex={String.raw`|\cot\theta_0|`} />— cae a cero justo en el
+    ecuador:
+  </p>
+
+  <DerivadaCovariante client:visible />
+
+  <h2>La relatividad general: la gravedad es curvatura</h2>
+  <p>
+    Einstein tomó esta maquinaria y la elevó al espaciotiempo. Su punto de partida es el
+    <strong>principio de equivalencia</strong>: dentro de un ascensor en caída libre no hay forma de
+    distinguir la gravedad de la ausencia de fuerzas. La conclusión es radical: la gravedad
+    <em>no es una fuerza</em>. Los cuerpos en caída libre no son empujados por nada; simplemente siguen
+    <strong>geodésicas</strong> —las trayectorias más rectas posibles— en un espaciotiempo
+    <strong>curvado</strong> por la materia y la energía.
+  </p>
+  <p>
+    El <strong>embudo de Flamm</strong> de abajo es la rebanada puramente <em>espacial</em> de la
+    geometría de Schwarzschild alrededor de una masa. Una geodésica que pasa cerca se curva hacia el
+    centro: así es como la gravedad desvía la luz de las estrellas, confirmado por Eddington en 1919.
+    Las <strong>mareas gravitatorias</strong> que estiran los océanos son la
+    <em>desviación geodésica</em> de la sección anterior —la ecuación de Jacobi
+    <Math tex={String.raw`\,d^2\xi/ds^2 = -\mathcal{K}\,\xi\,`} /> con el tensor de Riemann en el papel de
+    la curvatura.
+  </p>
+  <p>
+    Todo se condensa en la <strong>ecuación de campo de Einstein</strong>, que en forma geométrica dice
+    que la curvatura del espaciotiempo está determinada por su contenido de materia y energía:
+  </p>
+  <Math tex={String.raw`G_{\mu\nu} \;=\; R_{\mu\nu} - \tfrac{1}{2} R\, g_{\mu\nu} \;=\; 8\pi\, T_{\mu\nu}.`} block />
+  <p>
+    A la izquierda, la geometría (la curvatura de Ricci); a la derecha, la materia. «El espaciotiempo le
+    dice a la materia cómo moverse; la materia le dice al espaciotiempo cómo curvarse.» Mueve el
+    parámetro de impacto y mira la luz doblarse:
+  </p>
+
+  <RelatividadGeneral client:visible />
 
   <h2>Hacia dónde lleva esto</h2>
   <p>

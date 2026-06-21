@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import UnaForma from '../../components/viz/UnaForma.svelte';
 import ProductoCuna from '../../components/viz/ProductoCuna.svelte';
+import OperadorEstrella from '../../components/viz/OperadorEstrella.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -91,6 +92,42 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <p>
     «Lo que pasa en el borde es la integral de la derivada en el interior.» Una línea que contiene a
     todos los teoremas integrales que se estudian por separado durante años.
+  </p>
+
+  <h2>El operador estrella de Hodge</h2>
+  <p>
+    Hasta ahora <Math tex={String.raw`\mathrm{d}`} /> y <Math tex={String.raw`\wedge`} /> no han
+    necesitado una <strong>métrica</strong>: no han medido longitudes ni ángulos. El
+    <strong>operador estrella de Hodge</strong> <Math tex={String.raw`\star`} /> es justo la pieza que
+    sí la usa. Toma una <Math tex={String.raw`p`} />-forma y devuelve la
+    <Math tex={String.raw`(n-p)`} />-forma «complementaria», la que ocupa las direcciones que faltan
+    para llenar el espacio. En <Math tex={String.raw`n`} /> dimensiones,
+    <Math tex={String.raw`\star:\Omega^p \to \Omega^{\,n-p}`} />.
+  </p>
+  <p>
+    En el plano <Math tex={String.raw`(n=2)`} /> esto es geométricamente nítido: <Math tex={String.raw`\star`} />
+    gira el peine de láminas de una 1-forma <strong>90°</strong>, emparejándola con su
+    perpendicular. Sobre las formas elementales,
+  </p>
+  <Math tex={String.raw`\star\,\mathrm{d}x = \mathrm{d}y, \qquad \star\,\mathrm{d}y = -\,\mathrm{d}x, \qquad \star\star = -1.`} block />
+  <p>
+    Aplicar <Math tex={String.raw`\star`} /> dos veces es girar 180°, y por eso
+    <Math tex={String.raw`\star\star\alpha = -\alpha`} /> sobre 1-formas en 2D. Arrastra el gradiente
+    de <Math tex={String.raw`\alpha`} /> y observa cómo su dual <Math tex={String.raw`\star\alpha`} />
+    lo sigue siempre en ángulo recto:
+  </p>
+
+  <OperadorEstrella client:visible />
+
+  <p>
+    Sin métrica no hay <Math tex={String.raw`\star`} />: hace falta saber qué es «perpendicular» y qué
+    es «unidad». A cambio, <Math tex={String.raw`\star`} /> define la
+    <strong>forma de volumen</strong> <Math tex={String.raw`\star 1 = \mathrm{d}x\wedge\mathrm{d}y`} />
+    (en general <Math tex={String.raw`\mathrm{d}x^1\wedge\cdots\wedge\mathrm{d}x^n`} />), la que mide el
+    tamaño orientado del espacio. Y es el ingrediente que faltaba para cerrar Maxwell: en
+    <Math tex={String.raw`\mathrm{d}{\star}F = J`} /> la corriente vive del lado del
+    <Math tex={String.raw`\star`} />, precisamente porque liga el campo con la métrica del
+    espaciotiempo.
   </p>
 
   <h2>El telón: Maxwell en dos líneas</h2>

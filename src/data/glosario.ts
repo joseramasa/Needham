@@ -353,4 +353,47 @@ export const glosario: Termino[] = [
     formula: String.raw`u \wedge v = u_x v_y - u_y v_x = \det[\,u\;\, v\,]`,
     rel: ['Producto cuña', '2-forma'],
   },
+
+  // ---------- Tercera tanda: conexión, RG, Hodge ----------
+  {
+    termino: 'Símbolos de Christoffel',
+    cat: 'Transporte paralelo',
+    def: 'Las componentes de la conexión en un sistema de coordenadas: dicen cómo giran los vectores de la base al desplazarse, y por tanto cómo calcular la derivada covariante. No forman un tensor (dependen de las coordenadas).',
+    formula: String.raw`\Gamma^{k}_{ij}`,
+    rel: ['Derivada covariante', 'Conexión', 'Geodésica'],
+  },
+  {
+    termino: 'Conexión',
+    cat: 'Transporte paralelo',
+    def: 'La regla que define qué significa «paralelo» sobre una superficie curva: cómo comparar vectores en puntos distintos. Se concreta en la derivada covariante y los símbolos de Christoffel; el transporte paralelo es su caso ∇V=0.',
+    formula: String.raw`\nabla V = 0`,
+    rel: ['Símbolos de Christoffel', 'Derivada covariante', 'Transporte paralelo'],
+  },
+  {
+    termino: 'Principio de equivalencia',
+    cat: 'Transporte paralelo',
+    def: 'Localmente, la gravedad es indistinguible de la aceleración: en caída libre no se siente ninguna fuerza. De ahí Einstein concluye que la gravedad no es una fuerza sino curvatura, y que los cuerpos en caída libre siguen geodésicas.',
+    rel: ['Geodésica', 'Ecuación de campo de Einstein', 'Desviación geodésica'],
+  },
+  {
+    termino: 'Ecuación de campo de Einstein',
+    cat: 'Transporte paralelo',
+    def: 'La ley de la relatividad general: la curvatura del espaciotiempo (lado geométrico) está determinada por la materia y la energía que contiene (lado físico).',
+    formula: String.raw`G_{\mu\nu} = R_{\mu\nu} - \tfrac{1}{2} R\, g_{\mu\nu} = 8\pi\, T_{\mu\nu}`,
+    rel: ['Principio de equivalencia', 'Desviación geodésica', 'Tensor de Riemann'],
+  },
+  {
+    termino: 'Operador de Hodge',
+    cat: 'Formas',
+    def: 'Operador ⋆ que lleva una p-forma a la (n−p)-forma complementaria; necesita una métrica. En el plano gira el peine de una 1-forma 90° (su perpendicular) y cumple ⋆⋆=−1 sobre 1-formas. Es la pieza que cierra las ecuaciones de Maxwell (d⋆F=J).',
+    formula: String.raw`\star:\Omega^p\to\Omega^{\,n-p},\quad \star\mathrm{d}x=\mathrm{d}y`,
+    rel: ['Forma de volumen', '1-forma', 'Producto cuña'],
+  },
+  {
+    termino: 'Forma de volumen',
+    cat: 'Formas',
+    def: 'n-forma que mide el tamaño orientado del espacio; es el Hodge dual de la función constante 1. Requiere métrica y orientación.',
+    formula: String.raw`\star 1 = \mathrm{d}x^1\wedge\cdots\wedge\mathrm{d}x^n`,
+    rel: ['Operador de Hodge', 'Producto cuña'],
+  },
 ];
