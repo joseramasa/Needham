@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import TransporteEsfera from '../../components/viz/TransporteEsfera.svelte';
+import ConoDesenrollado from '../../components/viz/ConoDesenrollado.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -131,6 +132,39 @@ const home = base.replace(/\/$/, '') + '/';
     «La curvatura no es algo que le ocurra a las distancias; es algo que le ocurre a las
     direcciones.»
   </blockquote>
+
+  <h2>El truco del cono que se despliega</h2>
+  <p>
+    El triángulo geodésico ya nos dio la regla, pero Needham guarda una idea aún más reveladora para
+    transportar un vector a lo largo de un <em>paralelo</em> (un círculo de latitud, que
+    <strong>no</strong> es una geodésica). El truco: apoya sobre ese paralelo el
+    <strong>cono tangente</strong> a la esfera. El cono toca la esfera exactamente en el paralelo, así
+    que <em>el transporte paralelo sobre la esfera coincide con el transporte sobre el cono</em>.
+  </p>
+  <p>
+    Y aquí está la magia: un cono tiene <strong>curvatura de Gauss nula</strong> — se puede
+    <em>desenrollar</em> hasta quedar plano sin estirar ni arrugar nada. Sobre el plano, el transporte
+    paralelo es trivial: el vector simplemente se mantiene constante. Pero al desplegar el cono, el
+    sector que obtienes <strong>no llega a cerrar los 360°</strong>. Ese «trozo de tarta» que falta es
+    exactamente la holonomía.
+  </p>
+
+  <ConoDesenrollado client:visible />
+
+  <p>
+    Para un paralelo a colatitud <Math tex={String.raw`\theta`} /> (medida desde el polo), la
+    generatriz del cono mide <Math tex={String.raw`\tan\theta`} />, el sector desplegado abarca
+    <Math tex={String.raw`2\pi\cos\theta`} /> y, por tanto, el déficit es
+  </p>
+  <Math
+    tex={String.raw`\text{holonomía} \;=\; 2\pi - 2\pi\cos\theta \;=\; 2\pi(1-\cos\theta) \;=\; \underbrace{\iint_{\text{casquete}} \mathcal{K}\, dA}_{\text{área encerrada}}.`}
+    block
+  />
+  <p>
+    Otra vez la misma ley —holonomía = área encerrada— pero ahora <em>vista</em> como un corte de
+    papel. Mueve la colatitud <Math tex={String.raw`\theta`} />: cuanto más abajo el paralelo, mayor
+    el casquete y mayor el déficit.
+  </p>
 
   <h2>Hacia dónde lleva esto</h2>
   <p>
