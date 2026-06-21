@@ -2,10 +2,11 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // --- Estado reactivo (Svelte 5 runes) ---
   let phi = $state(Math.PI / 2); // ángulo de longitud del triángulo (= holonomía)
-  let playing = $state(true);
+  let playing = $state(autoMotion());
   let t = $state(0); // progreso del recorrido [0,1]
   let speed = 0.0016;
 

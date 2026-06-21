@@ -2,9 +2,10 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   let u = $state(0); // 0 = retícula sobre la esfera · 1 = imagen proyectada en el plano
-  let projecting = $state(true);
+  let projecting = $state(autoMotion());
 
   let container;
   let updateFn;

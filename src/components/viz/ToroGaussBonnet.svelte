@@ -2,12 +2,13 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // Gauss–Bonnet global: la curvatura total ∮K dA = 2πχ depende solo de la
   // topología (nº de asas), no de la forma. Toro: χ=0 → total 0; lo positivo de
   // fuera cancela lo negativo de dentro. Esfera: χ=2 → total 4π.
   let shape = $state('toro'); // 'toro' | 'esfera'
-  let spinning = $state(true);
+  let spinning = $state(autoMotion());
 
   let container;
   let setShapeFn; // asignada en onMount

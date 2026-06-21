@@ -2,10 +2,11 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // --- Estado reactivo (Svelte 5 runes) ---
   let mode = $state('esfera'); // 'esfera' | 'plano' | 'silla'
-  let playing = $state(true);
+  let playing = $state(autoMotion());
   let u = $state(0); // progreso normalizado del recorrido [0,1]
   const speed = 0.0011;
 

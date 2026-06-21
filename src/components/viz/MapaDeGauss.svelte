@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // El mapa de Gauss n: superficie → esfera unidad. A la IZQUIERDA un montículo
   // gaussiano z=f(x,y); a la DERECHA la esfera de Gauss. Un punto P recorre un
@@ -9,7 +10,7 @@
   // esfera, y la curva imagen traza el barrido. K = dΩ/dA es el factor de
   // ampliación de área de este mapa.
   let rho = $state(0.9); // radio del lazo que recorre P (en el plano xy)
-  let spinning = $state(true);
+  let spinning = $state(autoMotion());
   let readK = $state(0); // curvatura de Gauss en P (se actualiza en el bucle)
 
   let container;

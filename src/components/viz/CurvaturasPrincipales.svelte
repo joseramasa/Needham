@@ -2,12 +2,13 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // Curvaturas principales (en el origen de z = ½(k1 x² + k2 y²)).
   let k1 = $state(1.0);
   let k2 = $state(-1.0);
   let phi = $state(0); // dirección del plano normal
-  let spinning = $state(true);
+  let spinning = $state(autoMotion());
 
   let container;
   let setSurfaceFn; // asignada en onMount

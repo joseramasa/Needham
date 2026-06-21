@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
 import UnaForma from '../../components/viz/UnaForma.svelte';
 import ProductoCuna from '../../components/viz/ProductoCuna.svelte';
 import OperadorEstrella from '../../components/viz/OperadorEstrella.svelte';
@@ -24,7 +25,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <h2>Una 1-forma no es una flecha</h2>
   <p>
     Estamos acostumbrados a que todo objeto «con dirección» sea un vector. Pero hay un personaje
-    distinto y más natural para medir: la <strong>1-forma</strong>. No la imagines como una flecha,
+    distinto y más natural para medir: la <strong><G slug="1-forma">1-forma</G></strong>. No la imagines como una flecha,
     sino como un <em>peine de láminas paralelas</em>. Lo que hace una 1-forma
     <Math tex={String.raw`\omega`} /> es <strong>contar</strong>: dado un vector
     <Math tex={String.raw`\mathbf{v}`} />, su valor <Math tex={String.raw`\omega(\mathbf{v})`} /> es el
@@ -48,9 +49,9 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
 
   <h2>2-formas: el producto cuña mide áreas</h2>
   <p>
-    Si una 1-forma cuenta láminas que un vector atraviesa, una <strong>2-forma</strong> cuenta
-    <em>tubos</em> que un par de vectores enhebra: mide <strong>área orientada</strong>. Se construye
-    con el <strong>producto cuña</strong> <Math tex={String.raw`\wedge`} />, que es
+    Si una 1-forma cuenta láminas que un vector atraviesa, una <strong><G slug="2-forma">2-forma</G></strong> cuenta
+    <em>tubos</em> que un par de vectores enhebra: mide <strong><G slug="area-orientada">área orientada</G></strong>. Se construye
+    con el <strong><G slug="producto-cuna">producto cuña</G></strong> <Math tex={String.raw`\wedge`} />, que es
     <em>antisimétrico</em>:
   </p>
   <Math tex={String.raw`\mathrm{d}x \wedge \mathrm{d}y \;=\; -\,\mathrm{d}y \wedge \mathrm{d}x, \qquad \mathrm{d}x \wedge \mathrm{d}x = 0.`} block />
@@ -77,7 +78,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     De <Math tex={String.raw`\mathrm{d}^2=0`} /> salen, como casos particulares,
     <Math tex={String.raw`\nabla\times(\nabla f)=\mathbf{0}`} /> y
     <Math tex={String.raw`\nabla\cdot(\nabla\times\mathbf{F})=0`} />. Las formas cuyo
-    <Math tex={String.raw`\mathrm{d}`} /> es cero se llaman <em>cerradas</em>; las que son
+    <Math tex={String.raw`\mathrm{d}`} /> es cero se llaman <G slug="forma-cerrada-y-exacta"><em>cerradas</em></G>; las que son
     <Math tex={String.raw`\mathrm{d}`} /> de algo, <em>exactas</em>. Toda exacta es cerrada; cuándo
     vale el recíproco lo decide la <strong>topología</strong> (cohomología de De Rham).
   </p>
@@ -86,7 +87,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <p>
     Gradiente, rotacional y divergencia son la misma <Math tex={String.raw`\mathrm{d}`} /> en grados
     distintos. Y los teoremas fundamental del cálculo, de Green, de Stokes y de Gauss son un único
-    enunciado, el <strong>teorema de Stokes generalizado</strong>:
+    enunciado, el <strong><G slug="teorema-de-stokes-generalizado">teorema de Stokes generalizado</G></strong>:
   </p>
   <Math tex={String.raw`\int_{\partial \mathcal{R}} \omega \;=\; \int_{\mathcal{R}} \mathrm{d}\omega.`} block />
   <p>
@@ -98,7 +99,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <p>
     Hasta ahora <Math tex={String.raw`\mathrm{d}`} /> y <Math tex={String.raw`\wedge`} /> no han
     necesitado una <strong>métrica</strong>: no han medido longitudes ni ángulos. El
-    <strong>operador estrella de Hodge</strong> <Math tex={String.raw`\star`} /> es justo la pieza que
+    <strong><G slug="operador-de-hodge">operador estrella de Hodge</G></strong> <Math tex={String.raw`\star`} /> es justo la pieza que
     sí la usa. Toma una <Math tex={String.raw`p`} />-forma y devuelve la
     <Math tex={String.raw`(n-p)`} />-forma «complementaria», la que ocupa las direcciones que faltan
     para llenar el espacio. En <Math tex={String.raw`n`} /> dimensiones,
@@ -122,7 +123,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <p>
     Sin métrica no hay <Math tex={String.raw`\star`} />: hace falta saber qué es «perpendicular» y qué
     es «unidad». A cambio, <Math tex={String.raw`\star`} /> define la
-    <strong>forma de volumen</strong> <Math tex={String.raw`\star 1 = \mathrm{d}x\wedge\mathrm{d}y`} />
+    <strong><G slug="forma-de-volumen">forma de volumen</G></strong> <Math tex={String.raw`\star 1 = \mathrm{d}x\wedge\mathrm{d}y`} />
     (en general <Math tex={String.raw`\mathrm{d}x^1\wedge\cdots\wedge\mathrm{d}x^n`} />), la que mide el
     tamaño orientado del espacio. Y es el ingrediente que faltaba para cerrar Maxwell: en
     <Math tex={String.raw`\mathrm{d}{\star}F = J`} /> la corriente vive del lado del

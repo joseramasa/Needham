@@ -2,10 +2,11 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // u máximo visible a lo largo de la cúspide (la trompeta tiende a y→∞).
   let uMax = $state(3.0);
-  let spin = $state(true);
+  let spin = $state(autoMotion());
 
   let container;
   let updateFn;

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
 import CirculoIntrinseco from '../../components/viz/CirculoIntrinseco.svelte';
 import TrianguloEsferico from '../../components/viz/TrianguloEsferico.svelte';
 
@@ -40,30 +41,30 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
 
   <h2>El exceso angular delata la curvatura</h2>
   <p>
-    Dibuja un triángulo cuyos lados sean geodésicas. En el plano, sus ángulos suman exactamente
+    Dibuja un triángulo cuyos lados sean <G slug="geodesica">geodésicas</G>. En el plano, sus ángulos suman exactamente
     <Math tex={String.raw`\pi`} />. En la esfera suman <em>más</em>; en el plano hiperbólico,
-    <em>menos</em>. Y la desviación no es vaga: el <strong>exceso angular</strong> es exactamente la
+    <em>menos</em>. Y la desviación no es vaga: el <strong><G slug="exceso-angular">exceso angular</G></strong> es exactamente la
     curvatura total encerrada —el Gauss–Bonnet local—:
   </p>
   <Math tex={String.raw`(\alpha+\beta+\gamma) - \pi \;=\; \iint_{\triangle} \mathcal{K}\,\mathrm{d}A.`} block />
   <p>
     En la esfera unidad esto se reduce a algo precioso: el exceso angular de un triángulo
-    <em>es</em> su área. (Lo comprobaste con el triángulo geodésico del
+    <em>es</em> su área. (Lo comprobaste con el <G slug="triangulo-geodesico">triángulo geodésico</G> del
     <a href={link('actos/transporte-paralelo')}>Acto IV</a>.)
   </p>
   <p>
     Abre y estira el triángulo de abajo y vigila las cifras: los tres ángulos siempre suman
     <em>más</em> de 180°, y ese sobrante —el exceso— coincide exactamente con el área que encierran.
-    Es el teorema de Girard en acción.
+    Es el <G slug="teorema-de-girard">teorema de Girard</G> en acción.
   </p>
 
   <TrianguloEsferico client:visible />
 
   <h2>Intrínseco frente a extrínseco</h2>
   <p>
-    La gran distinción del libro entero nace aquí. La geometría <strong>extrínseca</strong> describe
+    La gran distinción del libro entero nace aquí. La geometría <strong><G slug="curvatura-extrinseca">extrínseca</G></strong> describe
     cómo una superficie se dobla <em>dentro</em> del espacio que la contiene. La
-    <strong>intrínseca</strong> es la que percibe un habitante de la superficie, que solo puede medir
+    <strong><G slug="curvatura-intrinseca">intrínseca</G></strong> es la que percibe un habitante de la superficie, que solo puede medir
     distancias y ángulos <em>sobre</em> ella, sin concebir un «fuera».
   </p>
   <p>
@@ -103,14 +104,14 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <ul>
     <li>
       Que la curvatura sea <strong>intrínseca</strong> y medible desde dentro es lo que el
-      <a href={link('actos/curvatura')}>Acto III</a> demostrará en general (Theorema Egregium).
+      <a href={link('actos/curvatura')}>Acto III</a> demostrará en general (<G slug="theorema-egregium">Theorema Egregium</G>).
     </li>
     <li>
-      La <strong>métrica</strong> del <a href={link('actos/la-metrica')}>Acto II</a> es la herramienta
+      La <strong><G slug="metrica">métrica</G></strong> del <a href={link('actos/la-metrica')}>Acto II</a> es la herramienta
       que convierte «medir círculos» en cálculo.
     </li>
     <li>
-      El <strong>exceso angular</strong> reaparecerá como holonomía en el
+      El <strong>exceso angular</strong> reaparecerá como <G slug="holonomia">holonomía</G> en el
       <a href={link('actos/transporte-paralelo')}>Acto IV</a>, y como la base de la relatividad
       general: la gravedad es la curvatura de un espacio del que nadie puede salir.
     </li>

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
 import TransporteEsfera from '../../components/viz/TransporteEsfera.svelte';
 import ConoDesenrollado from '../../components/viz/ConoDesenrollado.svelte';
 import DesviacionGeodesica from '../../components/viz/DesviacionGeodesica.svelte';
@@ -32,7 +33,7 @@ const home = base.replace(/\/$/, '') + '/';
   </p>
   <p>
     Nadie la giró. El giro lo produjo <em>la propia curvatura de la Tierra</em>. Este es el corazón
-    del Acto IV: el transporte paralelo convierte la curvatura —algo abstracto— en un ángulo que
+    del Acto IV: el <G slug="transporte-paralelo">transporte paralelo</G> convierte la curvatura —algo abstracto— en un ángulo que
     puedes medir con un transportador.
   </p>
 
@@ -40,14 +41,14 @@ const home = base.replace(/\/$/, '') + '/';
     <strong>La idea en una frase.</strong> Transportar un vector «paralelamente» significa moverlo
     intentando mantenerlo apuntando siempre en la misma dirección. En el plano eso es trivial. Sobre
     una superficie curva, recorrer un lazo cerrado lo devuelve <em>girado</em>: ese giro se llama
-    <em>holonomía</em>, y mide la curvatura encerrada por el lazo.
+    <G slug="holonomia"><em>holonomía</em></G>, y mide la curvatura encerrada por el lazo.
   </div>
 
   <h2>Verlo en vivo</h2>
   <p>
     Aquí está el experimento de la lanza, sobre una esfera. El vector
-    <span style="color:var(--vec)">naranja</span> se transporta a lo largo de un triángulo
-    geodésico. Cuando completa el recorrido, compáralo con su <span style="color:var(--vec-ghost)"
+    <span style="color:var(--vec)">naranja</span> se transporta a lo largo de un <G slug="triangulo-geodesico">triángulo
+    geodésico</G>. Cuando completa el recorrido, compáralo con su <span style="color:var(--vec-ghost)"
       >fantasma</span
     > inicial: el ángulo entre ambos es la holonomía. Mueve el deslizador
     <em>Tamaño φ</em> y observa la regla de oro:
@@ -81,7 +82,7 @@ const home = base.replace(/\/$/, '') + '/';
   <p>
     Repetido paso a paso, esto es el <em>transporte paralelo</em>. Needham lo bautiza con dos
     imágenes memorables: el vector se desliza como si lo arrastrara un <em>pelapatatas</em> sobre la
-    superficie (la cuchilla siempre tangente), y a lo largo de una geodésica el vector mantiene un
+    superficie (la cuchilla siempre tangente), y a lo largo de una <G slug="geodesica">geodésica</G> el vector mantiene un
     <strong>ángulo constante con la propia geodésica</strong> — porque una geodésica es lo más
     «recto» que existe sobre la superficie.
   </p>
@@ -97,8 +98,8 @@ const home = base.replace(/\/$/, '') + '/';
   <p>
     Un habitante bidimensional de la superficie no ve ningún espacio ambiente donde «proyectar».
     Necesita una definición <em>intrínseca</em>, que use solo distancias y ángulos medidos sobre la
-    superficie. La clave: un vector está transportado paralelamente si su <strong>derivada
-    covariante</strong> a lo largo del camino es nula,
+    superficie. La clave: un vector está transportado paralelamente si su <strong><G slug="derivada-covariante">derivada
+    covariante</G></strong> a lo largo del camino es nula,
   </p>
   <Math tex={String.raw`\nabla_{\!\dot\gamma}\, \mathbf{v} \;=\; 0,`} block />
   <p>
@@ -125,7 +126,7 @@ const home = base.replace(/\/$/, '') + '/';
   </ul>
   <Math tex={String.raw`\text{holonomía}(\partial \mathcal{R}) \;=\; \iint_{\mathcal{R}} \mathcal{K}\, dA.`} block />
   <p>
-    Esto es el <strong>Teorema de Gauss–Bonnet</strong> en forma local, y cae casi sin esfuerzo del
+    Esto es el <strong><G slug="teorema-de-gauss-bonnet">Teorema de Gauss–Bonnet</G></strong> en forma local, y cae casi sin esfuerzo del
     transporte paralelo. En la animación lo ves directamente: a igual curvatura
     (<Math tex={String.raw`\mathcal{K}=1`} /> en la esfera unidad), más área encerrada significa más holonomía,
     en proporción exacta.
@@ -194,7 +195,7 @@ const home = base.replace(/\/$/, '') + '/';
   <p>
     Llamando <Math tex={String.raw`\xi(s)`} /> a la separación entre dos geodésicas vecinas en función
     de la distancia recorrida <Math tex={String.raw`s`} />, Needham (cap. 28) demuestra la
-    <strong>ecuación de Jacobi</strong> o de la desviación geodésica:
+    <strong><G slug="ecuacion-de-jacobi">ecuación de Jacobi</G></strong> o de la desviación geodésica:
   </p>
   <Math tex={String.raw`\frac{d^2 \xi}{ds^2} \;=\; -\,\mathcal{K}\,\xi.`} block />
   <p>
@@ -213,7 +214,7 @@ const home = base.replace(/\/$/, '') + '/';
     gravedad <em>es</em> curvatura del espaciotiempo, los objetos en caída libre siguen geodésicas, y
     la ecuación de Jacobi se convierte en la <strong>desviación de las mareas gravitatorias</strong>.
     La Luna no «tira» del océano con una fuerza: deforma las geodésicas vecinas, y esa misma
-    <Math tex={String.raw`d^2\xi/ds^2 = -\mathcal{K}\,\xi`} /> —ahora con el tensor de Riemann en el
+    <Math tex={String.raw`d^2\xi/ds^2 = -\mathcal{K}\,\xi`} /> —ahora con el <G slug="tensor-de-riemann">tensor de Riemann</G> en el
     papel de <Math tex={String.raw`\mathcal{K}`} />— estira y comprime el agua.
   </p>
 
@@ -240,7 +241,7 @@ const home = base.replace(/\/$/, '') + '/';
   <Math tex={String.raw`\nabla_{\!\mathbf{v}}\,\mathbf{v} \;=\; 0 \quad\Longleftrightarrow\quad \text{geodésica}.`} block />
   <p>
     En coordenadas, la derivada covariante necesita saber cómo giran los propios vectores de la base al
-    desplazarse: esas componentes son los <strong>símbolos de Christoffel</strong>
+    desplazarse: esas componentes son los <strong><G slug="simbolos-de-christoffel">símbolos de Christoffel</G></strong>
     <Math tex={String.raw`\Gamma^{k}_{ij}`} />, definidos por
     <Math tex={String.raw`\nabla_{\!\partial_i}\,\partial_j = \Gamma^{k}_{ij}\,\partial_k`} />. No son un
     tensor —dependen del sistema de coordenadas— pero codifican toda la <em>conexión</em>: la regla que
@@ -255,7 +256,7 @@ const home = base.replace(/\/$/, '') + '/';
   <h2>La relatividad general: la gravedad es curvatura</h2>
   <p>
     Einstein tomó esta maquinaria y la elevó al espaciotiempo. Su punto de partida es el
-    <strong>principio de equivalencia</strong>: dentro de un ascensor en caída libre no hay forma de
+    <strong><G slug="principio-de-equivalencia">principio de equivalencia</G></strong>: dentro de un ascensor en caída libre no hay forma de
     distinguir la gravedad de la ausencia de fuerzas. La conclusión es radical: la gravedad
     <em>no es una fuerza</em>. Los cuerpos en caída libre no son empujados por nada; simplemente siguen
     <strong>geodésicas</strong> —las trayectorias más rectas posibles— en un espaciotiempo

@@ -1,10 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
 import CurvaturasPrincipales from '../../components/viz/CurvaturasPrincipales.svelte';
 import TeoremaEgregium from '../../components/viz/TeoremaEgregium.svelte';
 import MapaDeGauss from '../../components/viz/MapaDeGauss.svelte';
 import ToroGaussBonnet from '../../components/viz/ToroGaussBonnet.svelte';
+import BolaPeluda from '../../components/viz/BolaPeluda.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -24,8 +26,8 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <h2>Primero, una curva: el círculo de curvatura</h2>
   <p>
     Antes de las superficies, una curva. En cada punto de una curva plana hay un único círculo que
-    la «besa» mejor que ningún otro —el <em>círculo osculador</em>—. Su radio
-    <Math tex={String.raw`R`} /> mide lo cerrado del giro, y la <strong>curvatura</strong> es su
+    la «besa» mejor que ningún otro —el <G slug="circulo-osculador"><em>círculo osculador</em></G>—. Su radio
+    <Math tex={String.raw`R`} /> mide lo cerrado del giro, y la <strong><G slug="curvatura-de-una-curva">curvatura</G></strong> es su
     inverso:
   </p>
   <Math tex={String.raw`\kappa \;=\; \frac{1}{R}.`} block />
@@ -42,11 +44,11 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     Sobre una superficie no hay una sola curvatura. Planta una flecha <em>normal</em> en un punto y
     córtala con un plano que la contenga: obtienes una curva plana con su propia curvatura. Gira ese
     plano y la curvatura cambia. A esa familia de valores <Math tex={String.raw`\kappa(\varphi)`} /> la
-    llamamos <em>curvaturas normales</em>.
+    llamamos <G slug="curvatura-normal"><em>curvaturas normales</em></G>.
   </p>
   <p>
     Euler descubrió que esta variación es de lo más simple. Existen dos direcciones perpendiculares
-    —las <strong>direcciones principales</strong>— donde la curvatura alcanza su máximo
+    —las <strong><G slug="direcciones-principales">direcciones principales</G></strong>— donde la curvatura alcanza su máximo
     <Math tex={String.raw`\kappa_1`} /> y su mínimo <Math tex={String.raw`\kappa_2`} />. En cualquier
     otra dirección, a ángulo <Math tex={String.raw`\varphi`} /> de la primera:
   </p>
@@ -62,7 +64,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <h2>La curvatura de Gauss y los tres tipos de punto</h2>
   <p>
     De los dos números <Math tex={String.raw`\kappa_1, \kappa_2`} /> Gauss extrae el protagonista del
-    acto, la <strong>curvatura de Gauss</strong>:
+    acto, la <strong><G slug="curvatura-de-gauss">curvatura de Gauss</G></strong>:
   </p>
   <Math tex={String.raw`\mathcal{K} \;=\; \kappa_1 \, \kappa_2.`} block />
   <p>Su <em>signo</em> clasifica el punto, y lo ves cambiando los deslizadores de arriba:</p>
@@ -81,7 +83,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     </li>
   </ul>
   <p>
-    (El promedio <Math tex={String.raw`H=\tfrac12(\kappa_1+\kappa_2)`} />, la <em>curvatura media</em>,
+    (El promedio <Math tex={String.raw`H=\tfrac12(\kappa_1+\kappa_2)`} />, la <G slug="curvatura-media"><em>curvatura media</em></G>,
     gobierna las pompas de jabón; pero la reina de este acto es <Math tex={String.raw`\mathcal{K}`} />.)
   </p>
 
@@ -89,7 +91,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <p>
     Hay otra forma de <em>ver</em> <Math tex={String.raw`\mathcal{K}`} />, debida a Gauss. A cada
     punto de la superficie asígnale su vector normal unitario, y traslada todas esas normales al
-    centro de una esfera unidad: es el <strong>mapa esférico</strong> (o mapa de Gauss). Un trocito de
+    centro de una esfera unidad: es el <strong><G slug="mapa-esferico">mapa esférico</G></strong> (o mapa de Gauss). Un trocito de
     superficie de área <Math tex={String.raw`dA`} /> pinta sobre la esfera una mancha de área
     <Math tex={String.raw`d\Omega`} />, y la curvatura es el factor de ampliación:
   </p>
@@ -107,7 +109,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     Y aquí llega el rayo. Cada <Math tex={String.raw`\kappa_i`} /> por separado es extrínseca: depende
     de cómo metes la superficie en el espacio. Dobla una hoja de papel y sus curvaturas principales
     cambian. Pero Gauss demostró —y le pareció tan asombroso que lo llamó
-    <em>Theorema Egregium</em>, el «teorema extraordinario»— que el <strong>producto</strong>
+    <G slug="theorema-egregium"><em>Theorema Egregium</em></G>, el «teorema extraordinario»— que el <strong>producto</strong>
     <Math tex={String.raw`\mathcal{K}=\kappa_1\kappa_2`} /> <strong>no cambia</strong> si doblas la
     superficie sin estirarla:
   </p>
@@ -140,13 +142,13 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <h2>Gauss–Bonnet global: el toro</h2>
   <p>
     El <em>Theorema Egregium</em> dice que la curvatura es intrínseca punto a punto. Su gran corolario,
-    el <strong>teorema de Gauss–Bonnet global</strong>, da el salto de lo local a lo topológico: si
+    el <strong><G slug="gauss-bonnet-global">teorema de Gauss–Bonnet global</G></strong>, da el salto de lo local a lo topológico: si
     sumas toda la curvatura de una superficie cerrada, el resultado no depende de su forma, sino
     únicamente de su <em>topología</em> —de cuántas asas tiene—:
   </p>
   <Math tex={String.raw`\oint_{S} \mathcal{K}\, dA \;=\; 2\pi\,\chi(S),`} block />
   <p>
-    donde <Math tex={String.raw`\chi`} /> es la <strong>característica de Euler</strong>
+    donde <Math tex={String.raw`\chi`} /> es la <strong><G slug="caracteristica-de-euler">característica de Euler</G></strong>
     (<Math tex={String.raw`\chi=2`} /> para la esfera, <Math tex={String.raw`\chi=0`} /> para el
     toro). El toro lo ilustra de maravilla: su mitad <em>exterior</em> es una cúpula
     (<Math tex={String.raw`\mathcal{K}>0`} />) y su mitad <em>interior</em> es una silla
@@ -157,6 +159,24 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   </p>
 
   <ToroGaussBonnet client:visible />
+
+  <h2>Peinar una esfera: Poincaré–Hopf</h2>
+  <p>
+    La misma <Math tex={String.raw`\chi`} /> aparece por un camino completamente distinto, esta vez con
+    campos de vectores. Intenta «peinar» una esfera —asignar a cada punto un vector tangente que varíe
+    con suavidad— y descubrirás que es imposible sin dejar al menos un <em>remolino</em>: un punto
+    donde el campo se anula. El <strong>teorema de Poincaré–Hopf</strong> dice que esto no es mala
+    suerte, sino topología: la suma de los <em>índices</em> de los ceros de cualquier campo tangente
+    vale exactamente <Math tex={String.raw`\chi`} />.
+  </p>
+  <Math tex={String.raw`\sum_i \operatorname{ind}(p_i) \;=\; \chi(S).`} block />
+  <p>
+    En la esfera (<Math tex={String.raw`\chi=2`} />) siempre hay remolinos; en el toro
+    (<Math tex={String.raw`\chi=0`} />) el pelo se peina liso, sin un solo cero. Es el mismo invariante
+    que controla la curvatura total: dos teoremas, una sola <Math tex={String.raw`\chi`} />.
+  </p>
+
+  <BolaPeluda client:visible />
 
   <h2>Hacia dónde lleva esto</h2>
   <p>

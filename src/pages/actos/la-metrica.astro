@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
+import G from '../../components/G.astro';
 import DiscoPoincare from '../../components/viz/DiscoPoincare.svelte';
 import Estereografica from '../../components/viz/Estereografica.svelte';
 import Pseudoesfera from '../../components/viz/Pseudoesfera.svelte';
@@ -26,7 +27,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     Cualquier mapa plano de una región curva distorsiona: Groenlandia parece enorme en un Mercator.
     Pero si junto al mapa adjuntamos una <strong>regla que cambia punto a punto y dirección a
     dirección</strong>, podemos recuperar las distancias verdaderas. Esa regla es la
-    <em>métrica</em> (o primera forma fundamental):
+    <G slug="metrica"><em>métrica</em></G> (o primera forma fundamental):
   </p>
   <Math tex={String.raw`\mathrm{d}s^2 \;=\; E\,\mathrm{d}u^2 \;+\; 2F\,\mathrm{d}u\,\mathrm{d}v \;+\; G\,\mathrm{d}v^2.`} block />
   <p>
@@ -40,12 +41,12 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
 
   <h2>Mapas conformes y la proyección estereográfica</h2>
   <p>
-    Un mapa es <strong>conforme</strong> si conserva los ángulos (aunque deforme tamaños). En la
+    Un mapa es <strong><G slug="mapa-conforme">conforme</G></strong> si conserva los ángulos (aunque deforme tamaños). En la
     métrica eso significa <Math tex={String.raw`F=0`} /> y <Math tex={String.raw`E=G`} />: la regla
     estira lo mismo en todas las direcciones, solo que con un factor que cambia de un punto a otro.
   </p>
   <p>
-    El ejemplo regio es la <strong>proyección estereográfica</strong> de la esfera: desde el polo
+    El ejemplo regio es la <strong><G slug="proyeccion-estereografica">proyección estereográfica</G></strong> de la esfera: desde el polo
     norte, proyecta cada punto sobre el plano. Es conforme y, asombrosamente, <em>envía
     circunferencias en circunferencias</em>. Aquí asoma la conexión con el análisis complejo que
     Needham tanto ama: las transformaciones que conservan ángulos son justamente las funciones
@@ -62,24 +63,24 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   <p>
     Con la métrica como herramienta, podemos <em>inventar</em> geometrías. ¿Y si la curvatura fuese
     constante y <strong>negativa</strong> en todas partes, <Math tex={String.raw`\mathcal{K}=-1`} />?
-    Beltrami encontró una superficie real con esa propiedad: la <strong>pseudoesfera</strong>, que se
-    obtiene haciendo girar una <em>tractrix</em> (la curva del «perro tirado por la correa»). Pero la
+    Beltrami encontró una superficie real con esa propiedad: la <strong><G slug="pseudoesfera">pseudoesfera</G></strong>, que se
+    obtiene haciendo girar una <G slug="tractrix"><em>tractrix</em></G> (la curva del «perro tirado por la correa»). Pero la
     pseudoesfera es incompleta: tiene un borde, un final.
   </p>
 
   <Pseudoesfera client:visible />
   <p>
-    La versión completa es el <strong>plano hiperbólico</strong>: una superficie infinita, homogénea,
+    La versión completa es el <strong><G slug="plano-hiperbolico">plano hiperbólico</G></strong>: una superficie infinita, homogénea,
     con <Math tex={String.raw`\mathcal{K}=-1`} /> en cada punto. No cabe sin arrugas en nuestro
     espacio tridimensional, así que la representamos con <em>mapas</em> — y el más bello es el
-    <strong>disco de Beltrami–Poincaré</strong>.
+    <strong><G slug="disco-de-poincare">disco de Beltrami–Poincaré</G></strong>.
   </p>
 
   <h2>El disco de Poincaré</h2>
   <p>
     Todo el plano hiperbólico infinito cabe dentro de un disco. El truco está en la métrica: cerca
     del borde, la regla se encoge sin límite, de modo que el borde está <em>infinitamente lejos</em>.
-    Como el mapa es conforme, los ángulos se ven tal cual son; y las <strong>geodésicas</strong> —las
+    Como el mapa es conforme, los ángulos se ven tal cual son; y las <strong><G slug="geodesica">geodésicas</G></strong> —las
     rectas de este mundo— son arcos de circunferencia que cortan el borde en ángulo recto (o
     diámetros).
   </p>
@@ -98,14 +99,14 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     </li>
     <li>
       <strong>Por un punto exterior a una recta pasan infinitas paralelas.</strong> El
-      <em>ángulo de paralelismo</em> mide cuánto puedes inclinar una geodésica antes de que choque con
+      <G slug="angulo-de-paralelismo"><em>ángulo de paralelismo</em></G> mide cuánto puedes inclinar una geodésica antes de que choque con
       otra: el axioma de las paralelas de Euclides simplemente no rige aquí.
     </li>
   </ul>
 
   <div class="nota">
     <strong>Las isometrías son números complejos.</strong> Los movimientos rígidos del disco —los que
-    conservan la métrica hiperbólica— son exactamente las <em>transformaciones de Möbius</em>
+    conservan la métrica hiperbólica— son exactamente las <G slug="transformacion-de-mobius"><em>transformaciones de Möbius</em></G>
     <Math tex={String.raw`z\mapsto \frac{az+b}{\bar b z+\bar a}`} /> que preservan el disco. La
     geometría se vuelve álgebra de <Math tex={String.raw`\mathbb{C}`} />. Y un primo cercano de esta
     historia es la <strong>geometría del espaciotiempo de Einstein</strong>: cambiar un signo en la

@@ -2,11 +2,12 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // θ = colatitud del paralelo (ángulo desde el polo norte)
   let thetaDeg = $state(50);
   let u = $state(0); // 0 = cono envuelto sobre la esfera · 1 = sector plano
-  let unrolling = $state(true);
+  let unrolling = $state(autoMotion());
 
   let container;
   let updateFn; // asignada en onMount; la usa el $effect

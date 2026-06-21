@@ -331,7 +331,20 @@ export const glosario: Termino[] = [
     cat: 'Curvatura',
     def: 'Invariante topológico de una superficie cerrada: χ=2 para la esfera, χ=0 para el toro, χ=2−2g con g asas. Liga la curvatura total con la topología.',
     formula: String.raw`\chi = 2 - 2g`,
-    rel: ['Gauss–Bonnet global'],
+    rel: ['Gauss–Bonnet global', 'Teorema de Poincaré–Hopf'],
+  },
+  {
+    termino: 'Teorema de Poincaré–Hopf',
+    cat: 'Curvatura',
+    def: 'La suma de los índices de los ceros de cualquier campo de vectores tangente a una superficie cerrada es su característica de Euler. Por eso la esfera (χ=2) no se puede «peinar» sin remolinos y el toro (χ=0) sí.',
+    formula: String.raw`\sum_i \operatorname{ind}(p_i) = \chi(S)`,
+    rel: ['Característica de Euler', 'Índice de un campo vectorial', 'Gauss–Bonnet global'],
+  },
+  {
+    termino: 'Índice de un campo vectorial',
+    cat: 'Curvatura',
+    def: 'Número entero que mide cuántas vueltas da un campo de vectores alrededor de uno de sus ceros (singularidad). Un manantial o sumidero tiene índice +1; una silla, −1.',
+    rel: ['Teorema de Poincaré–Hopf'],
   },
   {
     termino: 'Desviación geodésica',

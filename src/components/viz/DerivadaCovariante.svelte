@@ -2,10 +2,11 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // --- Estado reactivo (Svelte 5 runes) ---
   let theta0 = $state((55 * Math.PI) / 180); // colatitud del paralelo (desde el polo +y)
-  let playing = $state(true);
+  let playing = $state(autoMotion());
   let t = $state(0); // parámetro a lo largo del paralelo
   const speed = 0.012;
 

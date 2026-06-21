@@ -2,9 +2,10 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   let kappa = $state(0); // curvatura del doblado (κ₁); R = 1/κ
-  let rolling = $state(true);
+  let rolling = $state(autoMotion());
 
   let container;
   const L = 2.4; // largo (dirección que se enrolla)

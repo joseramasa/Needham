@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { autoMotion } from '../../lib/motion';
 
   // --- Estado reactivo (Svelte 5 runes) ---
   let b = $state(0.9); // parámetro de impacto
@@ -205,7 +206,7 @@
     let phase = 0;
     function frame() {
       raf = requestAnimationFrame(frame);
-      if (pathPts.length > 1) {
+      if (autoMotion() && pathPts.length > 1) {
         phase += 1.2;
         if (phase >= pathPts.length) phase = 0;
         dot.position.copy(pathPts[Math.floor(phase)]);
