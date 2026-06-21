@@ -1,0 +1,155 @@
+---
+import Base from '../layouts/Base.astro';
+import { actos } from '../data/actos';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+const disponibles = actos.filter((a) => a.estado === 'disponible');
+---
+
+<Base
+  title="Prólogo — Geometría Visual"
+  description="Qué es este proyecto: una recreación interactiva de Visual Differential Geometry and Forms, de Tristan Needham."
+>
+  <p class="eyebrow">Prólogo</p>
+  <h1>Poner la geometría de vuelta en la geometría</h1>
+  <p class="lede">
+    Una recreación interactiva de <em>Visual Differential Geometry and Forms</em>, de Tristan
+    Needham.
+  </p>
+
+  <h2>La idea</h2>
+  <p>
+    Durante el último siglo, la geometría diferencial se enseñó como un ejercicio de manipulación de
+    índices: tensores, sumatorios, símbolos que se cancelan. Needham hizo una apuesta contraria —y
+    valiente—: que detrás de cada fórmula vive una <strong>imagen</strong>, y que esa imagen no es un
+    andamio que se retira cuando llega el rigor, sino el edificio mismo. Su libro «devuelve la
+    geometría a la geometría diferencial».
+  </p>
+  <p>
+    Este sitio lleva esa apuesta un paso más allá: lo que en el papel es una figura quieta, aquí
+    <strong>se mueve</strong>. Arrastras un vértice, deslizas una curvatura, desenrollas un cono — y la
+    intuición que Needham persigue aparece sola, sin pedir permiso.
+  </p>
+
+  <h2>Un drama en cinco actos</h2>
+  <p>
+    El libro está escrito como una obra de teatro. Cada acto levanta una idea sobre la anterior, hasta
+    un final doble: la relatividad general y el cálculo de formas diferenciales.
+  </p>
+  <ol class="actos">
+    {
+      actos.map((a) => (
+        <li>
+          <span class="num">Acto {a.num}</span>
+          {a.href ? <a href={link(a.href)}>{a.titulo}</a> : <span>{a.titulo}</span>}
+          <span class="sub">{a.subtitulo}</span>
+        </li>
+      ))
+    }
+  </ol>
+
+  <h2>Cómo está hecho</h2>
+  <p>
+    Cada acto es un artículo con sus <strong>visualizaciones interactivas</strong> y un
+    <a href={link('glosario')}>glosario</a> que cruza todos los conceptos. Las animaciones no son
+    decorativas: son <strong>matemáticamente exactas</strong> siempre que existe una fórmula cerrada
+    —el transporte paralelo es la rotación sobre el eje de cada círculo máximo; el doblado del
+    <em>Theorema Egregium</em> es una isometría exacta; las geodésicas del disco de Poincaré son los
+    arcos ortogonales al borde— y, cuando hace falta integrar, se dice que es numérico.
+  </p>
+  <p>
+    Tecnología: <a href="https://astro.build/">Astro</a> + <a href="https://svelte.dev/">Svelte</a>
+    para las islas interactivas, <a href="https://threejs.org/">Three.js</a> para la geometría 3D y
+    <a href="https://katex.org/">KaTeX</a> para las ecuaciones.
+  </p>
+
+  <div class="nota">
+    <strong>Esto no sustituye al libro — lo celebra.</strong> Aquí se recrean las
+    <em>intuiciones</em> de Needham, no su texto. Si algo de lo que ves te emociona, el libro es
+    incomparablemente más rico: cómpralo y léelo. Las ideas, las demostraciones y la estructura en
+    cinco actos son suyas; este es un proyecto educativo sin ánimo de lucro.
+    <br />
+    <a href="https://press.princeton.edu/books/hardcover/9780691203690/visual-differential-geometry-and-forms"
+      >Visual Differential Geometry and Forms — Princeton University Press →</a
+    >
+  </div>
+
+  <p class="dedic">El libro está dedicado «<em>For Roger Penrose</em>».</p>
+
+  <p class="cta">
+    {
+      disponibles.length > 0 && (
+        <a class="start" href={link(disponibles[0].href!)}>
+          Empezar por el Acto {disponibles[0].num} →
+        </a>
+      )
+    }
+    <a class="alt" href={home}>Ver los cinco actos</a>
+  </p>
+</Base>
+
+<style>
+  ol.actos {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0;
+  }
+  ol.actos li {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.2rem 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.actos .num {
+    grid-row: span 2;
+    font-family: var(--font-serif);
+    font-weight: 700;
+    color: var(--brass);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.9rem;
+    align-self: center;
+  }
+  ol.actos a,
+  ol.actos li > span:not(.num):not(.sub) {
+    font-size: 1.1rem;
+    color: var(--ink);
+    font-family: var(--font-serif);
+  }
+  ol.actos .sub {
+    grid-column: 2;
+    color: var(--ink-dim);
+    font-size: 0.9rem;
+  }
+  .dedic {
+    color: var(--ink-faint);
+    font-size: 0.95rem;
+    text-align: center;
+    margin: 2rem 0;
+  }
+  .cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    align-items: center;
+    margin-top: 2rem;
+    font-family: var(--font-sans);
+  }
+  .cta .start {
+    background: var(--curtain);
+    color: var(--ink);
+    padding: 0.7rem 1.3rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  .cta .start:hover {
+    background: var(--curtain-bright);
+  }
+  .cta .alt {
+    font-size: 0.9rem;
+  }
+</style>

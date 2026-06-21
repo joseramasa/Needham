@@ -27,7 +27,10 @@ const home = base.endsWith('/') ? base : base + '/';
     <div class="wrap">
       <nav class="topbar">
         <a class="brand" href={home}>Geometría Visual<span class="dot">.</span></a>
-        <a class="navlink" href={`${home}glosario`}>Glosario</a>
+        <span class="navlinks">
+          <a class="navlink" href={`${home}prologo`}>Prólogo</a>
+          <a class="navlink" href={`${home}glosario`}>Glosario</a>
+        </span>
       </nav>
     </div>
     <main class="wrap">

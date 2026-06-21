@@ -176,6 +176,10 @@ footer {
 .topbar .brand .dot {
   color: var(--curtain-bright);
 }
+.topbar .navlinks {
+  display: inline-flex;
+  gap: 1.1rem;
+}
 .topbar .navlink {
   color: var(--ink-dim);
   text-decoration: none;
