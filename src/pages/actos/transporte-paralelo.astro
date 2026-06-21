@@ -7,6 +7,7 @@ import ConoDesenrollado from '../../components/viz/ConoDesenrollado.svelte';
 import DesviacionGeodesica from '../../components/viz/DesviacionGeodesica.svelte';
 import DerivadaCovariante from '../../components/viz/DerivadaCovariante.svelte';
 import RelatividadGeneral from '../../components/viz/RelatividadGeneral.svelte';
+import CorcheteDeLie from '../../components/viz/CorcheteDeLie.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -252,6 +253,43 @@ const home = base.replace(/\/$/, '') + '/';
   </p>
 
   <DerivadaCovariante client:visible />
+
+  <h2>El corchete de Lie y el tensor de Riemann</h2>
+  <p>
+    Subamos el listón. Hasta ahora hemos transportado vectores por lazos <em>finitos</em>. ¿Qué pasa
+    con un lazo <em>infinitesimal</em>? Tomemos dos campos de vectores <Math tex={String.raw`\mathbf{u}`} />
+    y <Math tex={String.raw`\mathbf{v}`} /> y construyamos un paralelogramo diminuto siguiendo sus
+    flujos. Primer descubrimiento, anterior a cualquier curvatura: <strong>el paralelogramo no
+    cierra</strong>. Avanzar a lo largo de <Math tex={String.raw`\mathbf{u}`} /> y luego de
+    <Math tex={String.raw`\mathbf{v}`} /> no lleva al mismo punto que hacerlo al revés. El hueco es el
+    <strong>corchete de Lie</strong>, también llamado <em>derivada de Lie</em> de
+    <Math tex={String.raw`\mathbf{v}`} /> a lo largo de <Math tex={String.raw`\mathbf{u}`} />:
+  </p>
+  <Math tex={String.raw`[\mathbf{u},\mathbf{v}] \;=\; \mathcal{L}_{\mathbf{u}}\,\mathbf{v} \;=\; (\mathbf{u}\cdot\nabla)\mathbf{v} - (\mathbf{v}\cdot\nabla)\mathbf{u}.`} block />
+  <p>
+    Mide cuánto cambia un campo cuando lo <em>arrastras</em> a lo largo del flujo de otro. Si los dos
+    flujos conmutan, el paralelogramo cierra y <Math tex={String.raw`[\mathbf{u},\mathbf{v}]=\mathbf{0}`} />.
+    Compruébalo: reduce el paso <Math tex={String.raw`\varepsilon`} /> y el hueco se encoge como
+    <Math tex={String.raw`\varepsilon^2[\mathbf{u},\mathbf{v}]`} />.
+  </p>
+
+  <CorcheteDeLie client:visible />
+
+  <p>
+    Ahora viene la joya. Transporta paralelamente un vector <Math tex={String.raw`\mathbf{w}`} />
+    alrededor de ese lazo infinitesimal: vuelve <strong>girado</strong>, y ese giro es la
+    <G slug="tensor-de-riemann">curvatura de Riemann</G> actuando sobre <Math tex={String.raw`\mathbf{w}`} />.
+    Pero para que el lazo sea de verdad cerrado hay que <em>descontar</em> el hueco de Lie — por eso el
+    tensor de Riemann lleva el corchete dentro:
+  </p>
+  <Math tex={String.raw`R(\mathbf{u},\mathbf{v})\,\mathbf{w} \;=\; \nabla_{\mathbf{u}}\nabla_{\mathbf{v}}\mathbf{w} - \nabla_{\mathbf{v}}\nabla_{\mathbf{u}}\mathbf{w} - \nabla_{[\mathbf{u},\mathbf{v}]}\mathbf{w}.`} block />
+  <p>
+    Es la holonomía del Acto IV llevada a lo infinitesimal y a cualquier dimensión: la curvatura
+    es la falta de conmutatividad de la <G slug="derivada-covariante">derivada covariante</G>. Si
+    promediamos el tensor de Riemann sobre todas las direcciones obtenemos el <strong>tensor de
+    Ricci</strong> <Math tex={String.raw`R_{\mu\nu}`} /> — precisamente el que aparece en la
+    <G slug="ecuacion-de-campo-de-einstein">ecuación de Einstein</G>, que veremos a continuación.
+  </p>
 
   <h2>La relatividad general: la gravedad es curvatura</h2>
   <p>

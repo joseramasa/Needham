@@ -409,4 +409,33 @@ export const glosario: Termino[] = [
     formula: String.raw`\star 1 = \mathrm{d}x^1\wedge\cdots\wedge\mathrm{d}x^n`,
     rel: ['Operador de Hodge', 'Producto cuña'],
   },
+
+  // ---------- Cuarta tanda: corchete de Lie y curvatura de Riemann ----------
+  {
+    termino: 'Flujo de un campo vectorial',
+    cat: 'Transporte paralelo',
+    def: 'El movimiento que arrastra cada punto a lo largo de las curvas tangentes a un campo de vectores. Seguir un flujo durante un tiempo es «dejarse llevar» por el campo.',
+    rel: ['Derivada de Lie', 'Corchete de Lie'],
+  },
+  {
+    termino: 'Corchete de Lie',
+    cat: 'Transporte paralelo',
+    def: 'También derivada de Lie. Mide el fallo en cerrar el paralelogramo de dos flujos: seguir u y luego v no lleva al mismo sitio que v y luego u; el hueco es [u,v]. Equivale a cómo cambia un campo arrastrado por el flujo de otro. Es nulo si los flujos conmutan.',
+    formula: String.raw`[\mathbf{u},\mathbf{v}]=\mathcal{L}_{\mathbf{u}}\mathbf{v}=(\mathbf{u}\cdot\nabla)\mathbf{v}-(\mathbf{v}\cdot\nabla)\mathbf{u}`,
+    rel: ['Flujo de un campo vectorial', 'Tensor de Riemann', 'Derivada covariante'],
+  },
+  {
+    termino: 'Derivada de Lie',
+    cat: 'Transporte paralelo',
+    def: 'Tasa de cambio de un campo (de vectores, formas o tensores) al ser arrastrado por el flujo de otro campo. Sobre campos de vectores coincide con el corchete de Lie [u,v].',
+    formula: String.raw`\mathcal{L}_{\mathbf{u}}\mathbf{v}=[\mathbf{u},\mathbf{v}]`,
+    rel: ['Corchete de Lie', 'Flujo de un campo vectorial'],
+  },
+  {
+    termino: 'Tensor de Ricci',
+    cat: 'Transporte paralelo',
+    def: 'Promedio del tensor de Riemann sobre las direcciones: resume cuánto se contrae el volumen de un haz de geodésicas. Es el lado geométrico de la ecuación de campo de Einstein.',
+    formula: String.raw`R_{\mu\nu}`,
+    rel: ['Tensor de Riemann', 'Ecuación de campo de Einstein', 'Desviación geodésica'],
+  },
 ];
