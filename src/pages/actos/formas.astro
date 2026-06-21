@@ -3,9 +3,11 @@ import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import G from '../../components/G.astro';
 import UnaForma from '../../components/viz/UnaForma.svelte';
+import TensorMetrico from '../../components/viz/TensorMetrico.svelte';
 import ProductoCuna from '../../components/viz/ProductoCuna.svelte';
 import OperadorEstrella from '../../components/viz/OperadorEstrella.svelte';
 import CampoVortice from '../../components/viz/CampoVortice.svelte';
+import MarcoMovil from '../../components/viz/MarcoMovil.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -46,6 +48,38 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     Aquí <Math tex={String.raw`\mathrm{d}x`} /> es la 1-forma elemental que «cuenta pasos en
     <Math tex={String.raw`x`} />»: <Math tex={String.raw`\mathrm{d}x(\mathbf{v})=v_x`} />. Sumar
     1-formas es superponer sus peines.
+  </p>
+
+  <h2>Tensores: subir y bajar índices</h2>
+  <p>
+    Una 1-forma ya es un caso de algo más general: un <strong><G slug="tensor">tensor</G></strong>. Un
+    tensor es una máquina multilineal que come <Math tex={String.raw`\mathbf{v}`} />ectores y
+    <G slug="1-forma">1-formas</G> y devuelve un número; se clasifica por su
+    <strong><G slug="valencia">valencia</G></strong> <Math tex={String.raw`(p,q)`} /> —cuántas 1-formas y
+    cuántos vectores acepta—. Un vector es un tensor <Math tex={String.raw`(1,0)`} />; una 1-forma, un
+    tensor <Math tex={String.raw`(0,1)`} />.
+  </p>
+  <p>
+    El protagonista es el <strong><G slug="metrica">tensor métrico</G></strong>
+    <Math tex={String.raw`g`} />, un tensor <Math tex={String.raw`(0,2)`} /> que come dos vectores y
+    da el producto escalar <Math tex={String.raw`\mathbf{v}\cdot\mathbf{w} = g(\mathbf{v},\mathbf{w})`} />.
+    Alimentado con un solo vector, <Math tex={String.raw`g(\mathbf{v},\,\cdot\,)`} /> deja un hueco para
+    otro: se convierte en una <strong>1-forma</strong>. Eso es <strong>bajar el índice</strong>,
+    <Math tex={String.raw`v_i = g_{ij}\,v^j`} />, y su inverso <Math tex={String.raw`g^{ij}`} /> hace lo
+    contrario —<strong>subir el índice</strong>—.
+  </p>
+  <Math tex={String.raw`v_i = g_{ij}\,v^j, \qquad v^i = g^{ij}\,v_j.`} block />
+
+  <TensorMetrico client:visible />
+
+  <p>
+    Con la métrica euclídea <Math tex={String.raw`g = \mathrm{diag}(1,1)`} /> la 1-forma asociada apunta
+    igual que el vector: identificamos vector y 1-forma «gratis», y por eso solemos confundirlos. Pero el
+    diccionario lo escribe la métrica: con <Math tex={String.raw`g = \mathrm{diag}(a,b)`} /> y
+    <Math tex={String.raw`a\neq b`} /> el peine de <Math tex={String.raw`g(\mathbf{v},\cdot)`} /> deja de
+    ser perpendicular a <Math tex={String.raw`\mathbf{v}`} />. Subir y bajar índices <em>depende</em> de
+    <Math tex={String.raw`g`} /> — la lección que prepara el operador de Hodge, que también necesitará la
+    métrica.
   </p>
 
   <h2>2-formas: el producto cuña mide áreas</h2>
@@ -184,6 +218,31 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     conexión. El círculo se cierra: la holonomía del Acto IV es la curvatura, y la curvatura es una
     2-forma.
   </div>
+
+  <h2>El método de Cartan: referencias móviles</h2>
+  <p>
+    Para cerrar el círculo, Cartan ata a cada punto un marco ortonormal y observa cómo
+    <strong>gira</strong> al moverlo. La derivada de cada vector del marco se expande sobre el propio
+    marco, y los coeficientes son 1-formas: las <strong><G slug="forma-de-conexion">formas de
+    conexión</G></strong> <Math tex={String.raw`\omega^i{}_j`} />. En el plano, recorrer una curva con su
+    marco tangente/normal hace que <Math tex={String.raw`\omega^1{}_2 = \mathrm{d}\vartheta`} /> mida el
+    ritmo de giro respecto al arco — la curvatura geodésica.
+  </p>
+
+  <MarcoMovil client:visible />
+
+  <p>
+    La fuerza del método es que toda la geometría diferencial se reescribe como ecuaciones entre formas,
+    las <strong>ecuaciones estructurales de Cartan</strong>:
+  </p>
+  <Math tex={String.raw`\mathrm{d}\theta^i = -\,\omega^i{}_j \wedge \theta^j, \qquad \Omega^i{}_j = \mathrm{d}\omega^i{}_j + \omega^i{}_k \wedge \omega^k{}_j.`} block />
+  <p>
+    La primera liga las <G slug="1-forma">1-formas</G> de base <Math tex={String.raw`\theta^i`} /> con la
+    conexión mediante el <G slug="producto-cuna">producto cuña</G>; la segunda define la
+    <strong>2-forma de curvatura</strong> <Math tex={String.raw`\Omega`} />, donde reaparece la
+    <strong><G slug="derivada-exterior">derivada exterior</G></strong>. La holonomía del Acto IV es esa
+    curvatura, y la curvatura es una 2-forma: el drama se muerde la cola.
+  </p>
 
   <h2>Fin del drama</h2>
   <p>

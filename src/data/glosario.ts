@@ -452,4 +452,67 @@ export const glosario: Termino[] = [
     formula: String.raw`H^k_{\mathrm{dR}} = \frac{\ker \mathrm{d}}{\operatorname{im} \mathrm{d}}`,
     rel: ['Circulación', 'Forma cerrada y exacta', 'Derivada exterior'],
   },
+
+  // ---------- Quinta tanda: Möbius/semiplano, Clairaut/Umlaufsatz, tensores/Cartan ----------
+  {
+    termino: 'Semiplano de Poincaré',
+    cat: 'La métrica',
+    def: 'Modelo conforme del plano hiperbólico sobre el semiplano superior {Im z > 0}. El eje real es el borde, infinitamente lejos; las geodésicas son rectas verticales y semicircunferencias centradas en el eje real.',
+    formula: String.raw`\mathrm{d}s = \frac{|\mathrm{d}z|}{y}`,
+    rel: ['Disco de Poincaré', 'Plano hiperbólico', 'Geodésica', 'Principio de Fermat'],
+  },
+  {
+    termino: 'Principio de Fermat',
+    cat: 'La métrica',
+    def: 'La luz toma el camino de tiempo mínimo; al cruzar capas de índice distinto se refracta según la ley de Snell (n·sinθ constante). En un medio con n(y)=1/y los rayos trazan exactamente las geodésicas del semiplano de Poincaré.',
+    formula: String.raw`n\,\sin\theta = \text{cte}`,
+    rel: ['Semiplano de Poincaré', 'Geodésica'],
+  },
+  {
+    termino: 'Teorema de Clairaut',
+    cat: 'Curvatura',
+    def: 'En una superficie de revolución, a lo largo de toda geodésica el producto de la distancia al eje por el seno del ángulo con el meridiano es constante. Obliga a la geodésica a oscilar entre paralelos límite. Su análogo plano es la 2ª ley de Kepler.',
+    formula: String.raw`r\,\sin\psi = \text{const}`,
+    rel: ['Geodésica', 'Curvatura de Gauss'],
+  },
+  {
+    termino: 'Umlaufsatz',
+    cat: 'Curvatura',
+    def: 'Teorema del índice de la tangente (Hopf): la curvatura total de cualquier curva cerrada simple del plano es 2π; el vector tangente da exactamente una vuelta. Es la primera prueba/semilla del teorema de Gauss–Bonnet.',
+    formula: String.raw`\oint_C \kappa\,\mathrm{d}s = 2\pi`,
+    rel: ['Curvatura de una curva', 'Teorema de Gauss–Bonnet'],
+  },
+  {
+    termino: 'Tensor',
+    cat: 'Formas',
+    def: 'Máquina multilineal que come vectores y 1-formas y devuelve un número, de forma independiente de las coordenadas. Se clasifica por su valencia.',
+    rel: ['Valencia', 'Tensor métrico', '1-forma'],
+  },
+  {
+    termino: 'Valencia',
+    cat: 'Formas',
+    def: 'El par (p,q) que dice cuántas 1-formas y cuántos vectores acepta un tensor: un vector es (1,0), una 1-forma (0,1), la métrica (0,2).',
+    rel: ['Tensor', 'Tensor métrico'],
+  },
+  {
+    termino: 'Tensor métrico',
+    cat: 'Formas',
+    def: 'Tensor (0,2) que da el producto escalar g(v,w)=v·w; convierte un vector en 1-forma (bajar índice) y su inverso hace lo contrario (subir índice).',
+    formula: String.raw`v_i = g_{ij}\,v^j, \quad v^i = g^{ij}\,v_j`,
+    rel: ['Métrica', 'Tensor', 'Valencia', 'Operador de Hodge'],
+  },
+  {
+    termino: 'Referencias móviles de Cartan',
+    cat: 'Formas',
+    def: 'Método que ata un marco ortonormal a cada punto y describe la geometría por cómo gira el marco, codificado en las formas de conexión y las ecuaciones estructurales.',
+    formula: String.raw`\mathrm{d}\theta^i = -\,\omega^i{}_j \wedge \theta^j`,
+    rel: ['Forma de conexión', 'Conexión', 'Holonomía'],
+  },
+  {
+    termino: 'Forma de conexión',
+    cat: 'Formas',
+    def: '1-formas ω^i_j que miden la rotación infinitesimal del marco móvil; satisfacen las ecuaciones estructurales de Cartan, y su derivada exterior da la curvatura.',
+    formula: String.raw`\Omega = \mathrm{d}\omega + \omega \wedge \omega`,
+    rel: ['Referencias móviles de Cartan', 'Conexión', 'Derivada exterior'],
+  },
 ];

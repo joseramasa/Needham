@@ -8,6 +8,8 @@ import MapaDeGauss from '../../components/viz/MapaDeGauss.svelte';
 import OperadorDeForma from '../../components/viz/OperadorDeForma.svelte';
 import ToroGaussBonnet from '../../components/viz/ToroGaussBonnet.svelte';
 import BolaPeluda from '../../components/viz/BolaPeluda.svelte';
+import GeodesicasClairaut from '../../components/viz/GeodesicasClairaut.svelte';
+import Umlaufsatz from '../../components/viz/Umlaufsatz.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -177,6 +179,33 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     así que aplanarla <em>exige</em> estirar — no hay forma de evitarlo.
   </div>
 
+  <h2>Geodésicas y el teorema de Clairaut</h2>
+  <p>
+    Las <G slug="geodesica">geodésicas</G> son las «rectas» de una superficie: los caminos más cortos,
+    los que un habitante recorrería sin girar nunca el volante. En una superficie de
+    <strong>revolución</strong> —una esfera, un huso, un hiperboloide— Clairaut descubrió que sus
+    geodésicas obedecen una ley de conservación sorprendentemente simple. Si <Math tex={String.raw`r`} />
+    es la distancia al eje y <Math tex={String.raw`\psi`} /> el ángulo que la geodésica forma con el
+    meridiano, entonces a lo largo de <em>toda</em> geodésica el producto se mantiene constante:
+  </p>
+  <Math tex={String.raw`r\,\sin\psi \;=\; \text{const.}`} block />
+  <p>
+    La consecuencia es geométrica y visible: como <Math tex={String.raw`\sin\psi\le 1`} />, la geodésica
+    no puede alcanzar paralelos donde <Math tex={String.raw`r`} /> sea menor que la constante. Existe un
+    <strong>paralelo límite</strong> —la «barrera de Clairaut»— contra el que la geodésica rebota: sube
+    hasta él, se vuelve tangente (<Math tex={String.raw`\psi=90^\circ`} />) y desciende de nuevo,
+    oscilando para siempre entre dos paralelos. Lánzala casi recta hacia el polo y trepará muy alto;
+    lánzala casi paralela al ecuador y apenas se separará de él.
+  </p>
+  <p>
+    No es casualidad que esto suene a física. En el plano, <Math tex={String.raw`r\,\sin\psi`} /> es
+    justamente el <strong>momento angular</strong>, y su conservación es la <strong>segunda ley de
+    Kepler</strong>: la línea que une el planeta con el Sol barre áreas iguales en tiempos iguales. La
+    barrera de Clairaut es, en geometría, lo mismo que el perihelio en mecánica.
+  </p>
+
+  <GeodesicasClairaut client:visible />
+
   <h2>Gauss–Bonnet global: el toro</h2>
   <p>
     El <em>Theorema Egregium</em> dice que la curvatura es intrínseca punto a punto. Su gran corolario,
@@ -198,6 +227,27 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
 
   <ToroGaussBonnet client:visible />
 
+  <h2>El Umlaufsatz: la curvatura total de un lazo</h2>
+  <p>
+    Antes de cerrar superficies, hay una versión más humilde del <G slug="teorema-de-gauss-bonnet">Gauss–Bonnet</G>
+    que vive enteramente en el plano y que fue su primera semilla. Toma una curva cerrada
+    <em>simple</em> (sin autointersecciones) y suma cuánto gira su tangente al recorrerla una vez. La
+    <G slug="curvatura-de-una-curva">curvatura</G> <Math tex={String.raw`\kappa`} /> es precisamente el ritmo de giro
+    del tangente, de modo que esa suma es la <strong>curvatura total</strong>
+    <Math tex={String.raw`\oint \kappa\, ds`} />. El <strong>Umlaufsatz</strong> («teorema de la vuelta»)
+    de Hopf afirma que el resultado no depende en absoluto de la forma:
+  </p>
+  <Math tex={String.raw`\oint_{C} \kappa\, ds \;=\; 2\pi.`} block />
+  <p>
+    Da igual que la curva sea un círculo, una elipse o un contorno lleno de lóbulos: el tangente da
+    <strong>exactamente una vuelta</strong>, ni más ni menos. Es el teorema del <em>índice de la
+    tangente</em>, y de él se deduce, cosiendo trozos de superficie, la versión local del
+    <G slug="teorema-de-gauss-bonnet">teorema de Gauss–Bonnet</G> y, finalmente, su forma global con la
+    <G slug="caracteristica-de-euler">característica de Euler</G>.
+  </p>
+
+  <Umlaufsatz client:visible />
+
   <h2>Peinar una esfera: Poincaré–Hopf</h2>
   <p>
     La misma <Math tex={String.raw`\chi`} /> aparece por un camino completamente distinto, esta vez con
@@ -215,6 +265,36 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
   </p>
 
   <BolaPeluda client:visible />
+
+  <h2>La curvatura de un pico</h2>
+  <p>
+    ¿Qué curvatura tiene un <strong>cono</strong>? Si lo recortas por una generatriz y lo despliegas
+    sobre la mesa, queda <em>plano</em>: la lámina se aplana sin estirarse ni un milímetro, así que su
+    curvatura de Gauss es <Math tex={String.raw`\mathcal{K}=0`} /> en todas partes… salvo en un punto.
+    Al desplegarlo no obtienes un disco completo, sino un sector: le falta una cuña para cerrar los
+    <Math tex={String.raw`360^\circ`} />. Toda la curvatura del cono está
+    <strong>concentrada en el vértice</strong>, y lo que vale es exactamente ese hueco —el
+    <G slug="defecto-angular">déficit angular</G>—:
+  </p>
+  <Math tex={String.raw`\delta \;=\; 2\pi - (\text{ángulo total alrededor del vértice}).`} block />
+  <p>
+    El vértice es una <em>singularidad de curvatura</em>: una superficie lisa reparte su curvatura como
+    una densidad continua <Math tex={String.raw`\mathcal{K}\,dA`} />, pero el cono la condensa toda en un
+    pinchazo, igual que una masa puntual concentra la gravedad. Si rodeas el vértice con un lacito y
+    transportas un vector, vuelve girado justo <Math tex={String.raw`\delta`} />: la
+    <G slug="theorema-egregium">curvatura integrada</G> dentro del lazo es el déficit, aunque por fuera
+    del vértice no haya curvatura alguna.
+  </p>
+  <p>
+    Y aquí reaparece el <G slug="theorema-egregium">Theorema Egregium</G> en versión poliédrica: ese
+    déficit es <strong>intrínseco</strong>. Puedes abollar el cono, doblarlo o reorientarlo en el
+    espacio —cambiarás todas sus curvaturas extrínsecas— pero el ángulo que falta en el vértice no se
+    mueve, porque solo depende de las longitudes y ángulos medidos <em>sobre</em> la lámina. Es la misma
+    idea que gobierna los poliedros: la curvatura vive en los vértices, como déficit angular, y sumarla
+    sobre todos ellos devuelve <Math tex={String.raw`2\pi\chi`} /> —Gauss–Bonnet, otra vez—. El cono
+    reaparece, ya con un vector dándole vueltas, en el
+    <a href={link('actos/transporte-paralelo')}>Acto IV →</a>.
+  </p>
 
   <h2>Hacia dónde lleva esto</h2>
   <p>

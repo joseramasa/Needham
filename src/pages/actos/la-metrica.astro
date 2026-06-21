@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import G from '../../components/G.astro';
 import DiscoPoincare from '../../components/viz/DiscoPoincare.svelte';
+import MobiusDisco from '../../components/viz/MobiusDisco.svelte';
+import SemiplanoPoincare from '../../components/viz/SemiplanoPoincare.svelte';
 import Estereografica from '../../components/viz/Estereografica.svelte';
 import Pseudoesfera from '../../components/viz/Pseudoesfera.svelte';
 
@@ -112,6 +114,48 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     historia es la <strong>geometría del espaciotiempo de Einstein</strong>: cambiar un signo en la
     métrica convierte el plano hiperbólico en el mundo de la relatividad especial.
   </div>
+
+  <h2>Las isometrías son transformaciones de Möbius</h2>
+  <p>
+    Esa intuición —«mover sin deformar»— se vuelve fórmula. Todo movimiento rígido del disco es una
+    <G slug="transformacion-de-mobius"><em>transformación de Möbius</em></G> que lo deja invariante:
+  </p>
+  <Math tex={String.raw`M(z) \;=\; e^{i\alpha}\,\frac{z-a}{1-\bar a\,z}, \qquad |a|<1.`} block />
+  <p>
+    Con <Math tex={String.raw`a=\tanh(d/2)`} /> sobre el eje real, <Math tex={String.raw`M`} /> es una
+    <strong>traslación hiperbólica</strong> que desliza todo el plano una distancia
+    <Math tex={String.raw`d`} /> a lo largo de una <G slug="geodesica">geodésica</G>; el factor
+    <Math tex={String.raw`e^{i\alpha}`} /> añade una rotación. Aplícala a un triángulo: por más que lo
+    muevas, sus ángulos —y todas sus distancias hiperbólicas— quedan intactos. Es una
+    <G slug="isometria"><em>isometría</em></G>, y toda la geometría se convierte en
+    <strong>álgebra de <Math tex={String.raw`\mathbb{C}`} /></strong>.
+  </p>
+
+  <MobiusDisco client:visible />
+
+  <h2>Otro mapa: el semiplano de Poincaré</h2>
+  <p>
+    El disco no es el único atlas del <G slug="plano-hiperbolico">plano hiperbólico</G>. Otro mapa,
+    igual de conforme y a menudo más cómodo para calcular, es el <strong>semiplano superior</strong>
+    <Math tex={String.raw`\{\,z : \operatorname{Im} z > 0\,\}`} /> con la métrica
+  </p>
+  <Math tex={String.raw`\mathrm{d}s \;=\; \frac{|\mathrm{d}z|}{y}.`} block />
+  <p>
+    La regla se encoge al acercarse al eje real, que vuelve a estar <em>infinitamente lejos</em>. Aquí
+    las geodésicas adoptan una forma especialmente limpia: <strong>rectas verticales</strong> y
+    <strong>semicircunferencias centradas en el eje real</strong>.
+  </p>
+  <p>
+    Y hay una sorpresa óptica preciosa (Needham, cap. 5.5). Imagina un medio cuyo índice de refracción
+    crece hacia abajo, <Math tex={String.raw`n(y)=1/y`} />: la luz viaja más despacio cerca del eje. Por
+    el <strong>principio de Fermat</strong> —la luz toma el camino más rápido— el rayo se curva, y la
+    <strong>ley de Snell</strong> <Math tex={String.raw`n\,\sin\theta = \text{cte}`} /> obliga a que ese
+    camino sea <em>exactamente</em> una de estas semicircunferencias. La óptica reproduce, sin saberlo,
+    las geodésicas hiperbólicas. Activa el rayo de luz y comprueba que
+    <Math tex={String.raw`n\sin\theta`} /> es el mismo en cada capa.
+  </p>
+
+  <SemiplanoPoincare client:visible />
 
   <h2>Hacia dónde lleva esto</h2>
   <ul>
