@@ -52,18 +52,18 @@ const home = base.replace(/\/$/, '') + '/';
   <TransporteEsfera client:visible />
 
   <Math
-    tex="\text{holonomía} \;=\; \text{área encerrada} \;=\; \varphi \qquad (\text{esfera unidad})"
+    tex={String.raw`\text{holonomía} \;=\; \text{área encerrada} \;=\; \varphi \qquad (\text{esfera unidad})`}
     block
   />
 
   <p>
     No es una coincidencia del triángulo elegido. Para <em>cualquier</em> lazo sobre la esfera
     unidad, el vector vuelve girado exactamente el área que rodeó. En una esfera de radio
-    <Math tex="\rho" /> la curvatura de Gauss es <Math tex="\mathcal{K}=1/\rho^2" />, y el resultado
-    se convierte en
+    <Math tex={String.raw`\rho`} /> la curvatura de Gauss es <Math tex={String.raw`\mathcal{K}=1/\rho^2`} />, y el
+    resultado se convierte en
   </p>
 
-  <Math tex="\text{holonomía} \;=\; \mathcal{K} \cdot (\text{área encerrada})." block />
+  <Math tex={String.raw`\text{holonomía} \;=\; \mathcal{K} \cdot (\text{área encerrada}).`} block />
 
   <h2>Construcción extrínseca: «proyecta al avanzar»</h2>
   <p>
@@ -73,7 +73,7 @@ const home = base.replace(/\/$/, '') + '/';
     ambiente —como lo harías en el plano— y entonces lo <strong>proyectas</strong> de vuelta al plano
     tangente de la superficie:
   </p>
-  <Math tex="\mathbf{v}_{\text{nuevo}} \;=\; \mathrm{proj}_{T_p}\big(\mathbf{v}_{\text{viejo}}\big)" block />
+  <Math tex={String.raw`\mathbf{v}_{\text{nuevo}} \;=\; \mathrm{proj}_{T_p}\big(\mathbf{v}_{\text{viejo}}\big)`} block />
   <p>
     Repetido paso a paso, esto es el <em>transporte paralelo</em>. Needham lo bautiza con dos
     imágenes memorables: el vector se desliza como si lo arrastrara un <em>pelapatatas</em> sobre la
@@ -96,9 +96,9 @@ const home = base.replace(/\/$/, '') + '/';
     superficie. La clave: un vector está transportado paralelamente si su <strong>derivada
     covariante</strong> a lo largo del camino es nula,
   </p>
-  <Math tex="\nabla_{\!\dot\gamma}\, \mathbf{v} \;=\; 0," block />
+  <Math tex={String.raw`\nabla_{\!\dot\gamma}\, \mathbf{v} \;=\; 0,`} block />
   <p>
-    donde <Math tex="\nabla" /> descuenta justo la parte del cambio del vector que «se sale» de la
+    donde <Math tex={String.raw`\nabla`} /> descuenta justo la parte del cambio del vector que «se sale» de la
     superficie. Es la versión rigurosa de «no lo gires respecto a la superficie». Lo asombroso —y es
     el puente hacia el <em>Theorema Egregium</em>— es que ambas construcciones, la extrínseca y la
     intrínseca, dan <strong>exactamente el mismo resultado</strong>.
@@ -116,14 +116,14 @@ const home = base.replace(/\/$/, '') + '/';
     </li>
     <li>
       <strong>Mide área · curvatura.</strong> Para un lazo que encierra una región
-      <Math tex="\mathcal{R}" />, la holonomía es la curvatura total acumulada dentro:
+      <Math tex={String.raw`\mathcal{R}`} />, la holonomía es la curvatura total acumulada dentro:
     </li>
   </ul>
-  <Math tex="\text{holonomía}(\partial \mathcal{R}) \;=\; \iint_{\mathcal{R}} \mathcal{K}\, dA." block />
+  <Math tex={String.raw`\text{holonomía}(\partial \mathcal{R}) \;=\; \iint_{\mathcal{R}} \mathcal{K}\, dA.`} block />
   <p>
     Esto es el <strong>Teorema de Gauss–Bonnet</strong> en forma local, y cae casi sin esfuerzo del
     transporte paralelo. En la animación lo ves directamente: a igual curvatura
-    (<Math tex="\mathcal{K}=1" /> en la esfera unidad), más área encerrada significa más holonomía,
+    (<Math tex={String.raw`\mathcal{K}=1`} /> en la esfera unidad), más área encerrada significa más holonomía,
     en proporción exacta.
   </p>
 
