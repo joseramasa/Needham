@@ -17,8 +17,9 @@ export const actos: Acto[] = [
   {
     num: 'II',
     titulo: 'La métrica',
-    subtitulo: 'Geometría intrínseca, geodésicas y el plano hiperbólico',
-    estado: 'proximamente',
+    subtitulo: 'Geometría intrínseca, mapas conformes y el plano hiperbólico',
+    href: 'actos/la-metrica',
+    estado: 'disponible',
   },
   {
     num: 'III',

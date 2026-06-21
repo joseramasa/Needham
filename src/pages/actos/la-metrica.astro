@@ -1,0 +1,135 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import DiscoPoincare from '../../components/viz/DiscoPoincare.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto II · La métrica — Geometría Visual"
+  description="La métrica como regla local, mapas conformes y el plano hiperbólico. Disco de Poincaré interactivo. Versión del Acto II de Needham."
+>
+  <p class="eyebrow">Acto II · Capítulos 4–6</p>
+  <h1>La métrica</h1>
+  <p class="lede">
+    Una regla local que vive sobre la superficie — y con ella, mundos enteros de geometría que no son
+    el nuestro.
+  </p>
+
+  <h2>Todo mapa miente; la métrica corrige</h2>
+  <p>
+    Cualquier mapa plano de una región curva distorsiona: Groenlandia parece enorme en un Mercator.
+    Pero si junto al mapa adjuntamos una <strong>regla que cambia punto a punto y dirección a
+    dirección</strong>, podemos recuperar las distancias verdaderas. Esa regla es la
+    <em>métrica</em> (o primera forma fundamental):
+  </p>
+  <Math tex={String.raw`\mathrm{d}s^2 \;=\; E\,\mathrm{d}u^2 \;+\; 2F\,\mathrm{d}u\,\mathrm{d}v \;+\; G\,\mathrm{d}v^2.`} block />
+  <p>
+    Dice qué longitud real <Math tex={String.raw`\mathrm{d}s`} /> corresponde a un pasito
+    <Math tex={String.raw`(\mathrm{d}u,\mathrm{d}v)`} /> dado <em>sobre el mapa</em>. Con solo
+    <Math tex={String.raw`E, F, G`} /> —sin mirar el espacio exterior— se calculan longitudes,
+    ángulos, áreas y geodésicas. Es <strong>toda la geometría intrínseca</strong> empaquetada. Y, como
+    descubriste en el Acto III, también la curvatura de Gauss sale de aquí: es la
+    <em>fórmula de la curvatura métrica</em>.
+  </p>
+
+  <h2>Mapas conformes y la proyección estereográfica</h2>
+  <p>
+    Un mapa es <strong>conforme</strong> si conserva los ángulos (aunque deforme tamaños). En la
+    métrica eso significa <Math tex={String.raw`F=0`} /> y <Math tex={String.raw`E=G`} />: la regla
+    estira lo mismo en todas las direcciones, solo que con un factor que cambia de un punto a otro.
+  </p>
+  <p>
+    El ejemplo regio es la <strong>proyección estereográfica</strong> de la esfera: desde el polo
+    norte, proyecta cada punto sobre el plano. Es conforme y, asombrosamente, <em>envía
+    circunferencias en circunferencias</em>. Aquí asoma la conexión con el análisis complejo que
+    Needham tanto ama: las transformaciones que conservan ángulos son justamente las funciones
+    holomorfas.
+  </p>
+
+  <h2>Un mundo de curvatura negativa</h2>
+  <p>
+    Con la métrica como herramienta, podemos <em>inventar</em> geometrías. ¿Y si la curvatura fuese
+    constante y <strong>negativa</strong> en todas partes, <Math tex={String.raw`\mathcal{K}=-1`} />?
+    Beltrami encontró una superficie real con esa propiedad: la <strong>pseudoesfera</strong>, que se
+    obtiene haciendo girar una <em>tractrix</em> (la curva del «perro tirado por la correa»). Pero la
+    pseudoesfera es incompleta: tiene un borde, un final.
+  </p>
+  <p>
+    La versión completa es el <strong>plano hiperbólico</strong>: una superficie infinita, homogénea,
+    con <Math tex={String.raw`\mathcal{K}=-1`} /> en cada punto. No cabe sin arrugas en nuestro
+    espacio tridimensional, así que la representamos con <em>mapas</em> — y el más bello es el
+    <strong>disco de Beltrami–Poincaré</strong>.
+  </p>
+
+  <h2>El disco de Poincaré</h2>
+  <p>
+    Todo el plano hiperbólico infinito cabe dentro de un disco. El truco está en la métrica: cerca
+    del borde, la regla se encoge sin límite, de modo que el borde está <em>infinitamente lejos</em>.
+    Como el mapa es conforme, los ángulos se ven tal cual son; y las <strong>geodésicas</strong> —las
+    rectas de este mundo— son arcos de circunferencia que cortan el borde en ángulo recto (o
+    diámetros).
+  </p>
+
+  <DiscoPoincare client:visible />
+
+  <p>
+    Juega con el triángulo. Verás dos rarezas maravillosas, imposibles en el plano de Euclides:
+  </p>
+  <ul>
+    <li>
+      <strong>La suma de los ángulos es menor que 180°</strong>, y el déficit es exactamente el
+      <em>área</em> del triángulo. Es el Gauss–Bonnet local con
+      <Math tex={String.raw`\mathcal{K}=-1`} />:
+      <Math tex={String.raw`(\alpha+\beta+\gamma)-\pi = \iint \mathcal{K}\,\mathrm{d}A = -\,\text{área}.`} block />
+    </li>
+    <li>
+      <strong>Por un punto exterior a una recta pasan infinitas paralelas.</strong> El
+      <em>ángulo de paralelismo</em> mide cuánto puedes inclinar una geodésica antes de que choque con
+      otra: el axioma de las paralelas de Euclides simplemente no rige aquí.
+    </li>
+  </ul>
+
+  <div class="nota">
+    <strong>Las isometrías son números complejos.</strong> Los movimientos rígidos del disco —los que
+    conservan la métrica hiperbólica— son exactamente las <em>transformaciones de Möbius</em>
+    <Math tex={String.raw`z\mapsto \frac{az+b}{\bar b z+\bar a}`} /> que preservan el disco. La
+    geometría se vuelve álgebra de <Math tex={String.raw`\mathbb{C}`} />. Y un primo cercano de esta
+    historia es la <strong>geometría del espaciotiempo de Einstein</strong>: cambiar un signo en la
+    métrica convierte el plano hiperbólico en el mundo de la relatividad especial.
+  </div>
+
+  <h2>Hacia dónde lleva esto</h2>
+  <ul>
+    <li>
+      <strong>Acto III — Curvatura</strong>: aquí fijamos <Math tex={String.raw`\mathcal{K}`} /> a mano
+      vía la métrica; allí se ve qué <em>es</em> y por qué es intrínseca.
+      <a href={link('actos/curvatura')}>Ir al Acto III →</a>
+    </li>
+    <li>
+      <strong>Acto IV — Transporte paralelo</strong>: el defecto angular que ves en el disco es
+      holonomía; el plano hiperbólico es su segundo gran ejemplo, tras la esfera.
+      <a href={link('actos/transporte-paralelo')}>Ir al Acto IV →</a>
+    </li>
+  </ul>
+
+  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+</Base>
+
+<style>
+  ul {
+    margin: 0 0 1.1rem;
+    padding-left: 1.3rem;
+  }
+  li {
+    margin-bottom: 0.6rem;
+  }
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

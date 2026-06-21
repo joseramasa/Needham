@@ -1,4 +1,4 @@
-export type Categoria = 'Fundamentos' | 'Curvatura' | 'Transporte paralelo';
+export type Categoria = 'Fundamentos' | 'La métrica' | 'Curvatura' | 'Transporte paralelo';
 
 export interface Termino {
   termino: string;
@@ -8,7 +8,7 @@ export interface Termino {
   rel?: string[]; // términos relacionados
 }
 
-export const categorias: Categoria[] = ['Fundamentos', 'Curvatura', 'Transporte paralelo'];
+export const categorias: Categoria[] = ['Fundamentos', 'La métrica', 'Curvatura', 'Transporte paralelo'];
 
 // Ordenados por categoría; el buscador permite filtrar y buscar texto.
 export const glosario: Termino[] = [
@@ -56,6 +56,57 @@ export const glosario: Termino[] = [
     cat: 'Fundamentos',
     def: 'Deformación que conserva todas las distancias medidas sobre la superficie. Doblar sin estirar es una isometría; arrugar o estirar no.',
     rel: ['Theorema Egregium', 'Curvatura intrínseca'],
+  },
+
+  // ---------- La métrica (Acto II) ----------
+  {
+    termino: 'Métrica',
+    cat: 'La métrica',
+    def: 'También «primera forma fundamental». La regla local que da la distancia verdadera ds correspondiente a un pasito (du,dv) sobre el mapa. Contiene toda la geometría intrínseca.',
+    formula: String.raw`\mathrm{d}s^2 = E\,\mathrm{d}u^2 + 2F\,\mathrm{d}u\,\mathrm{d}v + G\,\mathrm{d}v^2`,
+    rel: ['Curvatura intrínseca', 'Geodésica', 'Mapa conforme'],
+  },
+  {
+    termino: 'Mapa conforme',
+    cat: 'La métrica',
+    def: 'Aplicación que conserva los ángulos aunque deforme tamaños. En la métrica equivale a F=0, E=G (estiramiento igual en todas las direcciones, variable de punto a punto).',
+    rel: ['Métrica', 'Proyección estereográfica', 'Disco de Poincaré'],
+  },
+  {
+    termino: 'Proyección estereográfica',
+    cat: 'La métrica',
+    def: 'Mapa de la esfera al plano desde un polo. Es conforme y transforma circunferencias en circunferencias. Puente con el análisis complejo.',
+    rel: ['Mapa conforme'],
+  },
+  {
+    termino: 'Pseudoesfera',
+    cat: 'La métrica',
+    def: 'Superficie de revolución de la tractrix, con curvatura de Gauss constante negativa (K=-1). Modelo físico (pero incompleto) del plano hiperbólico.',
+    rel: ['Plano hiperbólico', 'Curvatura de Gauss'],
+  },
+  {
+    termino: 'Plano hiperbólico',
+    cat: 'La métrica',
+    def: 'Superficie infinita y homogénea de curvatura constante negativa (K=-1). No cabe sin arrugas en el espacio 3D; se representa con mapas como el disco de Poincaré.',
+    rel: ['Disco de Poincaré', 'Pseudoesfera', 'Ángulo de paralelismo'],
+  },
+  {
+    termino: 'Disco de Poincaré',
+    cat: 'La métrica',
+    def: 'Modelo conforme del plano hiperbólico dentro de un disco: el borde está en el infinito y las geodésicas son arcos perpendiculares al borde. Los ángulos se ven sin distorsión.',
+    rel: ['Plano hiperbólico', 'Mapa conforme', 'Geodésica', 'Transformación de Möbius'],
+  },
+  {
+    termino: 'Ángulo de paralelismo',
+    cat: 'La métrica',
+    def: 'En geometría hiperbólica, por un punto exterior a una recta pasan infinitas paralelas; este ángulo mide cuánto puede inclinarse una geodésica antes de cortar a otra.',
+    rel: ['Plano hiperbólico'],
+  },
+  {
+    termino: 'Transformación de Möbius',
+    cat: 'La métrica',
+    def: 'Aplicación z↦(az+b)/(cz+d) del plano complejo. Las que preservan el disco son justamente las isometrías (movimientos rígidos) del plano hiperbólico.',
+    rel: ['Disco de Poincaré', 'Isometría'],
   },
 
   // ---------- Curvatura (Acto III) ----------
