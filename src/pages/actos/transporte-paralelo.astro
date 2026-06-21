@@ -166,6 +166,19 @@ const home = base.replace(/\/$/, '') + '/';
     el casquete y mayor el déficit.
   </p>
 
+  <div class="nota">
+    <strong>Cuidado: el área del cono no es el área del casquete.</strong> El área lateral del cono,
+    <Math tex={String.raw`\pi \sin\theta \tan\theta`} />, <em>no</em> coincide con la del casquete
+    esférico, <Math tex={String.raw`2\pi(1-\cos\theta)`} /> — y no hace falta que coincidan. El truco
+    no se apoya en igualar áreas, sino en dos hechos: (1) el cono es tangente a la esfera a lo
+    <em>largo de todo el paralelo</em>, y el transporte paralelo por una curva solo depende de los
+    planos tangentes <em>sobre esa curva</em>, idénticos en ambas superficies; (2) el cono es plano.
+    La holonomía es el <strong>déficit</strong> del cono, no la integral de su curvatura (que es
+    cero: toda su curvatura está concentrada en el vértice). Que ese déficit valga lo mismo que el
+    área del casquete es Gauss–Bonnet aplicado a cada superficie por separado, no una igualdad de
+    áreas.
+  </div>
+
   <h2>Hacia dónde lleva esto</h2>
   <p>
     El transporte paralelo no es un truco aislado. Es la semilla de:

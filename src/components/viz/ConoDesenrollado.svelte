@@ -150,6 +150,21 @@
     const edge1 = new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]), edgeMat1);
     scene.add(edge0, edge1);
 
+    // --- Campo del vector transportado (constante sobre el papel desenrollado) ---
+    const K = 13;
+    const arrows = [];
+    for (let k = 0; k < K; k++) {
+      const ar = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), 0.17, 0xff7a59, 0.08, 0.055);
+      scene.add(ar);
+      arrows.push(ar);
+    }
+    // Fantasma del vector final, en el punto de partida: su ángulo con el
+    // vector inicial es la holonomía (visible cuando el cono está enrollado).
+    const ghost = new THREE.ArrowHelper(new THREE.Vector3(0, 0, 1), new THREE.Vector3(), 0.17, 0xffd2c4, 0.08, 0.055);
+    ghost.line.material.transparent = true;
+    ghost.cone.material.transparent = true;
+    scene.add(ghost);
+
     function update(thetaDeg, u) {
       const theta = (thetaDeg * Math.PI) / 180;
       const g = geom(theta);
@@ -187,6 +202,35 @@
       const e1 = new THREE.Vector3(p[base + endI * 3], p[base + endI * 3 + 1], p[base + endI * 3 + 2]);
       edge0.geometry.setFromPoints([apex, e0]);
       edge1.geometry.setFromPoints([apex, e1]);
+
+      // --- Vector transportado: V = t0 (constante en el desarrollo plano) ---
+      // En el cono envuelto se reexpresa en el marco {ê_r, ê_t} de la superficie;
+      // el desarrollo es una isometría que preserva esas componentes.
+      const transp = (alpha) => {
+        const psi = alpha * g.ct;
+        const p = Math.sin(psi),
+          q = Math.cos(psi);
+        const c = new THREE.Vector3(g.st * Math.cos(alpha), g.ct, g.st * Math.sin(alpha));
+        const erW = c.sub(g.apex).divideScalar(g.L); // ê_r envuelto (unitario)
+        const etW = new THREE.Vector3(-Math.sin(alpha), 0, Math.cos(alpha)); // ê_t envuelto
+        const dW = erW.multiplyScalar(p).add(etW.multiplyScalar(q));
+        const dF = g.t0.clone(); // en el plano el vector es constante = t0
+        return dW.lerp(dF, u).normalize();
+      };
+      const baseAt = (alpha) => wrapped(g, 1, alpha).lerp(flat(g, 1, alpha), u);
+
+      for (let k = 0; k < K; k++) {
+        const alpha = (2 * Math.PI * k) / K;
+        arrows[k].position.copy(baseAt(alpha));
+        arrows[k].setDirection(transp(alpha));
+      }
+      // fantasma del vector final, anclado en el punto de partida
+      ghost.position.copy(baseAt(0));
+      ghost.setDirection(transp(2 * Math.PI - 1e-6));
+      const gop = Math.max(0, 1 - u) * 0.9;
+      ghost.line.material.opacity = gop;
+      ghost.cone.material.opacity = gop;
+      ghost.visible = gop > 0.02;
     }
 
     rebuildCap((thetaDeg * Math.PI) / 180);
@@ -270,11 +314,13 @@
 
   <p class="caption">
     El <span style="color:var(--brass)">cono dorado</span> es tangente a la esfera a lo largo del
-    <span style="color:var(--geo)">paralelo azul</span>. Como el cono tiene curvatura nula, se
-    <strong>desenrolla plano sin distorsión</strong>. Al hacerlo no cierra los 360°: el trozo que
-    falta entre la arista <span style="color:var(--ink)">blanca</span> (inicio) y la
-    <span style="color:var(--vec)">naranja</span> (fin) es justo la <strong>holonomía</strong>, igual
-    al área del <span style="color:var(--curtain-bright)">casquete</span> encerrado.
+    <span style="color:var(--geo)">paralelo azul</span>. Las <span style="color:var(--vec)"
+      >flechas naranjas</span
+    > son el vector transportado: al desenrollar el cono quedan <strong>todas paralelas</strong> (eso
+    <em>es</em> el transporte paralelo). Pero el papel no cierra los 360°, y al reenrollarlo el vector
+    final no coincide con el inicial (<span style="color:var(--vec-ghost)">fantasma</span>): el
+    desfase es la <strong>holonomía</strong>, igual al hueco del sector y al área del
+    <span style="color:var(--curtain-bright)">casquete</span> encerrado.
   </p>
 </div>
 
