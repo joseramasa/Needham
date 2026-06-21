@@ -11,8 +11,9 @@ export const actos: Acto[] = [
   {
     num: 'I',
     titulo: 'La naturaleza del espacio',
-    subtitulo: 'Curvatura, esferas y el primer encuentro con lo curvo',
-    estado: 'proximamente',
+    subtitulo: 'Geometrías euclídea, esférica e hiperbólica; el círculo que revela la curvatura',
+    href: 'actos/naturaleza-del-espacio',
+    estado: 'disponible',
   },
   {
     num: 'II',

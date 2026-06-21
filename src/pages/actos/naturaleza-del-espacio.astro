@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import CirculoIntrinseco from '../../components/viz/CirculoIntrinseco.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto I · La naturaleza del espacio — Geometría Visual"
+  description="Geometrías euclídea, esférica e hiperbólica; exceso angular y cómo un círculo revela la curvatura. Versión del Acto I de Needham."
+>
+  <p class="eyebrow">Acto I · Capítulos 1–2</p>
+  <h1>La naturaleza del espacio</h1>
+  <p class="lede">
+    ¿Es plano el espacio? La pregunta no es filosófica: se puede medir desde dentro, sin asomarse
+    fuera.
+  </p>
+
+  <h2>Tres geometrías</h2>
+  <p>
+    Durante dos mil años se creyó que la geometría de Euclides era <em>la</em> geometría, una verdad
+    necesaria. No lo es. Hay tres geometrías de curvatura constante, y la diferencia entre ellas cabe
+    en una sola pregunta: <strong>¿cuántas paralelas pasan por un punto exterior a una recta?</strong>
+  </p>
+  <ul>
+    <li><strong>Euclídea</strong> (<Math tex={String.raw`\mathcal{K}=0`} />): exactamente una. El plano.</li>
+    <li>
+      <strong>Esférica</strong> (<Math tex={String.raw`\mathcal{K}>0`} />): ninguna. Todas las
+      «rectas» (círculos máximos) se cortan.
+    </li>
+    <li>
+      <strong>Hiperbólica</strong> (<Math tex={String.raw`\mathcal{K}<0`} />): infinitas — como viste
+      en el <a href={link('actos/la-metrica')}>disco de Poincaré</a>.
+    </li>
+  </ul>
+
+  <h2>El exceso angular delata la curvatura</h2>
+  <p>
+    Dibuja un triángulo cuyos lados sean geodésicas. En el plano, sus ángulos suman exactamente
+    <Math tex={String.raw`\pi`} />. En la esfera suman <em>más</em>; en el plano hiperbólico,
+    <em>menos</em>. Y la desviación no es vaga: el <strong>exceso angular</strong> es exactamente la
+    curvatura total encerrada —el Gauss–Bonnet local—:
+  </p>
+  <Math tex={String.raw`(\alpha+\beta+\gamma) - \pi \;=\; \iint_{\triangle} \mathcal{K}\,\mathrm{d}A.`} block />
+  <p>
+    En la esfera unidad esto se reduce a algo precioso: el exceso angular de un triángulo
+    <em>es</em> su área. (Lo comprobaste con el triángulo geodésico del
+    <a href={link('actos/transporte-paralelo')}>Acto IV</a>.)
+  </p>
+
+  <h2>Intrínseco frente a extrínseco</h2>
+  <p>
+    La gran distinción del libro entero nace aquí. La geometría <strong>extrínseca</strong> describe
+    cómo una superficie se dobla <em>dentro</em> del espacio que la contiene. La
+    <strong>intrínseca</strong> es la que percibe un habitante de la superficie, que solo puede medir
+    distancias y ángulos <em>sobre</em> ella, sin concebir un «fuera».
+  </p>
+  <p>
+    Una geodésica es el concepto intrínseco de «recta»: el camino más recto posible. Needham lo
+    construye con una receta puramente interna —avanzar sin girar hacia los lados— que no necesita
+    ningún espacio exterior. La pregunta entonces es inevitable: ¿puede ese habitante saber si su
+    mundo es curvo, sin salir jamás de él?
+  </p>
+
+  <h2>Sí: basta con medir un círculo</h2>
+  <p>
+    Camina una distancia <Math tex={String.raw`r`} /> en todas las direcciones y marca dónde llegas:
+    eso es un círculo de radio intrínseco <Math tex={String.raw`r`} />. En el plano, su circunferencia
+    es <Math tex={String.raw`2\pi r`} />. Pero sobre una superficie curva, no:
+  </p>
+  <Math tex={String.raw`C(r) \;=\; 2\pi r\left(1 - \frac{\mathcal{K}}{6}r^2 + \cdots\right), \qquad A(r) \;=\; \pi r^2\left(1 - \frac{\mathcal{K}}{12}r^2 + \cdots\right).`} block />
+  <p>
+    En la esfera la circunferencia se queda <em>corta</em> (déficit); en el plano hiperbólico se
+    desboca (exceso). Midiendo esa desviación, el habitante <strong>calcula la curvatura de su propio
+    espacio</strong> sin asomarse a ninguna parte:
+  </p>
+
+  <CirculoIntrinseco client:visible />
+
+  <div class="nota">
+    <strong>El experimento de Gauss.</strong> Cuenta la leyenda que Gauss midió un triángulo enorme
+    entre tres montañas (Hoher Hagen, Brocken e Inselsberg) buscando un exceso angular que delatara la
+    curvatura del espacio físico. No encontró ninguno mensurable: a escala humana, nuestro espacio es
+    plano con altísima precisión. Hizo falta Einstein para descubrir que <em>sí</em> se curva — cerca
+    de las estrellas, y en escalas cósmicas.
+  </div>
+
+  <h2>Hacia dónde lleva esto</h2>
+  <p>
+    Este acto planta las semillas de todo el drama:
+  </p>
+  <ul>
+    <li>
+      Que la curvatura sea <strong>intrínseca</strong> y medible desde dentro es lo que el
+      <a href={link('actos/curvatura')}>Acto III</a> demostrará en general (Theorema Egregium).
+    </li>
+    <li>
+      La <strong>métrica</strong> del <a href={link('actos/la-metrica')}>Acto II</a> es la herramienta
+      que convierte «medir círculos» en cálculo.
+    </li>
+    <li>
+      El <strong>exceso angular</strong> reaparecerá como holonomía en el
+      <a href={link('actos/transporte-paralelo')}>Acto IV</a>, y como la base de la relatividad
+      general: la gravedad es la curvatura de un espacio del que nadie puede salir.
+    </li>
+  </ul>
+
+  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+</Base>
+
+<style>
+  ul {
+    margin: 0 0 1.1rem;
+    padding-left: 1.3rem;
+  }
+  li {
+    margin-bottom: 0.6rem;
+  }
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

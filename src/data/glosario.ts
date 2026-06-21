@@ -58,6 +58,20 @@ export const glosario: Termino[] = [
     rel: ['Theorema Egregium', 'Curvatura intrínseca'],
   },
 
+  {
+    termino: 'Exceso angular',
+    cat: 'Fundamentos',
+    def: 'Lo que la suma de los ángulos de un triángulo geodésico se desvía de 180°. Es igual a la curvatura total encerrada (Gauss–Bonnet local): positivo en la esfera, negativo en el plano hiperbólico.',
+    formula: String.raw`(\alpha+\beta+\gamma)-\pi=\iint\mathcal{K}\,dA`,
+    rel: ['Triángulo geodésico', 'Curvatura de Gauss', 'Teorema de Gauss–Bonnet'],
+  },
+  {
+    termino: 'Geometría no euclídea',
+    cat: 'Fundamentos',
+    def: 'Geometría en la que falla el axioma de las paralelas de Euclides: la esférica (K>0, ninguna paralela) y la hiperbólica (K<0, infinitas). La euclídea (K=0) es el caso intermedio.',
+    rel: ['Plano hiperbólico', 'Curvatura de Gauss', 'Exceso angular'],
+  },
+
   // ---------- La métrica (Acto II) ----------
   {
     termino: 'Métrica',
