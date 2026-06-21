@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import CurvaturasPrincipales from '../../components/viz/CurvaturasPrincipales.svelte';
+import TeoremaEgregium from '../../components/viz/TeoremaEgregium.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -110,6 +111,16 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     La curvatura de Gauss puede medirse sin salir de la superficie — solo con distancias y ángulos
     medidos sobre ella. Es <em>intrínseca</em>.
   </blockquote>
+
+  <p>
+    Compruébalo: enrolla el papel y vigila los números. La curvatura principal
+    <Math tex={String.raw`\kappa_1`} /> aumenta, pero <Math tex={String.raw`\kappa_2`} /> y la
+    distancia entre dos puntos no se mueven — así que <Math tex={String.raw`\mathcal{K}=\kappa_1\kappa_2`} />
+    se queda clavada en cero. La esfera de al lado, con <Math tex={String.raw`\mathcal{K}>0`} />, nunca
+    podría plegarse así.
+  </p>
+
+  <TeoremaEgregium client:visible />
 
   <div class="nota">
     <strong>El truco de la pizza.</strong> Una porción de pizza se dobla y cae. La curvas
