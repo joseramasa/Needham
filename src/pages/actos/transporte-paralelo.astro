@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import TransporteEsfera from '../../components/viz/TransporteEsfera.svelte';
 import ConoDesenrollado from '../../components/viz/ConoDesenrollado.svelte';
+import DesviacionGeodesica from '../../components/viz/DesviacionGeodesica.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -178,6 +179,41 @@ const home = base.replace(/\/$/, '') + '/';
     área del casquete es Gauss–Bonnet aplicado a cada superficie por separado, no una igualdad de
     áreas.
   </div>
+
+  <h2>La curvatura como fuerza entre geodésicas</h2>
+  <p>
+    Hasta aquí la curvatura ha sido un <em>giro</em> acumulado en un lazo. Pero tiene una segunda
+    cara, igual de física: la curvatura es la <strong>fuerza</strong> que decide si dos geodésicas
+    que arrancan paralelas terminan acercándose o separándose. Lanza dos viajeros desde el ecuador,
+    ambos rumbo al norte por meridianos casi idénticos: sus caminos son perfectamente rectos
+    (geodésicas), nadie los gira el uno hacia el otro… y aun así <strong>colisionan en el polo</strong>.
+    Esa atracción aparente no la produce ninguna fuerza: la produce la curvatura positiva de la esfera.
+  </p>
+  <p>
+    Llamando <Math tex={String.raw`\xi(s)`} /> a la separación entre dos geodésicas vecinas en función
+    de la distancia recorrida <Math tex={String.raw`s`} />, Needham (cap. 28) demuestra la
+    <strong>ecuación de Jacobi</strong> o de la desviación geodésica:
+  </p>
+  <Math tex={String.raw`\frac{d^2 \xi}{ds^2} \;=\; -\,\mathcal{K}\,\xi.`} block />
+  <p>
+    Es una ecuación de oscilador: si <Math tex={String.raw`\mathcal{K}>0`} /> la separación se comporta
+    como <Math tex={String.raw`\xi=\xi_0\cos s`} /> y las geodésicas <strong>convergen</strong>; si
+    <Math tex={String.raw`\mathcal{K}=0`} /> la aceleración es nula y permanecen
+    <strong>paralelas</strong>; si <Math tex={String.raw`\mathcal{K}<0`} /> crece como
+    <Math tex={String.raw`\xi=\xi_0\cosh s`} /> y <strong>divergen</strong> exponencialmente. Cambia de
+    modo y obsérvalo:
+  </p>
+
+  <DesviacionGeodesica client:visible />
+
+  <p>
+    Esta es la frase final del Acto IV, y el puente directo a Einstein: en relatividad general la
+    gravedad <em>es</em> curvatura del espaciotiempo, los objetos en caída libre siguen geodésicas, y
+    la ecuación de Jacobi se convierte en la <strong>desviación de las mareas gravitatorias</strong>.
+    La Luna no «tira» del océano con una fuerza: deforma las geodésicas vecinas, y esa misma
+    <Math tex={String.raw`d^2\xi/ds^2 = -\mathcal{K}\,\xi`} /> —ahora con el tensor de Riemann en el
+    papel de <Math tex={String.raw`\mathcal{K}`} />— estira y comprime el agua.
+  </p>
 
   <h2>Hacia dónde lleva esto</h2>
   <p>

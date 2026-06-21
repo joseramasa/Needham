@@ -12,12 +12,14 @@ intuición aparece sola.
 Los **cinco actos** están disponibles, cada uno con visualizaciones interactivas, más un glosario
 transversal:
 
-- ✅ **Acto I — La naturaleza del espacio**: el círculo intrínseco que revela la curvatura
-- ✅ **Acto II — La métrica**: disco de Poincaré interactivo
-- ✅ **Acto III — Curvatura**: curvaturas principales · Theorema Egregium animado
-- ✅ **Acto IV — Transporte paralelo**: transporte en la esfera · cono que se despliega
-- ✅ **Acto V — Formas**: 1-formas como pila de láminas; Maxwell en dos líneas
-- ✅ **Glosario** (~40 términos, con buscador y filtro por categoría)
+- ✅ **Acto I — La naturaleza del espacio**: círculo intrínseco · triángulo esférico (Girard)
+- ✅ **Acto II — La métrica**: disco de Poincaré · proyección estereográfica · pseudoesfera
+- ✅ **Acto III — Curvatura**: curvaturas principales · Theorema Egregium · mapa de Gauss · toro de Gauss–Bonnet
+- ✅ **Acto IV — Transporte paralelo**: transporte en la esfera · cono que se despliega · desviación geodésica
+- ✅ **Acto V — Formas**: 1-formas como pila de láminas · producto cuña · Maxwell en dos líneas
+- ✅ **Glosario** (50 términos, con buscador y filtro por categoría)
+
+13 visualizaciones interactivas en total.
 
 Las visualizaciones son matemáticamente exactas (p. ej., el transporte paralelo es la rotación sobre
 el eje de cada círculo máximo; el doblado del Theorema Egregium es una isometría exacta).

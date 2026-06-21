@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import CirculoIntrinseco from '../../components/viz/CirculoIntrinseco.svelte';
+import TrianguloEsferico from '../../components/viz/TrianguloEsferico.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -50,6 +51,13 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     <em>es</em> su área. (Lo comprobaste con el triángulo geodésico del
     <a href={link('actos/transporte-paralelo')}>Acto IV</a>.)
   </p>
+  <p>
+    Abre y estira el triángulo de abajo y vigila las cifras: los tres ángulos siempre suman
+    <em>más</em> de 180°, y ese sobrante —el exceso— coincide exactamente con el área que encierran.
+    Es el teorema de Girard en acción.
+  </p>
+
+  <TrianguloEsferico client:visible />
 
   <h2>Intrínseco frente a extrínseco</h2>
   <p>

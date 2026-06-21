@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import UnaForma from '../../components/viz/UnaForma.svelte';
+import ProductoCuna from '../../components/viz/ProductoCuna.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -57,6 +58,12 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     dé el área (con signo) del paralelogramo generado por dos vectores — exactamente un determinante.
     Una 2-forma es la herramienta natural para el <strong>flujo</strong> a través de una superficie.
   </p>
+  <p>
+    Arrastra los dos vectores y observa el área con signo del paralelogramo que generan — y cómo el
+    signo se invierte al cruzarlos:
+  </p>
+
+  <ProductoCuna client:visible />
 
   <h2>La derivada exterior y el milagro d² = 0</h2>
   <p>

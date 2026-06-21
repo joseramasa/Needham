@@ -297,4 +297,60 @@ export const glosario: Termino[] = [
     formula: String.raw`\int_{\partial\mathcal{R}}\omega=\int_{\mathcal{R}}\mathrm{d}\omega`,
     rel: ['Derivada exterior'],
   },
+
+  // ---------- Añadidos (segunda tanda de visualizaciones) ----------
+  {
+    termino: 'Teorema de Girard',
+    cat: 'Fundamentos',
+    def: 'En la esfera unidad, el área de un triángulo geodésico es igual a su exceso angular: lo que sus tres ángulos suman por encima de 180°.',
+    formula: String.raw`\text{área} = (\alpha+\beta+\gamma)-\pi`,
+    rel: ['Exceso angular', 'Triángulo geodésico', 'Círculo máximo'],
+  },
+  {
+    termino: 'Círculo máximo',
+    cat: 'Fundamentos',
+    def: 'Intersección de la esfera con un plano que pasa por su centro. Es la geodésica (la «recta» intrínseca) de la esfera.',
+    rel: ['Geodésica', 'Triángulo geodésico'],
+  },
+  {
+    termino: 'Tractrix',
+    cat: 'La métrica',
+    def: 'Curva del «perro tirado por la correa»: el segmento tangente desde cualquiera de sus puntos hasta el eje tiene siempre la misma longitud. Al girarla en torno a su asíntota genera la pseudoesfera.',
+    formula: String.raw`(\operatorname{sech} u,\; u-\tanh u)`,
+    rel: ['Pseudoesfera', 'Plano hiperbólico'],
+  },
+  {
+    termino: 'Gauss–Bonnet global',
+    cat: 'Curvatura',
+    def: 'La curvatura total de una superficie cerrada no depende de su forma, solo de su topología (número de asas). En el toro, la parte exterior (K>0) cancela la interior (K<0): total cero.',
+    formula: String.raw`\oint_S \mathcal{K}\,\mathrm{d}A = 2\pi\,\chi(S)`,
+    rel: ['Característica de Euler', 'Curvatura de Gauss', 'Teorema de Gauss–Bonnet'],
+  },
+  {
+    termino: 'Característica de Euler',
+    cat: 'Curvatura',
+    def: 'Invariante topológico de una superficie cerrada: χ=2 para la esfera, χ=0 para el toro, χ=2−2g con g asas. Liga la curvatura total con la topología.',
+    formula: String.raw`\chi = 2 - 2g`,
+    rel: ['Gauss–Bonnet global'],
+  },
+  {
+    termino: 'Desviación geodésica',
+    cat: 'Transporte paralelo',
+    def: 'Dos geodésicas que arrancan paralelas se acercan o se alejan según el signo de la curvatura. La aceleración relativa de su separación es proporcional a la curvatura: la curvatura como «fuerza» entre geodésicas vecinas.',
+    formula: String.raw`\frac{\mathrm{d}^2\xi}{\mathrm{d}s^2} = -\,\mathcal{K}\,\xi`,
+    rel: ['Ecuación de Jacobi', 'Mareas gravitatorias', 'Geodésica'],
+  },
+  {
+    termino: 'Mareas gravitatorias',
+    cat: 'Transporte paralelo',
+    def: 'En relatividad general, el estiramiento y la compresión de cuerpos en caída libre por la desviación de geodésicas vecinas en el espaciotiempo curvo. No es una fuerza: es geometría (la ecuación de Jacobi con el tensor de Riemann).',
+    rel: ['Desviación geodésica', 'Ecuación de Jacobi', 'Tensor de Riemann'],
+  },
+  {
+    termino: 'Área orientada',
+    cat: 'Formas',
+    def: 'Área de un paralelogramo con un signo que codifica la orientación del par de vectores que lo generan (positiva si u→v gira en sentido antihorario). Es el valor de la 2-forma dx∧dy sobre el par, y coincide con el determinante.',
+    formula: String.raw`u \wedge v = u_x v_y - u_y v_x = \det[\,u\;\, v\,]`,
+    rel: ['Producto cuña', '2-forma'],
+  },
 ];

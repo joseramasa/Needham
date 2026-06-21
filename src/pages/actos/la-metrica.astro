@@ -2,6 +2,8 @@
 import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import DiscoPoincare from '../../components/viz/DiscoPoincare.svelte';
+import Estereografica from '../../components/viz/Estereografica.svelte';
+import Pseudoesfera from '../../components/viz/Pseudoesfera.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -49,6 +51,12 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     Needham tanto ama: las transformaciones que conservan ángulos son justamente las funciones
     holomorfas.
   </p>
+  <p>
+    Gira la esfera y pulsa <em>proyectar</em>: la retícula se desliza por los rayos que salen del
+    polo norte hasta posarse en el plano ecuatorial.
+  </p>
+
+  <Estereografica client:visible />
 
   <h2>Un mundo de curvatura negativa</h2>
   <p>
@@ -58,6 +66,8 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     obtiene haciendo girar una <em>tractrix</em> (la curva del «perro tirado por la correa»). Pero la
     pseudoesfera es incompleta: tiene un borde, un final.
   </p>
+
+  <Pseudoesfera client:visible />
   <p>
     La versión completa es el <strong>plano hiperbólico</strong>: una superficie infinita, homogénea,
     con <Math tex={String.raw`\mathcal{K}=-1`} /> en cada punto. No cabe sin arrugas en nuestro

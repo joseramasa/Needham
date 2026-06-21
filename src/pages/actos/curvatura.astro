@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Math from '../../components/Math.astro';
 import CurvaturasPrincipales from '../../components/viz/CurvaturasPrincipales.svelte';
 import TeoremaEgregium from '../../components/viz/TeoremaEgregium.svelte';
+import MapaDeGauss from '../../components/viz/MapaDeGauss.svelte';
+import ToroGaussBonnet from '../../components/viz/ToroGaussBonnet.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -98,6 +100,8 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     <em>extrínseca</em>: definida mirando cómo se dobla la superficie <em>dentro</em> del espacio.
   </p>
 
+  <MapaDeGauss client:visible />
+
   <h2>Theorema Egregium: la curvatura es intrínseca</h2>
   <p>
     Y aquí llega el rayo. Cada <Math tex={String.raw`\kappa_i`} /> por separado es extrínseca: depende
@@ -132,6 +136,27 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     tiene <Math tex={String.raw`\mathcal{K}>0`} /> y el papel <Math tex={String.raw`\mathcal{K}=0`} />,
     así que aplanarla <em>exige</em> estirar — no hay forma de evitarlo.
   </div>
+
+  <h2>Gauss–Bonnet global: el toro</h2>
+  <p>
+    El <em>Theorema Egregium</em> dice que la curvatura es intrínseca punto a punto. Su gran corolario,
+    el <strong>teorema de Gauss–Bonnet global</strong>, da el salto de lo local a lo topológico: si
+    sumas toda la curvatura de una superficie cerrada, el resultado no depende de su forma, sino
+    únicamente de su <em>topología</em> —de cuántas asas tiene—:
+  </p>
+  <Math tex={String.raw`\oint_{S} \mathcal{K}\, dA \;=\; 2\pi\,\chi(S),`} block />
+  <p>
+    donde <Math tex={String.raw`\chi`} /> es la <strong>característica de Euler</strong>
+    (<Math tex={String.raw`\chi=2`} /> para la esfera, <Math tex={String.raw`\chi=0`} /> para el
+    toro). El toro lo ilustra de maravilla: su mitad <em>exterior</em> es una cúpula
+    (<Math tex={String.raw`\mathcal{K}>0`} />) y su mitad <em>interior</em> es una silla
+    (<Math tex={String.raw`\mathcal{K}<0`} />). Al integrar, lo positivo de fuera cancela
+    exactamente lo negativo de dentro: la curvatura total es <strong>cero</strong>, justo
+    <Math tex={String.raw`2\pi\cdot 0`} />. Compáralo con la esfera, toda positiva, cuya curvatura
+    total es <Math tex={String.raw`4\pi = 2\pi\cdot 2`} />.
+  </p>
+
+  <ToroGaussBonnet client:visible />
 
   <h2>Hacia dónde lleva esto</h2>
   <p>
