@@ -1,0 +1,163 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import CurvaturasPrincipales from '../../components/viz/CurvaturasPrincipales.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
+---
+
+<Base
+  title="Acto III · Curvatura — Geometría Visual"
+  description="De la curvatura de una curva al Theorema Egregium: curvaturas principales, curvatura de Gauss y por qué es intrínseca. Versión interactiva del Acto III de Needham."
+>
+  <p class="eyebrow">Acto III · Capítulos 8–13</p>
+  <h1>Curvatura</h1>
+  <p class="lede">
+    ¿Cuánto se curva una superficie en un punto? La respuesta esconde el teorema más bello de Gauss.
+  </p>
+
+  <h2>Primero, una curva: el círculo de curvatura</h2>
+  <p>
+    Antes de las superficies, una curva. En cada punto de una curva plana hay un único círculo que
+    la «besa» mejor que ningún otro —el <em>círculo osculador</em>—. Su radio
+    <Math tex={String.raw`R`} /> mide lo cerrado del giro, y la <strong>curvatura</strong> es su
+    inverso:
+  </p>
+  <Math tex={String.raw`\kappa \;=\; \frac{1}{R}.`} block />
+  <p>
+    Una recta no gira: <Math tex={String.raw`R=\infty`} />, <Math tex={String.raw`\kappa=0`} />. Un
+    círculo pequeño gira deprisa: <Math tex={String.raw`R`} /> pequeño,
+    <Math tex={String.raw`\kappa`} /> grande. Needham insiste en la imagen dinámica: la curvatura es
+    el <em>ritmo al que gira la dirección</em> mientras avanzas una unidad de longitud,
+    <Math tex={String.raw`\kappa = \mathrm{d}\vartheta/\mathrm{d}s`} />.
+  </p>
+
+  <h2>Una superficie se curva distinto en cada dirección</h2>
+  <p>
+    Sobre una superficie no hay una sola curvatura. Planta una flecha <em>normal</em> en un punto y
+    córtala con un plano que la contenga: obtienes una curva plana con su propia curvatura. Gira ese
+    plano y la curvatura cambia. A esa familia de valores <Math tex={String.raw`\kappa(\varphi)`} /> la
+    llamamos <em>curvaturas normales</em>.
+  </p>
+  <p>
+    Euler descubrió que esta variación es de lo más simple. Existen dos direcciones perpendiculares
+    —las <strong>direcciones principales</strong>— donde la curvatura alcanza su máximo
+    <Math tex={String.raw`\kappa_1`} /> y su mínimo <Math tex={String.raw`\kappa_2`} />. En cualquier
+    otra dirección, a ángulo <Math tex={String.raw`\varphi`} /> de la primera:
+  </p>
+  <Math tex={String.raw`\kappa(\varphi) \;=\; \kappa_1 \cos^2\varphi \;+\; \kappa_2 \sin^2\varphi. \qquad\text{(fórmula de Euler)}`} block />
+
+  <p>
+    Gíralo tú: el plano da vueltas, y la sección y su círculo osculador engordan y adelgazan entre
+    <Math tex={String.raw`\kappa_1`} /> y <Math tex={String.raw`\kappa_2`} />.
+  </p>
+
+  <CurvaturasPrincipales client:visible />
+
+  <h2>La curvatura de Gauss y los tres tipos de punto</h2>
+  <p>
+    De los dos números <Math tex={String.raw`\kappa_1, \kappa_2`} /> Gauss extrae el protagonista del
+    acto, la <strong>curvatura de Gauss</strong>:
+  </p>
+  <Math tex={String.raw`\mathcal{K} \;=\; \kappa_1 \, \kappa_2.`} block />
+  <p>Su <em>signo</em> clasifica el punto, y lo ves cambiando los deslizadores de arriba:</p>
+  <ul>
+    <li>
+      <strong><Math tex={String.raw`\mathcal{K} > 0`} /> — elíptico (cúpula).</strong> Ambas curvaturas
+      doblan hacia el mismo lado. La superficie queda a un lado de su plano tangente.
+    </li>
+    <li>
+      <strong><Math tex={String.raw`\mathcal{K} = 0`} /> — parabólico (cilindro, cono, plano).</strong>
+      Una de las curvaturas es nula: la superficie es recta en una dirección.
+    </li>
+    <li>
+      <strong><Math tex={String.raw`\mathcal{K} < 0`} /> — hiperbólico (silla de montar).</strong> Las
+      curvaturas doblan en sentidos opuestos; la superficie cruza su plano tangente.
+    </li>
+  </ul>
+  <p>
+    (El promedio <Math tex={String.raw`H=\tfrac12(\kappa_1+\kappa_2)`} />, la <em>curvatura media</em>,
+    gobierna las pompas de jabón; pero la reina de este acto es <Math tex={String.raw`\mathcal{K}`} />.)
+  </p>
+
+  <h2>El mapa esférico: curvatura como expansión de la normal</h2>
+  <p>
+    Hay otra forma de <em>ver</em> <Math tex={String.raw`\mathcal{K}`} />, debida a Gauss. A cada
+    punto de la superficie asígnale su vector normal unitario, y traslada todas esas normales al
+    centro de una esfera unidad: es el <strong>mapa esférico</strong> (o mapa de Gauss). Un trocito de
+    superficie de área <Math tex={String.raw`dA`} /> pinta sobre la esfera una mancha de área
+    <Math tex={String.raw`d\Omega`} />, y la curvatura es el factor de ampliación:
+  </p>
+  <Math tex={String.raw`\mathcal{K} \;=\; \lim_{dA\to 0}\frac{d\Omega}{dA}.`} block />
+  <p>
+    Donde la superficie es muy curva, la normal se desboca y el mapa amplía; donde es plana, la
+    normal apenas se mueve y <Math tex={String.raw`\mathcal{K}\to 0`} />. Esta es la curvatura
+    <em>extrínseca</em>: definida mirando cómo se dobla la superficie <em>dentro</em> del espacio.
+  </p>
+
+  <h2>Theorema Egregium: la curvatura es intrínseca</h2>
+  <p>
+    Y aquí llega el rayo. Cada <Math tex={String.raw`\kappa_i`} /> por separado es extrínseca: depende
+    de cómo metes la superficie en el espacio. Dobla una hoja de papel y sus curvaturas principales
+    cambian. Pero Gauss demostró —y le pareció tan asombroso que lo llamó
+    <em>Theorema Egregium</em>, el «teorema extraordinario»— que el <strong>producto</strong>
+    <Math tex={String.raw`\mathcal{K}=\kappa_1\kappa_2`} /> <strong>no cambia</strong> si doblas la
+    superficie sin estirarla:
+  </p>
+  <blockquote>
+    La curvatura de Gauss puede medirse sin salir de la superficie — solo con distancias y ángulos
+    medidos sobre ella. Es <em>intrínseca</em>.
+  </blockquote>
+
+  <div class="nota">
+    <strong>El truco de la pizza.</strong> Una porción de pizza se dobla y cae. La curvas
+    transversalmente (le das curvatura en una dirección, <Math tex={String.raw`\kappa_1\neq 0`} />).
+    Como <Math tex={String.raw`\mathcal{K}`} /> debe seguir siendo <Math tex={String.raw`0`} /> (era
+    plana, y doblar no estira), la otra curvatura está <em>obligada</em> a anularse,
+    <Math tex={String.raw`\kappa_2=0`} />: la punta no se vence y la mozzarella se salva. El mismo
+    teorema explica por qué <strong>ningún mapa plano de la Tierra puede ser fiel</strong>: la esfera
+    tiene <Math tex={String.raw`\mathcal{K}>0`} /> y el papel <Math tex={String.raw`\mathcal{K}=0`} />,
+    así que aplanarla <em>exige</em> estirar — no hay forma de evitarlo.
+  </div>
+
+  <h2>Hacia dónde lleva esto</h2>
+  <p>
+    Que <Math tex={String.raw`\mathcal{K}`} /> sea intrínseca es la bisagra de todo el libro. Hace
+    posible:
+  </p>
+  <ul>
+    <li>
+      <strong>El transporte paralelo y la holonomía</strong> (Acto IV): un habitante de la superficie
+      puede medir <Math tex={String.raw`\mathcal{K}`} /> paseando un vector por un lazo — sin asomarse
+      jamás al espacio exterior.
+      <a href={link('actos/transporte-paralelo')}>Ir al Acto IV →</a>
+    </li>
+    <li>
+      <strong>El Teorema de Gauss–Bonnet</strong>: la curvatura total de una superficie cerrada solo
+      depende de su topología (su número de asas), no de cómo esté deformada.
+    </li>
+    <li>
+      <strong>La relatividad general</strong>: la gravedad será la curvatura intrínseca del
+      espaciotiempo, medible desde dentro porque nadie puede «salir» de él.
+    </li>
+  </ul>
+
+  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+</Base>
+
+<style>
+  ul {
+    margin: 0 0 1.1rem;
+    padding-left: 1.3rem;
+  }
+  li {
+    margin-bottom: 0.6rem;
+  }
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

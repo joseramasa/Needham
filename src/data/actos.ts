@@ -23,8 +23,9 @@ export const actos: Acto[] = [
   {
     num: 'III',
     titulo: 'Curvatura',
-    subtitulo: 'Theorema Egregium, el operador de forma, Gauss–Bonnet',
-    estado: 'proximamente',
+    subtitulo: 'Curvaturas principales, curvatura de Gauss y el Theorema Egregium',
+    href: 'actos/curvatura',
+    estado: 'disponible',
   },
   {
     num: 'IV',
