@@ -1,0 +1,45 @@
+---
+import '../styles/global.css';
+import 'katex/dist/katex.min.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Una versión interactiva del libro de Tristan Needham.' } =
+  Astro.props;
+
+const base = import.meta.env.BASE_URL; // p.ej. "/Needham"
+const home = base.endsWith('/') ? base : base + '/';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${home}favicon.svg`} type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav class="topbar">
+        <a class="brand" href={home}>Geometría Visual<span class="dot">.</span></a>
+        <span style="color:var(--ink-faint)">según Needham</span>
+      </nav>
+    </div>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="wrap">
+      <p>
+        <strong>Geometría Visual</strong> · adaptación interactiva de
+        <em>Visual Differential Geometry and Forms</em> (T. Needham, Princeton UP, 2021).
+        Proyecto educativo sin ánimo de lucro. El texto e ideas originales son del autor;
+        aquí se recrean las intuiciones geométricas de forma animada.
+      </p>
+    </footer>
+  </body>
+</html>

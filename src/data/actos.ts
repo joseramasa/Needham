@@ -1,0 +1,42 @@
+export interface Acto {
+  num: string;
+  titulo: string;
+  subtitulo: string;
+  href?: string; // si existe, está disponible
+  estado: 'disponible' | 'proximamente';
+}
+
+// Los cinco actos de "Visual Differential Geometry and Forms" (Needham, 2021)
+export const actos: Acto[] = [
+  {
+    num: 'I',
+    titulo: 'La naturaleza del espacio',
+    subtitulo: 'Curvatura, esferas y el primer encuentro con lo curvo',
+    estado: 'proximamente',
+  },
+  {
+    num: 'II',
+    titulo: 'La métrica',
+    subtitulo: 'Geometría intrínseca, geodésicas y el plano hiperbólico',
+    estado: 'proximamente',
+  },
+  {
+    num: 'III',
+    titulo: 'Curvatura',
+    subtitulo: 'Theorema Egregium, el operador de forma, Gauss–Bonnet',
+    estado: 'proximamente',
+  },
+  {
+    num: 'IV',
+    titulo: 'Transporte paralelo',
+    subtitulo: 'Holonomía: cómo un vector mide la curvatura que rodea',
+    href: 'actos/transporte-paralelo',
+    estado: 'disponible',
+  },
+  {
+    num: 'V',
+    titulo: 'Formas',
+    subtitulo: '1-formas, producto cuña, derivada exterior y Maxwell',
+    estado: 'proximamente',
+  },
+];

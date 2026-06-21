@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+*.log
+# El PDF del libro no se versiona (con copyright)
+*.pdf

@@ -1,0 +1,177 @@
+---
+import Base from '../../layouts/Base.astro';
+import Math from '../../components/Math.astro';
+import TransporteEsfera from '../../components/viz/TransporteEsfera.svelte';
+
+const base = import.meta.env.BASE_URL;
+const home = base.replace(/\/$/, '') + '/';
+---
+
+<Base
+  title="Acto IV · Transporte paralelo — Geometría Visual"
+  description="Holonomía: cómo un vector transportado mide la curvatura encerrada. Versión interactiva del Acto IV de Needham."
+>
+  <p class="eyebrow">Acto IV · Capítulos 21–24</p>
+  <h1>Transporte paralelo</h1>
+  <p class="lede">
+    Cómo mover un vector «sin girarlo» sobre una superficie curva — y por qué, al final, sí ha
+    girado.
+  </p>
+
+  <h2>El acertijo histórico</h2>
+  <p>
+    Imagina que estás de pie en el ecuador, sosteniendo una lanza que apunta al <em>este</em>.
+    Caminas hasta el Polo Norte siempre en línea recta, sin girar nunca la lanza respecto a tu paso.
+    Allí giras tu cuerpo, bajas por otro meridiano hasta el ecuador, y vuelves caminando al punto de
+    partida. Has tenido cuidado de no rotar la lanza en ningún momento… y sin embargo,
+    <strong>ya no apunta al este</strong>. Ha girado.
+  </p>
+  <p>
+    Nadie la giró. El giro lo produjo <em>la propia curvatura de la Tierra</em>. Este es el corazón
+    del Acto IV: el transporte paralelo convierte la curvatura —algo abstracto— en un ángulo que
+    puedes medir con un transportador.
+  </p>
+
+  <div class="nota">
+    <strong>La idea en una frase.</strong> Transportar un vector «paralelamente» significa moverlo
+    intentando mantenerlo apuntando siempre en la misma dirección. En el plano eso es trivial. Sobre
+    una superficie curva, recorrer un lazo cerrado lo devuelve <em>girado</em>: ese giro se llama
+    <em>holonomía</em>, y mide la curvatura encerrada por el lazo.
+  </div>
+
+  <h2>Verlo en vivo</h2>
+  <p>
+    Aquí está el experimento de la lanza, sobre una esfera. El vector
+    <span style="color:var(--vec)">naranja</span> se transporta a lo largo de un triángulo
+    geodésico. Cuando completa el recorrido, compáralo con su <span style="color:var(--vec-ghost)"
+      >fantasma</span
+    > inicial: el ángulo entre ambos es la holonomía. Mueve el deslizador
+    <em>Tamaño φ</em> y observa la regla de oro:
+  </p>
+
+  <TransporteEsfera client:visible />
+
+  <Math
+    tex="\text{holonomía} \;=\; \text{área encerrada} \;=\; \varphi \qquad (\text{esfera unidad})"
+    block
+  />
+
+  <p>
+    No es una coincidencia del triángulo elegido. Para <em>cualquier</em> lazo sobre la esfera
+    unidad, el vector vuelve girado exactamente el área que rodeó. En una esfera de radio
+    <Math tex="\rho" /> la curvatura de Gauss es <Math tex="\mathcal{K}=1/\rho^2" />, y el resultado
+    se convierte en
+  </p>
+
+  <Math tex="\text{holonomía} \;=\; \mathcal{K} \cdot (\text{área encerrada})." block />
+
+  <h2>Construcción extrínseca: «proyecta al avanzar»</h2>
+  <p>
+    ¿Cómo se transporta «sin girar» con precisión? Needham da primero la receta
+    <em>extrínseca</em>, vista desde el espacio tridimensional que contiene la superficie. Avanzas un
+    paso infinitesimal manteniendo el vector estrictamente constante en el espacio
+    ambiente —como lo harías en el plano— y entonces lo <strong>proyectas</strong> de vuelta al plano
+    tangente de la superficie:
+  </p>
+  <Math tex="\mathbf{v}_{\text{nuevo}} \;=\; \mathrm{proj}_{T_p}\big(\mathbf{v}_{\text{viejo}}\big)" block />
+  <p>
+    Repetido paso a paso, esto es el <em>transporte paralelo</em>. Needham lo bautiza con dos
+    imágenes memorables: el vector se desliza como si lo arrastrara un <em>pelapatatas</em> sobre la
+    superficie (la cuchilla siempre tangente), y a lo largo de una geodésica el vector mantiene un
+    <strong>ángulo constante con la propia geodésica</strong> — porque una geodésica es lo más
+    «recto» que existe sobre la superficie.
+  </p>
+
+  <div class="nota">
+    <strong>Por qué la animación es exacta.</strong> Cada arista del triángulo es un círculo máximo
+    (una geodésica de la esfera). Transportar a lo largo de un círculo máximo equivale exactamente a
+    <em>rotar el vector sobre el eje de ese círculo</em> por el ángulo recorrido. La animación hace
+    justo eso: sin aproximaciones.
+  </div>
+
+  <h2>Construcción intrínseca: la derivada covariante</h2>
+  <p>
+    Un habitante bidimensional de la superficie no ve ningún espacio ambiente donde «proyectar».
+    Necesita una definición <em>intrínseca</em>, que use solo distancias y ángulos medidos sobre la
+    superficie. La clave: un vector está transportado paralelamente si su <strong>derivada
+    covariante</strong> a lo largo del camino es nula,
+  </p>
+  <Math tex="\nabla_{\!\dot\gamma}\, \mathbf{v} \;=\; 0," block />
+  <p>
+    donde <Math tex="\nabla" /> descuenta justo la parte del cambio del vector que «se sale» de la
+    superficie. Es la versión rigurosa de «no lo gires respecto a la superficie». Lo asombroso —y es
+    el puente hacia el <em>Theorema Egregium</em>— es que ambas construcciones, la extrínseca y la
+    intrínseca, dan <strong>exactamente el mismo resultado</strong>.
+  </p>
+
+  <h2>Holonomía: la curvatura hecha ángulo</h2>
+  <p>
+    Llamamos <em>holonomía</em> de un lazo al giro neto que sufre el vector tras recorrerlo. Tiene
+    dos propiedades que la convierten en una herramienta poderosa:
+  </p>
+  <ul>
+    <li>
+      <strong>Es aditiva.</strong> Si partes un lazo grande en dos pequeños, la holonomía del grande
+      es la suma de las dos. Por eso basta entender triángulos diminutos para entenderlo todo.
+    </li>
+    <li>
+      <strong>Mide área · curvatura.</strong> Para un lazo que encierra una región
+      <Math tex="\mathcal{R}" />, la holonomía es la curvatura total acumulada dentro:
+    </li>
+  </ul>
+  <Math tex="\text{holonomía}(\partial \mathcal{R}) \;=\; \iint_{\mathcal{R}} \mathcal{K}\, dA." block />
+  <p>
+    Esto es el <strong>Teorema de Gauss–Bonnet</strong> en forma local, y cae casi sin esfuerzo del
+    transporte paralelo. En la animación lo ves directamente: a igual curvatura
+    (<Math tex="\mathcal{K}=1" /> en la esfera unidad), más área encerrada significa más holonomía,
+    en proporción exacta.
+  </p>
+
+  <blockquote>
+    «La curvatura no es algo que le ocurra a las distancias; es algo que le ocurre a las
+    direcciones.»
+  </blockquote>
+
+  <h2>Hacia dónde lleva esto</h2>
+  <p>
+    El transporte paralelo no es un truco aislado. Es la semilla de:
+  </p>
+  <ul>
+    <li>
+      <strong>La ecuación de Jacobi</strong> (cap. 28): la curvatura como una «fuerza» que acerca o
+      separa geodésicas vecinas — la aceleración relativa es, otra vez, holonomía de la velocidad.
+    </li>
+    <li>
+      <strong>El tensor de Riemann</strong> (cap. 29): la holonomía de un lazo infinitesimal en
+      dimensiones superiores, la curvatura en su forma más general.
+    </li>
+    <li>
+      <strong>El espaciotiempo de Einstein</strong> (cap. 30): la gravedad <em>es</em> curvatura, y
+      las trayectorias en caída libre son geodésicas. La desviación de las mareas gravitatorias es
+      la ecuación de Jacobi disfrazada.
+    </li>
+  </ul>
+
+  <div class="nota">
+    <strong>Próximos actos.</strong> Esta es la primera pieza de una recreación de los cinco actos.
+    El siguiente paso natural es la visualización del <em>cono que se despliega</em> (el truco
+    insignia de Needham para el transporte a lo largo de un paralelo) y el Acto III sobre curvatura.
+  </div>
+
+  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+</Base>
+
+<style>
+  ul {
+    margin: 0 0 1.1rem;
+    padding-left: 1.3rem;
+  }
+  li {
+    margin-bottom: 0.5rem;
+  }
+  .back {
+    margin-top: 2.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+</style>

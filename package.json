@@ -1,0 +1,28 @@
+{
+  "name": "needham-visual",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Geometría Visual — una versión interactiva del libro de Tristan Needham, Visual Differential Geometry and Forms",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/svelte": "^7.0.0",
+    "astro": "^5.7.0",
+    "katex": "^0.16.22",
+    "svelte": "^5.0.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.169.0"
+  },
+  "allowScripts": {
+    "esbuild@0.27.7": true,
+    "esbuild@0.25.12": true,
+    "sharp@0.34.5": true
+  }
+}

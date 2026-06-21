@@ -1,0 +1,33 @@
+---
+// Renderiza LaTeX en tiempo de build con KaTeX (sin JS en el cliente).
+// Uso:  <Math tex="e^{i\pi}+1=0" />            → inline
+//       <Math tex="\int_a^b f" block />        → bloque centrado
+import katex from 'katex';
+
+interface Props {
+  tex: string;
+  block?: boolean;
+}
+
+const { tex, block = false } = Astro.props;
+
+const html = katex.renderToString(tex, {
+  displayMode: block,
+  throwOnError: false,
+  strict: false,
+});
+---
+
+{block ? <div class="math-block" set:html={html} /> : <span class="math-inline" set:html={html} />}
+
+<style>
+  .math-block {
+    margin: 1.4rem 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    text-align: center;
+  }
+  .math-inline {
+    white-space: nowrap;
+  }
+</style>

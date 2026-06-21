@@ -1,0 +1,178 @@
+/* =========================================================================
+   Geometría Visual — tema "drama matemático en cinco actos"
+   Paleta: noche de teatro (telón granate, latón, pergamino)
+   ========================================================================= */
+
+:root {
+  --bg: #0d0b14;
+  --bg-soft: #16131f;
+  --panel: #1d1930;
+  --ink: #ece7df; /* pergamino */
+  --ink-dim: #b3ada3;
+  --ink-faint: #837d74;
+  --curtain: #7c1d2b; /* granate telón */
+  --curtain-bright: #a8324a;
+  --brass: #d9b46a; /* latón / dorado */
+  --brass-soft: #e8d3a0;
+  --geo: #5fb6d6; /* azul geodésica */
+  --vec: #ff7a59; /* naranja vector transportado */
+  --vec-ghost: #ffd2c4;
+  --line: #2c2740;
+
+  --font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua',
+    Georgia, serif;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --maxw: 720px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124, 29, 43, 0.28), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 110%, rgba(217, 180, 106, 0.08), transparent 70%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.wrap {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---- Tipografía ---- */
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  line-height: 1.2;
+  font-weight: 700;
+}
+h1 {
+  font-size: clamp(2.1rem, 6vw, 3.2rem);
+  margin: 0.2em 0 0.3em;
+}
+h2 {
+  font-size: 1.7rem;
+  margin: 2.4rem 0 0.8rem;
+  color: var(--brass-soft);
+}
+h3 {
+  font-size: 1.25rem;
+  margin: 1.8rem 0 0.6rem;
+  color: var(--ink);
+}
+p {
+  margin: 0 0 1.1rem;
+}
+a {
+  color: var(--brass);
+  text-decoration-color: rgba(217, 180, 106, 0.4);
+  text-underline-offset: 3px;
+}
+a:hover {
+  color: var(--brass-soft);
+}
+em {
+  color: var(--brass-soft);
+}
+strong {
+  color: #fff;
+}
+code {
+  font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-size: 0.85em;
+  background: var(--panel);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.7rem;
+  color: var(--brass);
+  font-weight: 600;
+}
+
+.lede {
+  font-size: 1.2rem;
+  color: var(--ink-dim);
+  font-style: italic;
+}
+
+/* ---- Aside / nota al margen ---- */
+.nota {
+  border-left: 3px solid var(--curtain-bright);
+  background: var(--bg-soft);
+  padding: 0.9rem 1.2rem;
+  margin: 1.6rem 0;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.95rem;
+  color: var(--ink-dim);
+}
+.nota strong {
+  color: var(--brass-soft);
+}
+
+/* ---- KaTeX legible sobre fondo oscuro ---- */
+.katex {
+  color: var(--ink);
+  font-size: 1.05em;
+}
+
+/* ---- Cita teatral ---- */
+blockquote {
+  margin: 1.8rem 0;
+  padding-left: 1.2rem;
+  border-left: 3px solid var(--brass);
+  font-style: italic;
+  color: var(--ink-dim);
+}
+
+/* ---- Pie ---- */
+footer {
+  margin-top: 4rem;
+  padding: 2rem 0 3rem;
+  border-top: 1px solid var(--line);
+  color: var(--ink-faint);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+}
+
+/* ---- Navegación superior ---- */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 0;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+}
+.topbar a.brand {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: 0.01em;
+}
+.topbar .brand .dot {
+  color: var(--curtain-bright);
+}
