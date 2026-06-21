@@ -5,6 +5,7 @@ import G from '../../components/G.astro';
 import UnaForma from '../../components/viz/UnaForma.svelte';
 import ProductoCuna from '../../components/viz/ProductoCuna.svelte';
 import OperadorEstrella from '../../components/viz/OperadorEstrella.svelte';
+import CampoVortice from '../../components/viz/CampoVortice.svelte';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -82,6 +83,36 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     <Math tex={String.raw`\mathrm{d}`} /> de algo, <em>exactas</em>. Toda exacta es cerrada; cuándo
     vale el recíproco lo decide la <strong>topología</strong> (cohomología de De Rham).
   </p>
+
+  <h2>Cerradas pero no exactas: cohomología de De Rham</h2>
+  <p>
+    Que toda forma exacta sea cerrada (porque <Math tex={String.raw`\mathrm{d}^2=0`} />) es la mitad
+    fácil. El recíproco —«¿toda <G slug="forma-cerrada-y-exacta">forma cerrada</G> es exacta?»— no
+    siempre se cumple, y el contraejemplo canónico es la <strong>1-forma ángulo</strong> en el plano
+    al que le quitamos el origen:
+  </p>
+  <Math tex={String.raw`\omega \;=\; \mathrm{d}\theta \;=\; \frac{-y\,\mathrm{d}x + x\,\mathrm{d}y}{x^2+y^2}.`} block />
+  <p>
+    Un cálculo directo da <Math tex={String.raw`\mathrm{d}\omega = 0`} />: es <strong>cerrada</strong>.
+    Y sin embargo <em>no</em> es exacta, porque no existe una función global
+    <Math tex={String.raw`\theta`} /> bien definida en todo el plano agujereado: el ángulo pega un salto
+    de <Math tex={String.raw`2\pi`} /> cada vez que rodeamos el origen. La prueba está en la
+    <G slug="circulacion">circulación</G> a lo largo de un lazo cerrado:
+  </p>
+  <Math tex={String.raw`\oint_{\gamma} \omega \;=\; 2\pi\,n(\gamma,0),`} block />
+  <p>
+    donde <Math tex={String.raw`n(\gamma,0)`} /> es el número de vueltas que <Math tex={String.raw`\gamma`} />
+    da alrededor del agujero. Si <Math tex={String.raw`\omega`} /> fuera exacta
+    (<Math tex={String.raw`\omega=\mathrm{d}f`} />), por el teorema fundamental toda integral cerrada
+    sería <Math tex={String.raw`0`} />; pero un lazo que encierra el origen da
+    <Math tex={String.raw`2\pi`} />. La circulación <em>detecta el agujero</em>: es topología, no
+    cálculo. Esta obstrucción es justamente el primer grupo de
+    <strong>cohomología de De Rham</strong>, <Math tex={String.raw`H^1_{\mathrm{dR}}(\mathbb{R}^2\setminus\{0\}) \cong \mathbb{R}`} />,
+    que mide cuántas formas cerradas se escapan de ser exactas. Cuándo «cerrada
+    <Math tex={String.raw`\Rightarrow`} /> exacta» depende, pues, de la <strong>forma del dominio</strong>.
+  </p>
+
+  <CampoVortice client:visible />
 
   <h2>Todo el cálculo vectorial es un solo teorema</h2>
   <p>

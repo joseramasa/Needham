@@ -438,4 +438,18 @@ export const glosario: Termino[] = [
     formula: String.raw`R_{\mu\nu}`,
     rel: ['Tensor de Riemann', 'Ecuación de campo de Einstein', 'Desviación geodésica'],
   },
+  {
+    termino: 'Circulación',
+    cat: 'Formas',
+    def: 'Integral de una 1-forma a lo largo de un lazo cerrado. Para la 1-forma ángulo vale 2π por cada vuelta que el lazo da alrededor del origen y 0 si no lo rodea: detecta los agujeros del dominio. Si la forma fuera exacta, toda circulación sería nula.',
+    formula: String.raw`\oint_{\gamma}\omega = 2\pi\,n(\gamma,0)`,
+    rel: ['Cohomología de De Rham', 'Forma cerrada y exacta', 'Teorema de Stokes generalizado'],
+  },
+  {
+    termino: 'Cohomología de De Rham',
+    cat: 'Formas',
+    def: 'Mide cuántas formas cerradas de un dominio no son exactas; depende solo de la topología (los «agujeros»), no de la métrica. En el plano agujereado, el primer grupo es ℝ, generado por la 1-forma ángulo.',
+    formula: String.raw`H^k_{\mathrm{dR}} = \frac{\ker \mathrm{d}}{\operatorname{im} \mathrm{d}}`,
+    rel: ['Circulación', 'Forma cerrada y exacta', 'Derivada exterior'],
+  },
 ];

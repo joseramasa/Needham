@@ -5,6 +5,7 @@ import G from '../../components/G.astro';
 import CurvaturasPrincipales from '../../components/viz/CurvaturasPrincipales.svelte';
 import TeoremaEgregium from '../../components/viz/TeoremaEgregium.svelte';
 import MapaDeGauss from '../../components/viz/MapaDeGauss.svelte';
+import OperadorDeForma from '../../components/viz/OperadorDeForma.svelte';
 import ToroGaussBonnet from '../../components/viz/ToroGaussBonnet.svelte';
 import BolaPeluda from '../../components/viz/BolaPeluda.svelte';
 
@@ -86,6 +87,43 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     (El promedio <Math tex={String.raw`H=\tfrac12(\kappa_1+\kappa_2)`} />, la <G slug="curvatura-media"><em>curvatura media</em></G>,
     gobierna las pompas de jabón; pero la reina de este acto es <Math tex={String.raw`\mathcal{K}`} />.)
   </p>
+
+  <h2>El operador de forma</h2>
+  <p>
+    Hay una manera más profunda de empaquetar todo lo anterior: como
+    <strong>álgebra lineal</strong>. Mide cómo gira la normal al desplazarte por la superficie —es
+    decir, la derivada del <G slug="mapa-esferico">mapa de Gauss</G>— y obtienes el
+    <strong><G slug="operador-de-forma">operador de forma</G></strong>
+    <Math tex={String.raw`S = -\mathrm{d}N`} />, una aplicación lineal del plano tangente en sí mismo.
+    No es una aplicación cualquiera: es <strong>autoadjunta</strong>,
+    <Math tex={String.raw`\langle S u, v\rangle = \langle u, S v\rangle`} />, de modo que su matriz en
+    una base ortonormal es <em>simétrica</em>.
+  </p>
+  <p>
+    El teorema espectral hace entonces todo el trabajo. Un operador autoadjunto tiene autovalores
+    reales y autovectores ortogonales, y aquí esos objetos son justamente la geometría de Euler: los
+    <strong>autovalores</strong> de <Math tex={String.raw`S`} /> son las
+    <G slug="curvaturas-principales">curvaturas principales</G> <Math tex={String.raw`\kappa_1,\kappa_2`} />,
+    y sus <strong>autovectores</strong> son las
+    <G slug="direcciones-principales">direcciones principales</G>. La curvatura normal en una dirección
+    unitaria <Math tex={String.raw`\mathbf{d}`} /> no es más que la forma cuadrática asociada:
+  </p>
+  <Math
+    tex={String.raw`\kappa_n(\mathbf{d}) \;=\; \mathbf{d}\cdot S\mathbf{d} \;=\; \kappa_1\cos^2\psi + \kappa_2\sin^2\psi,`}
+    block
+  />
+  <p>
+    que recupera la fórmula de Euler como un caso de diagonalización. Y los dos invariantes del operador
+    son precisamente las curvaturas del acto: el determinante es la curvatura de Gauss
+    <Math tex={String.raw`\det S = \kappa_1\kappa_2 = \mathcal{K}`} /> —<em>intrínseca</em>, por el
+    Theorema Egregium— y la mitad de la traza es la
+    <Math tex={String.raw`\tfrac12\operatorname{tr}S = \tfrac12(\kappa_1+\kappa_2) = H`} />. Arrastra
+    la dirección y mueve los deslizadores: el <strong>círculo unidad</strong> de direcciones se
+    transforma en una <strong>elipse</strong> cuyos semiejes valen <Math tex={String.raw`|\kappa_1|,|\kappa_2|`} />
+    —la descomposición espectral de la curvatura hecha imagen—.
+  </p>
+
+  <OperadorDeForma client:visible />
 
   <h2>El mapa esférico: curvatura como expansión de la normal</h2>
   <p>
