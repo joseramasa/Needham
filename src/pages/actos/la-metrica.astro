@@ -8,6 +8,8 @@ import SemiplanoPoincare from '../../components/viz/SemiplanoPoincare.svelte';
 import Estereografica from '../../components/viz/Estereografica.svelte';
 import Pseudoesfera from '../../components/viz/Pseudoesfera.svelte';
 
+import Cierre from '../../components/Cierre.astro';
+
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
 const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
@@ -171,7 +173,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     </li>
   </ul>
 
-  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+  <Cierre here="actos/la-metrica" />
 </Base>
 
 <style>

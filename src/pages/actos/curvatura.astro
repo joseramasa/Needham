@@ -11,6 +11,8 @@ import BolaPeluda from '../../components/viz/BolaPeluda.svelte';
 import GeodesicasClairaut from '../../components/viz/GeodesicasClairaut.svelte';
 import Umlaufsatz from '../../components/viz/Umlaufsatz.svelte';
 
+import Cierre from '../../components/Cierre.astro';
+
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
 const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
@@ -318,7 +320,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     </li>
   </ul>
 
-  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+  <Cierre here="actos/curvatura" />
 </Base>
 
 <style>

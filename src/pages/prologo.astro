@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { actos } from '../data/actos';
+import Cierre from '../components/Cierre.astro';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -53,8 +54,8 @@ const disponibles = actos.filter((a) => a.estado === 'disponible');
   </ol>
 
   <p class="puente">
-    <strong>Y, más allá del libro,</strong> dos actos puente que muestran que esta misma geometría es
-    el lenguaje de la física moderna — Needham no los trata, pero salen solos de los actos II y IV:
+    <strong>Y más allá del libro,</strong> tres actos puente — Needham no los trata, pero salen solos
+    de los actos II y IV. Están reunidos en <a href={link('beyond')}>Beyond Needham</a>:
   </p>
   <ul class="puente-list">
     {
@@ -106,6 +107,8 @@ const disponibles = actos.filter((a) => a.estado === 'disponible');
     }
     <a class="alt" href={home}>Ver los cinco actos</a>
   </p>
+
+  <Cierre here="prologo" />
 </Base>
 
 <style>

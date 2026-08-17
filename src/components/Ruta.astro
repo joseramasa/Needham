@@ -1,0 +1,33 @@
+---
+import { vecinos } from '../lib/ruta';
+
+interface Props {
+  here: string;
+}
+
+const { here } = Astro.props;
+const { prev, next } = vecinos(here);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = (p: string) => `${base}/${p}`;
+---
+
+<nav class="ruta" aria-label="Ruta del curso">
+  {
+    prev ? (
+      <a class="ruta-link prev" href={href(prev.href)}>
+        ← {prev.label}
+      </a>
+    ) : (
+      <span class="ruta-link ghost" />
+    )
+  }
+  {
+    next ? (
+      <a class="ruta-link next" href={href(next.href)}>
+        {next.label} →
+      </a>
+    ) : (
+      <span class="ruta-link ghost" />
+    )
+  }
+</nav>

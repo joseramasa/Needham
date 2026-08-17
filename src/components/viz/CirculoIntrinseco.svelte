@@ -3,30 +3,13 @@
   // radio intrínseco r se desvía de 2πr según C = 2πr(1 - K r²/6 + ...).
   // Exacto para curvatura constante: esfera 2π/√K·sin(√K r), hiperbólico sinh.
 
+  import { geodesicCircumference, estimatedK } from '../../lib/geom';
+
   let K = $state(1); // curvatura de Gauss (constante)
   let r = $state(1.2); // radio intrínseco
   let growing = $state(false);
 
   const RMAX = 2.0;
-
-  function circumf(rr, k) {
-    if (Math.abs(k) < 1e-6) return 2 * Math.PI * rr;
-    if (k > 0) {
-      const s = Math.sqrt(k);
-      return ((2 * Math.PI) / s) * Math.sin(s * rr);
-    }
-    const s = Math.sqrt(-k);
-    return ((2 * Math.PI) / s) * Math.sinh(s * rr);
-  }
-  function area(rr, k) {
-    if (Math.abs(k) < 1e-6) return Math.PI * rr * rr;
-    if (k > 0) {
-      const s = Math.sqrt(k);
-      return ((2 * Math.PI) / k) * (1 - Math.cos(s * rr));
-    }
-    const s = Math.sqrt(-k);
-    return ((2 * Math.PI) / -k) * (Math.cosh(s * rr) - 1);
-  }
 
   // ---- plot ----
   const W = 480,
@@ -43,7 +26,7 @@
     const pts = [];
     for (let i = 0; i <= 80; i++) {
       const rr = (i / 80) * RMAX;
-      let L = circumf(rr, k);
+      let L = geodesicCircumference(rr, k);
       if (L < 0) L = 0;
       pts.push(`${i ? 'L' : 'M'}${px(rr).toFixed(1)} ${py(L).toFixed(1)}`);
     }
@@ -55,10 +38,10 @@
   const pathHyper = $derived(curve(-1));
   const pathActive = $derived(curve(K));
 
-  const C = $derived(circumf(r, K));
+  const C = $derived(geodesicCircumference(r, K));
   const Ce = $derived(2 * Math.PI * r);
   const deficit = $derived(Ce - C); // >0 esfera, <0 hiperbólico
-  const Kest = $derived(r > 0.05 ? (3 * (Ce - C)) / (Math.PI * r * r * r) : K);
+  const Kest = $derived(r > 0.05 ? estimatedK(r, C) : K);
   const tipo = $derived(K > 0.03 ? 'Esférica' : K < -0.03 ? 'Hiperbólica' : 'Euclídea');
   const activeColor = $derived(K > 0.03 ? '#5fb6d6' : K < -0.03 ? '#ff7a59' : '#d9b46a');
 
@@ -146,100 +129,11 @@
 </div>
 
 <style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.8rem;
-  }
   .plot {
     width: 100%;
     display: block;
     background: #15121f;
     border-radius: 8px;
   }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 30%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.4rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 0.7rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls button {
-    background: var(--curtain);
-    color: var(--ink);
-    border: none;
-    padding: 0.4rem 0.85rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-  }
-  .controls button:hover {
-    background: var(--curtain-bright);
-  }
-  .presets {
-    display: inline-flex;
-    gap: 0.35rem;
-  }
-  .presets button {
-    background: var(--panel);
-    padding: 0.35rem 0.6rem;
-    font-size: 0.78rem;
-  }
-  .presets button:hover {
-    background: var(--line);
-  }
-  .controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .controls input[type='range'] {
-    width: 120px;
-    accent-color: var(--brass);
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

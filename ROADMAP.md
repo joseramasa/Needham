@@ -19,20 +19,27 @@ cierre coherente (8 actos, ~40 visualizaciones, glosario de 100 términos).
 - **Análisis Complejo Visual** — el otro libro de Needham. Proyecto hermano enorme.
 - Mecánica simpléctica / espacio de fases, teoría de nudos, teoría de representaciones.
 
-## 3. Producto — convertir la galería en un curso (mayor valor/esfuerzo)
+## 3. Producto — convertir la galería en un curso
 
-- **Ruta guiada** (anterior/siguiente entre secciones).
-- **Ejercicios interactivos** ("predice y revela"); el libro tiene ejercicios por acto.
-- **Versión en inglés** (i18n); el contenido está aislado en `.astro` y `glosario.ts`.
-- **Enlaces profundos**: codificar parámetros de una viz en la URL.
+Hecho (2026-08), en **Beyond Needham** (`/beyond`):
+- Ruta guiada (prev/siguiente) en prólogo + 8 actos + hub.
+- Ejercicios predice-y-revela en los actos VI–VIII (ES/EN).
+- Hub bilingüe (`/beyond` y `/en/beyond`). Los artículos I–VIII siguen en español.
+
+Pendiente:
+- **Enlaces profundos**: parámetros de una viz en la URL.
 - **Buscador global** y descripciones accesibles de cada animación.
+- i18n de los ocho artículos (no del hub).
 
-## 4. Deuda técnica que abarata *toda* ampliación futura
+## 4. Deuda técnica
 
-- **Factorizar un componente `<Viz>` envoltorio** — el bloque `.viz/.readout/.controls/.caption`
-  está duplicado en ~40 componentes.
-- **Content collections / MDX** para los artículos.
-- **Tests de las fórmulas exactas** (kappa, aberración, Clairaut…) y screenshots de regresión.
+Hecho (2026-08):
+- Chrome de viz en `global.css` + `<Viz>` opcional. Cada `.svelte` solo guarda estilos únicos.
+- Fórmulas exactas en `src/lib/geom.ts` con `npm test` (vitest).
+
+Pendiente:
+- **Content collections / MDX** para los artículos — reescritura grande, no es deuda urgente.
+- **Screenshots de regresión** — otro stack (Playwright); no vale la pena hasta que el chrome se mueva otra vez.
 
 ## Recomendaciones
 

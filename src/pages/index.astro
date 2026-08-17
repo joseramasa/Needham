@@ -20,8 +20,9 @@ const actosExtra = actos.filter((a) => a.extra);
     </p>
     <p class="intro">
       Los cinco actos están disponibles, cada uno con visualizaciones interactivas y un
-      <a href={link('glosario')}>glosario</a> que los recorre de punta a punta — más tres actos puente,
-      hacia la cuántica, los grupos de Lie y la teoría gauge. ¿Primera vez? Empieza por el
+      <a href={link('glosario')}>glosario</a> que los recorre de punta a punta. Después,
+      <a href={link('beyond')}>Beyond Needham</a> — tres actos puente, con ruta y ejercicios, hacia
+      la cuántica, los grupos de Lie y la teoría gauge. ¿Primera vez? Empieza por el
       <a href={link('prologo')}>prólogo</a>.
     </p>
   </section>
@@ -50,7 +51,17 @@ const actosExtra = actos.filter((a) => a.extra);
   {
     actosExtra.length > 0 && (
       <section class="actos extra">
-        <p class="extra-label">Más allá del libro</p>
+        <p class="extra-label">Beyond Needham</p>
+        <article class="acto hub">
+          <div class="num">VI–VIII</div>
+          <div class="body">
+            <h2>Más allá del libro</h2>
+            <p>Cuántica, grupos de Lie y gauge. Ruta guiada, ejercicios, English.</p>
+            <a class="cta" href={link('beyond')}>
+              Entrar a Beyond Needham →
+            </a>
+          </div>
+        </article>
         {actosExtra.map((a) => (
           <article class="acto">
             <div class="num">Acto {a.num}</div>

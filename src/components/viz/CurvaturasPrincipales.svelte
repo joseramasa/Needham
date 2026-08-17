@@ -3,6 +3,7 @@
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   import { autoMotion } from '../../lib/motion';
+  import { eulerKappa } from '../../lib/geom';
 
   // Curvaturas principales (en el origen de z = ½(k1 x² + k2 y²)).
   let k1 = $state(1.0);
@@ -15,10 +16,6 @@
 
   const HALF = 1.25; // semiancho del parche
   const SEG = 48;
-
-  function kappa(a, b, f) {
-    return a * Math.cos(f) ** 2 + b * Math.sin(f) ** 2; // fórmula de Euler
-  }
 
   onMount(() => {
     const w = container.clientWidth;
@@ -121,7 +118,7 @@
       const f = phi;
       const d = new THREE.Vector3(Math.cos(f), Math.sin(f), 0);
       const z = new THREE.Vector3(0, 0, 1);
-      const k = kappa(k1, k2, f);
+      const k = eulerKappa(k1, k2, f);
 
       // cuchilla (cuadrilátero que contiene el eje z y la dirección d)
       const W = HALF + 0.05;
@@ -205,7 +202,7 @@
     setSurfaceFn?.(k1, k2);
   });
 
-  const kphi = $derived(kappa(k1, k2, phi));
+  const kphi = $derived(eulerKappa(k1, k2, phi));
   const K = $derived(k1 * k2);
   const H = $derived((k1 + k2) / 2);
   const tipo = $derived(
@@ -213,7 +210,7 @@
   );
 </script>
 
-<div class="viz">
+<div class="viz tall">
   <div class="canvas" bind:this={container}></div>
 
   <div class="readout">
@@ -259,105 +256,3 @@
   </p>
 </div>
 
-<style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.6rem;
-  }
-  .canvas {
-    width: 100%;
-    height: 460px;
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: grab;
-  }
-  .canvas:active {
-    cursor: grabbing;
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 30%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.45rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 0.7rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls button {
-    background: var(--curtain);
-    color: var(--ink);
-    border: none;
-    padding: 0.4rem 0.8rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.82rem;
-  }
-  .controls button:hover {
-    background: var(--curtain-bright);
-  }
-  .presets {
-    display: inline-flex;
-    gap: 0.35rem;
-  }
-  .presets button {
-    background: var(--panel);
-    font-size: 0.78rem;
-    padding: 0.35rem 0.6rem;
-  }
-  .presets button:hover {
-    background: var(--line);
-  }
-  .controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .controls input[type='range'] {
-    width: 120px;
-    accent-color: var(--brass);
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
-</style>

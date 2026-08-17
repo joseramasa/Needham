@@ -208,13 +208,6 @@
 </div>
 
 <style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.8rem;
-  }
   .board {
     width: 100%;
     max-width: 400px;
@@ -223,60 +216,12 @@
     border-radius: 8px;
     touch-action: none;
   }
-  .controls {
-    display: flex;
-    gap: 1.1rem;
-    flex-wrap: wrap;
-    margin: 0.9rem 0.2rem 0.2rem;
-    font-family: var(--font-sans);
-  }
-  .controls label {
-    flex: 1 1 28%;
-    display: flex;
-    flex-direction: column;
-    gap: 0.25rem;
-    font-size: 0.8rem;
-    color: var(--ink-dim);
-  }
   .controls label span {
     display: flex;
     justify-content: space-between;
   }
   .controls label em {
     font-style: normal;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls input[type='range'] {
-    width: 100%;
-    accent-color: var(--brass);
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 22%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.35rem;
     color: var(--brass-soft);
     font-weight: 700;
   }
@@ -319,10 +264,5 @@
     font-size: 0.78rem;
     color: var(--ink-faint);
   }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.7rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

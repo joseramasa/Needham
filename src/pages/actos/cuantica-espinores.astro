@@ -9,6 +9,7 @@ import FibracionHopf from '../../components/viz/FibracionHopf.svelte';
 import PrecesionEspin from '../../components/viz/PrecesionEspin.svelte';
 import Entrelazamiento from '../../components/viz/Entrelazamiento.svelte';
 import Trenzas from '../../components/viz/Trenzas.svelte';
+import Cierre from '../../components/Cierre.astro';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -154,10 +155,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     corazón de la física cuántica.
   </p>
 
-  <p class="back">
-    <a href={home}>← Volver a los actos</a> · <a href={link('actos/transporte-paralelo')}>Acto IV: holonomía</a>
-    · <a href={link('actos/la-metrica')}>Acto II: estereográfica</a>
-  </p>
+  <Cierre here="actos/cuantica-espinores" />
 </Base>
 
 <style>

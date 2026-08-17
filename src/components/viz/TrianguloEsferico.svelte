@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+  import { sphericalExcess } from '../../lib/geom';
 
   // --- Estado reactivo (Svelte 5 runes) ---
   // theta = colatitud de B y C (cuánto bajan desde el polo)
@@ -250,7 +251,7 @@
   const DEG = 180 / Math.PI;
   let angs = $derived(angles(theta, dphi)); // [α, β, γ] en radianes
   let sum = $derived(angs[0] + angs[1] + angs[2]);
-  let excess = $derived(sum - Math.PI); // = área en la esfera unidad (Girard)
+  let excess = $derived(sphericalExcess(angs[0], angs[1], angs[2]));
   let aDeg = $derived(Math.round(angs[0] * DEG));
   let bDeg = $derived(Math.round(angs[1] * DEG));
   let cDeg = $derived(Math.round(angs[2] * DEG));
@@ -300,80 +301,3 @@
   </p>
 </div>
 
-<style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.6rem;
-  }
-  .canvas {
-    width: 100%;
-    height: 440px;
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: grab;
-  }
-  .canvas:active {
-    cursor: grabbing;
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 22%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.3rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 0.8rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .controls input[type='range'] {
-    width: 160px;
-    accent-color: var(--brass);
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
-</style>

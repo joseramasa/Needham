@@ -5,17 +5,21 @@ import 'katex/dist/katex.min.css';
 interface Props {
   title: string;
   description?: string;
+  lang?: string;
 }
 
-const { title, description = 'Una versión interactiva del libro de Tristan Needham.' } =
-  Astro.props;
+const {
+  title,
+  description = 'Una versión interactiva del libro de Tristan Needham.',
+  lang = 'es',
+} = Astro.props;
 
 const base = import.meta.env.BASE_URL; // p.ej. "/Needham"
 const home = base.endsWith('/') ? base : base + '/';
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,6 +33,7 @@ const home = base.endsWith('/') ? base : base + '/';
         <a class="brand" href={home}>Geometría Visual<span class="dot">.</span></a>
         <span class="navlinks">
           <a class="navlink" href={`${home}prologo`}>Prólogo</a>
+          <a class="navlink" href={`${home}beyond`}>Beyond</a>
           <a class="navlink" href={`${home}glosario`}>Glosario</a>
         </span>
       </nav>

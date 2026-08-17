@@ -141,7 +141,8 @@
   }
 </script>
 
-<svg viewBox={`0 0 ${S} ${S}`} class="viz" role="img" aria-label="Isometría de Möbius del disco de Poincaré">
+<div class="viz">
+<svg viewBox={`0 0 ${S} ${S}`} class="disc" role="img" aria-label="Isometría de Möbius del disco de Poincaré">
   <!-- borde (infinito) -->
   <circle cx={CX} cy={CY} r={Rpx} fill="#15121f" stroke="#5fb6d6" stroke-width="2" />
 
@@ -204,68 +205,9 @@
   hiperbólicas se conservan. Las isometrías del disco son exactamente las transformaciones de Möbius
   que lo preservan: la geometría se vuelve <strong>álgebra de ℂ</strong>.
 </p>
+</div>
 
 <style>
-  .viz {
-    width: 100%;
-    max-width: 440px;
-    display: block;
-    margin: 1.4rem auto 0.6rem;
-    touch-action: none;
-    border-radius: 50%;
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.4rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 30%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.3rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls button {
-    background: var(--curtain);
-    color: var(--ink);
-    border: none;
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-  }
-  .controls button:hover {
-    background: var(--curtain-bright);
-  }
   .rng {
     display: inline-flex;
     flex-direction: column;
@@ -275,16 +217,5 @@
   .rng input {
     width: 130px;
   }
-  .chk {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    cursor: pointer;
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

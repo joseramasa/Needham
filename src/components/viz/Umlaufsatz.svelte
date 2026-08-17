@@ -93,6 +93,7 @@
   }
 </script>
 
+<div class="viz">
 <svg viewBox={`0 0 ${W} ${H}`} class="board" role="img" aria-label="Umlaufsatz: giro total del tangente">
   <!-- etiquetas -->
   <text x={CXL} y="28" class="title">La curva cerrada</text>
@@ -165,6 +166,7 @@
   girado por el tangente, <strong>∮ κ ds, vale siempre 360° = 2π</strong>. Ese es el
   <strong>Umlaufsatz</strong> de Hopf, la semilla del teorema de Gauss–Bonnet.
 </p>
+</div>
 
 <style>
   .board {
@@ -182,75 +184,5 @@
     text-transform: uppercase;
     letter-spacing: 0.08em;
   }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.4rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 40%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.5rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls button {
-    background: var(--curtain);
-    color: var(--ink);
-    border: none;
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-  }
-  .controls button:hover {
-    background: var(--curtain-bright);
-  }
-  .controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .controls input[type='range'] {
-    width: 120px;
-    accent-color: var(--brass);
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

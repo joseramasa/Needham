@@ -4,6 +4,7 @@ import Math from '../../components/Math.astro';
 import G from '../../components/G.astro';
 import CirculoIntrinseco from '../../components/viz/CirculoIntrinseco.svelte';
 import TrianguloEsferico from '../../components/viz/TrianguloEsferico.svelte';
+import Cierre from '../../components/Cierre.astro';
 
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
@@ -117,7 +118,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     </li>
   </ul>
 
-  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+  <Cierre here="actos/naturaleza-del-espacio" />
 </Base>
 
 <style>

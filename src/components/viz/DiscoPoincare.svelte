@@ -156,6 +156,7 @@
   }
 </script>
 
+<div class="viz">
 <svg
   bind:this={svgEl}
   viewBox={`0 0 ${S} ${S}`}
@@ -228,81 +229,4 @@
   <strong>área</strong>. Acerca un vértice al borde y el triángulo se vuelve ideal: tres ángulos casi
   nulos, área máxima.
 </p>
-
-<style>
-  .disc {
-    width: 100%;
-    max-width: 440px;
-    display: block;
-    margin: 1.4rem auto 0.6rem;
-    touch-action: none;
-    border-radius: 50%;
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.4rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 30%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.5rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 1rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls button {
-    background: var(--curtain);
-    color: var(--ink);
-    border: none;
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-  }
-  .controls button:hover {
-    background: var(--curtain-bright);
-  }
-  .chk {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    cursor: pointer;
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
-  .viz-wrap {
-    margin: 2rem 0;
-  }
-</style>
+</div>

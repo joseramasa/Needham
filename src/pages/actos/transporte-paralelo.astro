@@ -9,6 +9,8 @@ import DerivadaCovariante from '../../components/viz/DerivadaCovariante.svelte';
 import RelatividadGeneral from '../../components/viz/RelatividadGeneral.svelte';
 import CorcheteDeLie from '../../components/viz/CorcheteDeLie.svelte';
 
+import Cierre from '../../components/Cierre.astro';
+
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
 ---
@@ -348,7 +350,7 @@ const home = base.replace(/\/$/, '') + '/';
     insignia de Needham para el transporte a lo largo de un paralelo) y el Acto III sobre curvatura.
   </div>
 
-  <p class="back"><a href={home}>← Volver a los cinco actos</a></p>
+  <Cierre here="actos/transporte-paralelo" />
 </Base>
 
 <style>

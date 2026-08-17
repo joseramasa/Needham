@@ -3,6 +3,7 @@
   import * as THREE from 'three';
   import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
   import { autoMotion } from '../../lib/motion';
+  import { sphericalCapSolidAngle, berryPhase } from '../../lib/geom';
 
   // θ₀ = colatitud del lazo (paralelo) medida desde el polo norte (+y)
   let thetaDeg = $state(60);
@@ -190,8 +191,8 @@
 
   // --- Lecturas ---
   const theta = $derived((thetaDeg * Math.PI) / 180);
-  const omega = $derived(2 * Math.PI * (1 - Math.cos(theta))); // ángulo sólido (sr)
-  const gamma = $derived(-Math.PI * (1 - Math.cos(theta))); // fase de Berry (rad) = −Ω/2
+  const omega = $derived(sphericalCapSolidAngle(theta));
+  const gamma = $derived(berryPhase(theta));
   const gammaDeg = $derived((gamma * 180) / Math.PI);
 
   // --- Reloj de fase (SVG overlay) ---
@@ -275,25 +276,8 @@
 </div>
 
 <style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.6rem;
-  }
   .stage {
     position: relative;
-  }
-  .canvas {
-    width: 100%;
-    height: 440px;
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: grab;
-  }
-  .canvas:active {
-    cursor: grabbing;
   }
   .clock {
     position: absolute;
@@ -317,81 +301,5 @@
     letter-spacing: 0.12em;
     color: var(--ink-faint);
   }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 30%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.68rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.5rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .metric .sub {
-    display: block;
-    font-size: 0.72rem;
-    color: var(--ink-dim);
-    margin-top: 0.05rem;
-  }
-  .controls {
-    display: flex;
-    gap: 0.8rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls button {
-    background: var(--curtain);
-    color: var(--ink);
-    border: none;
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-  }
-  .controls button:hover {
-    background: var(--curtain-bright);
-  }
-  .controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .controls input[type='range'] {
-    width: 140px;
-    accent-color: var(--brass);
-  }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

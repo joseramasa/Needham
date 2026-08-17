@@ -6,6 +6,8 @@ import ExponencialDeLie from '../../components/viz/ExponencialDeLie.svelte';
 import BoostLorentz from '../../components/viz/BoostLorentz.svelte';
 import EsferaCeleste from '../../components/viz/EsferaCeleste.svelte';
 
+import Cierre from '../../components/Cierre.astro';
+
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
 const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
@@ -95,10 +97,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     hasta la física del siglo XX.
   </p>
 
-  <p class="back">
-    <a href={home}>← Volver a los actos</a> · <a href={link('actos/cuantica-espinores')}>Acto VI: cuántica</a>
-    · <a href={link('actos/la-metrica')}>Acto II: Möbius</a>
-  </p>
+  <Cierre here="actos/grupos-de-lie" />
 </Base>
 
 <style>

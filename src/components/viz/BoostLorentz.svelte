@@ -9,6 +9,8 @@
   // en vez de x²+y² se conserva ct²−x², y las hipérbolas ct²−x²=±1 hacen de
   // "circunferencias" invariantes. El cono de luz (ct=±x) queda fijo.
 
+  import { rapidityToBeta, lorentzGamma, boostEvent } from '../../lib/geom';
+
   const S = 420;
   const CX = S / 2,
     CY = S / 2;
@@ -22,15 +24,15 @@
   const toPx = (p) => [CX + p[0] * SC, CY - p[1] * SC]; // p = [x, ct]
   const fromPx = (x, y) => [(x - CX) / SC, -(y - CY) / SC];
 
-  const b = $derived(Math.tanh(phi)); // β = v/c
-  const ch = $derived(Math.cosh(phi)); // γ
+  const b = $derived(rapidityToBeta(phi));
+  const ch = $derived(lorentzGamma(phi));
   const sh = $derived(Math.sinh(phi));
 
-  // Coordenadas del evento en el marco boostado
   const Ex = $derived(evt[0]);
   const Ect = $derived(evt[1]);
-  const xp = $derived(Ex * ch - Ect * sh);
-  const ctp = $derived(Ect * ch - Ex * sh);
+  const boosted = $derived(boostEvent(Ex, Ect, phi));
+  const xp = $derived(boosted.x);
+  const ctp = $derived(boosted.ct);
 
   // --- ejes del observador en movimiento ---
   // ct'-axis: worldline x = (tanh φ)·ct  → dirección (b, 1)
@@ -183,81 +185,9 @@
 </div>
 
 <style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.8rem;
-  }
-  .board {
-    width: 100%;
-    max-width: 420px;
-    display: block;
-    margin: 0 auto;
-    border-radius: 8px;
-    touch-action: none;
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 22%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.62rem;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.25rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 0.9rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
-  .controls label {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    font-size: 0.72rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .controls input[type='range'] {
-    width: 180px;
-    accent-color: var(--brass);
-  }
   .hint {
     font-size: 0.78rem;
     color: var(--ink-dim);
   }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.6rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

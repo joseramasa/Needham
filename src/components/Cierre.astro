@@ -1,0 +1,36 @@
+---
+import Quiz from './Quiz.svelte';
+import Ruta from './Ruta.astro';
+import { ejerciciosDe } from '../data/ejercicios';
+
+interface Props {
+  here: string;
+}
+
+const { here } = Astro.props;
+const items = ejerciciosDe(here);
+---
+
+{
+  items.length > 0 && (
+    <section class="cierre-quiz">
+      <h2>Comprueba</h2>
+      <p class="cierre-lead">Predice, luego revela. Si la imagen quedó, la respuesta también.</p>
+      {items.map((item) => (
+        <Quiz client:visible prompt={item.prompt} options={item.options} answer={item.answer} why={item.why} />
+      ))}
+    </section>
+  )
+}
+
+<Ruta here={here} />
+
+<style>
+  .cierre-quiz {
+    margin-top: 2.4rem;
+  }
+  .cierre-lead {
+    color: var(--ink-dim);
+    font-size: 0.98rem;
+  }
+</style>

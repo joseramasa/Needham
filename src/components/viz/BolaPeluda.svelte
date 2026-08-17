@@ -160,7 +160,7 @@
   const sing = $derived(shape === 'esfera' ? 2 : 0);
 </script>
 
-<div class="viz">
+<div class="viz tall">
   <div class="canvas" bind:this={container}></div>
 
   <div class="readout">
@@ -195,83 +195,18 @@
 </div>
 
 <style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.6rem;
-  }
-  .canvas {
-    width: 100%;
-    height: 460px;
-    border-radius: 8px;
-    overflow: hidden;
-    cursor: grab;
-  }
-  .canvas:active {
-    cursor: grabbing;
-  }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.8rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 30%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.66rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.5rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
-  .controls {
-    display: flex;
-    gap: 0.7rem;
-    align-items: center;
-    flex-wrap: wrap;
-    margin: 0.7rem 0.2rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--ink-dim);
-  }
   .controls button {
     background: var(--panel);
-    color: var(--ink);
     border: 1px solid var(--line);
-    padding: 0.45rem 0.9rem;
-    border-radius: 6px;
-    cursor: pointer;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
   }
   .controls button.active {
     background: var(--curtain);
     border-color: var(--curtain-bright);
+    color: var(--ink);
   }
   .controls button:hover {
+    background: var(--panel);
     border-color: var(--ink-faint);
   }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.4rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+

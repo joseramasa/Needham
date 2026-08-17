@@ -9,11 +9,16 @@ Astro 5 + Svelte 5 (runes) + Three.js + KaTeX. Deploy automático a Pages al hac
 
 ## Estructura
 - `src/pages/index.astro` portada · `src/pages/prologo.astro` · `src/pages/glosario.astro`
-- `src/pages/actos/*.astro` — los actos (I–V del libro; VI–VIII puente "más allá del libro")
+- `src/pages/beyond.astro` — hub Beyond Needham (ruta + ejercicios, `/en/beyond`)
+- `src/pages/actos/*.astro` — los actos (I–V del libro; VI–VIII puente)
+- `src/components/Cierre.astro` + `Ruta.astro` + `Quiz.svelte` — pie de acto
+- `src/data/ejercicios.ts` · `src/lib/ruta.ts`
 - `src/components/viz/*.svelte` — ~40 visualizaciones interactivas
 - `src/components/Math.astro` (KaTeX), `G.astro` (enlace inline al glosario)
 - `src/data/actos.ts` (índice; campo `extra:true` = acto puente), `src/data/glosario.ts` (100 términos)
 - `src/lib/motion.ts` — helper `autoMotion()` para `prefers-reduced-motion`
+- `src/lib/geom.ts` — fórmulas exactas (testeadas en `geom.test.ts`)
+- `src/components/Viz.svelte` — envoltorio opcional (`tall` → canvas 460px)
 
 ## Reglas que SÍ o SÍ hay que respetar (errores ya cometidos)
 
@@ -28,18 +33,20 @@ Astro 5 + Svelte 5 (runes) + Three.js + KaTeX. Deploy automático a Pages al hac
    renderer.dispose, renderer.domElement.remove).
 4. **Animación automática**: el booleano que la arranca se inicializa con `$state(autoMotion())`
    (de `../../lib/motion`), para respetar `prefers-reduced-motion`.
-5. **Patrón visual de las viz**: copiar las clases `.viz/.canvas|.board/.readout/.metric(.hl)/
-   .controls/.caption` de un componente existente (TransporteEsfera 3D, DiscoPoincare/UnaForma SVG).
-   Paleta de variables CSS en `global.css`: `--geo` (#5fb6d6 azul), `--vec` (#ff7a59 naranja),
-   `--brass`, `--curtain`, etc. Dentro de un `.svelte` NO se usa el componente Math (es de Astro):
-   las fórmulas del caption van como texto/Unicode.
+5. **Patrón visual de las viz**: chrome (`.viz/.readout/.metric/.controls/.caption/.canvas/.board`)
+   vive en `global.css`. En el `.svelte` solo estilos únicos (`.stage`, `.clock`, `.plot`…).
+   Clases: `.viz` (o `<Viz>`), `.canvas` 3D / `.board` SVG / `.disc` circular. `tall` → 460px.
+   Fórmulas exactas en `src/lib/geom.ts`, no copiadas en el componente.
+   Paleta en `global.css`: `--geo` (#5fb6d6), `--vec` (#ff7a59), `--brass`, `--curtain`.
+   Dentro de un `.svelte` NO se usa Math (es de Astro): captions en texto/Unicode.
 6. **Glosario**: slug = `termino.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
    .replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')`. Los `<G slug="...">` deben apuntar a un
    término existente. Las entradas se agrupan por la categoría `cat`.
 7. El PDF del libro está en `.gitignore` (copyright); es un alias de macOS a OneDrive.
 
 ## Build y verificación
-- `npm run build`. Si falla por esbuild/sharp tras un `npm install` nuevo:
+- `npm test` (fórmulas en `src/lib/geom.test.ts`) y `npm run build`.
+- Si el build falla por esbuild/sharp tras un `npm install` nuevo:
   `npm approve-scripts esbuild sharp && npm rebuild esbuild sharp`.
 - Barrido de coherencia útil: 0 `katex-error` en `dist/**/index.html`, 0 enlaces de glosario rotos
   (cruzar `glosario#<slug>` usados vs `id="<slug>"` de la página del glosario).

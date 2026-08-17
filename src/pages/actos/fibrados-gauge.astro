@@ -6,6 +6,8 @@ import SO3Variedad from '../../components/viz/SO3Variedad.svelte';
 import FibradoMobius from '../../components/viz/FibradoMobius.svelte';
 import GaugeAharonov from '../../components/viz/GaugeAharonov.svelte';
 
+import Cierre from '../../components/Cierre.astro';
+
 const base = import.meta.env.BASE_URL;
 const home = base.replace(/\/$/, '') + '/';
 const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
@@ -107,10 +109,7 @@ const link = (href: string) => `${base.replace(/\/$/, '')}/${href}`;
     Modelo Estándar</strong>.
   </p>
 
-  <p class="back">
-    <a href={home}>← Volver a los actos</a> · <a href={link('actos/grupos-de-lie')}>Acto VII: grupos de Lie</a>
-    · <a href={link('actos/transporte-paralelo')}>Acto IV: holonomía</a>
-  </p>
+  <Cierre here="actos/fibrados-gauge" />
 </Base>
 
 <style>

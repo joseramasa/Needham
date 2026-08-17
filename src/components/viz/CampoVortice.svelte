@@ -230,13 +230,6 @@
 </div>
 
 <style>
-  .viz {
-    margin: 2rem 0;
-    background: var(--bg-soft);
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 0.8rem;
-  }
   .board {
     width: 100%;
     max-width: 400px;
@@ -244,13 +237,6 @@
     margin: 0 auto;
     border-radius: 8px;
     touch-action: none;
-  }
-  .controls {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    margin: 0.8rem 0.3rem 0.2rem;
-    flex-wrap: wrap;
   }
   .ctl {
     display: flex;
@@ -280,44 +266,10 @@
   .toggle:hover {
     border-color: var(--brass);
   }
-  .readout {
-    display: flex;
-    gap: 0.6rem;
-    margin: 0.6rem 0.2rem 0.2rem;
-    flex-wrap: wrap;
-  }
-  .metric {
-    flex: 1 1 22%;
-    background: var(--panel);
-    border-radius: 8px;
-    padding: 0.5rem 0.7rem;
-    font-family: var(--font-sans);
-  }
-  .metric.hl {
-    background: linear-gradient(180deg, rgba(168, 50, 74, 0.35), var(--panel));
-    border: 1px solid var(--curtain-bright);
-  }
-  .metric .label {
-    display: block;
-    font-size: 0.64rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-  .metric .val {
-    font-size: 1.35rem;
-    color: var(--brass-soft);
-    font-weight: 700;
-  }
   .metric .sgn {
     font-size: 0.85rem;
     color: var(--ink-dim);
     font-weight: 600;
   }
-  .caption {
-    font-size: 0.9rem;
-    color: var(--ink-dim);
-    margin: 0.7rem 0.3rem 0.3rem;
-    line-height: 1.5;
-  }
 </style>
+
